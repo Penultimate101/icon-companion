@@ -157,3 +157,86 @@ export function touch(c) {
 export function exportJson(c) {
   return JSON.stringify({ app: 'icon-companion', ...c }, null, 2)
 }
+
+// ---- the party / camp sheet (one per browser) ----
+const PARTY_KEY = 'icon-companion.party.v1'
+function blankParty() {
+  return {
+    name: '',
+    members: [],
+    expedition: { goal: '', camps: 0, campsUsed: 0, xp: 6, dust: 3, extra: '', active: false },
+    partyResolve: 0,
+    ambitions: [],
+    fixtures: [],
+    log: [],
+    notes: '',
+  }
+}
+function loadParty() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(PARTY_KEY))
+    if (!raw || typeof raw !== 'object') return blankParty()
+    const p = Object.assign(blankParty(), raw)
+    p.expedition = Object.assign(blankParty().expedition, raw.expedition || {})
+    return p
+  } catch {
+    return blankParty()
+  }
+}
+export const party = reactive(loadParty())
+watch(party, (p) => localStorage.setItem(PARTY_KEY, JSON.stringify(p)), { deep: true })
+
+export function partyMembers() {
+  return party.members.map(getCharacter).filter(Boolean)
+}
+function logEvent(text) {
+  party.log.unshift({ at: Date.now(), text })
+  if (party.log.length > 30) party.log.length = 30
+}
+// Camp: clear strain, regain effort, full HP, lose personal resolve (p253).
+export function campNow() {
+  for (const c of partyMembers()) {
+    c.track.strain = 0
+    c.track.effort = 0
+    c.track.hp = maxHp(c)
+    c.track.vigor = 0
+    c.track.resolve = 0
+  }
+  party.expedition.campsUsed += 1
+  logEvent('Camped')
+}
+// Start an expedition: heal wounds, HP, strain and effort; burdens stay (p40).
+export function startExpedition() {
+  for (const c of partyMembers()) {
+    c.track.wounds = 0
+    c.track.strain = 0
+    c.track.effort = 0
+    c.track.hp = maxHp(c)
+    c.track.vigor = 0
+    c.track.resolve = 0
+  }
+  party.expedition.campsUsed = 0
+  party.expedition.active = true
+  logEvent('Set out: ' + (party.expedition.goal || 'expedition'))
+}
+// Interlude: heal strain, effort, HP and wounds; on success give the rewards (p42).
+export function startInterlude(success) {
+  for (const c of partyMembers()) {
+    c.track.wounds = 0
+    c.track.strain = 0
+    c.track.effort = 0
+    c.track.hp = maxHp(c)
+    c.track.vigor = 0
+    c.track.resolve = 0
+    if (success) {
+      c.xp = (c.xp || 0) + (party.expedition.xp || 0)
+      c.dust = (c.dust || 0) + (party.expedition.dust || 0)
+    }
+  }
+  party.expedition.active = false
+  logEvent(success ? `Expedition succeeded: +${party.expedition.xp} xp, +${party.expedition.dust} dust each` : 'Expedition ended without its goal')
+}
+export function endSession(xpById) {
+  for (const c of partyMembers()) c.xp = (c.xp || 0) + (xpById[c.id] || 0)
+  logEvent('Session ended, xp added')
+}

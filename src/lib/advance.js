@@ -50,6 +50,11 @@ export function migrate(c) {
   if (!c.loadout) c.loadout = []
   if (!c.activeJob) c.activeJob = null
   if (!c.relics) c.relics = []
+  if (c.dust == null) c.dust = 0
+  c.track = Object.assign(
+    { effort: 0, strain: 0, burdens: [], hp: null, vigor: 0, wounds: 0, resolve: 0, statuses: [], effects: [], stance: null, vigilance: 0, blessings: 0, combo: false, powerDice: [], marks: '' },
+    c.track || {},
+  )
   if (c.level == null) c.level = 0
   if (c.xp == null) c.xp = 0
   c.version = 2

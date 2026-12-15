@@ -7,6 +7,7 @@ import KeywordTip from './components/KeywordTip.vue'
     <router-link to="/" class="brand">ICON <span>Companion</span></router-link>
     <nav>
       <router-link to="/">Characters</router-link>
+      <router-link to="/party">Party</router-link>
       <router-link to="/compendium">Compendium</router-link>
       <router-link to="/rules">How to play</router-link>
     </nav>

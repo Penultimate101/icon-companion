@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import KText from '../components/KText.vue'
 import AbilityCard from '../components/AbilityCard.vue'
 import { powerSummary, firstSentence, jobItemSummary } from '../lib/data.js'
-import { keywordsIn } from '../lib/keywords.js'
+import { keywordsIn, lookup } from '../lib/keywords.js'
 import { getCharacter, actionRatings, bondOf, jobOf, classOf, maxEffort, maxStrain, maxHp, progress } from '../lib/store.js'
 import { ACTIONS, TRACKS, GRID_TERMS, XP_TRIGGERS, odds } from '../data/rules.js'
 import { loadoutOf, abilityByName, ownedJobs, chapterOf, unspent, bondPowerByKey, classColor } from '../lib/advance.js'
@@ -58,6 +58,50 @@ function toggleBurdenAction(a) {
   const i = l.indexOf(a)
   if (i >= 0) l.splice(i, 1)
   else if (l.length < 2) l.push(a)
+}
+const STATUSES = ['Slashed', 'Blind', 'Dazed', 'Hatred', 'Pacified', 'Sealed', 'Shattered', 'Stunned', 'Weakened', 'Vulnerable', 'Immobile']
+const EFFECTS = ['Counter', 'Defiance', 'Dodge', 'Evasion', 'Flying', 'Intangible', 'Phasing', 'Regeneration', 'Skirmisher', 'Stealth', 'Sturdy', 'Unstoppable', 'Resistance', 'Cover']
+function tipOf(word) {
+  const e = lookup(word)
+  return e ? e.plain || e.book : ''
+}
+function has(list, s) {
+  return (c.value.track[list] || []).includes(s)
+}
+function toggle(list, s) {
+  const l = c.value.track[list] || (c.value.track[list] = [])
+  const i = l.indexOf(s)
+  if (i >= 0) l.splice(i, 1)
+  else l.push(s)
+}
+const known = computed(() => abilities.value.map((x) => x.ability))
+const stances = computed(() => known.value.filter((a) => /stance/i.test(a.tags + ' ' + a.cost)).map((a) => a.name))
+const usesCombo = computed(() => known.value.some((a) => /combo/i.test(a.tags)))
+const dieSources = computed(() => known.value.filter((a) => /power die/i.test(a.tags) || a.rules.some((r) => /power die/i.test(r.text))).map((a) => a.name))
+const newDie = ref(null)
+function addDie() {
+  if (!newDie.value) return
+  const l = c.value.track.powerDice || (c.value.track.powerDice = [])
+  l.push({ name: newDie.value, value: 1, max: 6 })
+  newDie.value = null
+}
+function endFight() {
+  const t = c.value.track
+  t.vigor = 0
+  t.statuses = []
+  t.effects = []
+  t.stance = null
+  t.vigilance = 0
+  t.blessings = 0
+  t.combo = false
+  t.powerDice = []
+  t.marks = ''
+  t.resolve = (t.resolve || 0) + 1
+  const max = hpMax.value
+  if (max && t.hp != null) {
+    const seg = max / 4
+    t.hp = t.hp <= seg ? Math.max(t.hp, Math.ceil(max / 2)) : Math.min(max, Math.ceil(Math.ceil(t.hp / seg) * seg))
+  }
 }
 function clamp(key, max) {
   const t = c.value.track
@@ -162,19 +206,58 @@ function printSheet() {
           <div class="tracker">
             <span class="label">Resolve</span>
             <input v-model.number="c.track.resolve" type="number" min="0" class="num" />
-            <span class="small muted">limit break costs {{ job.limit_break.resolve }} (from level 1)</span>
+            <span class="small muted">personal; limit break costs {{ job.limit_break.resolve }}{{ c.level < 1 ? ' (unlocks at level 1)' : '' }}. Party resolve is on the Party page.</span>
           </div>
           <div class="tracker">
             <span class="label">Wounds</span>
             <span class="boxes"><span v-for="n in 4" :key="n" class="box red" :class="{ on: n <= c.track.wounds }" @click="c.track.wounds = c.track.wounds === n ? n - 1 : n"></span></span>
           </div>
           <p class="small muted">Each wound cuts max HP by 25%. Four wounds and the character is out of the story.</p>
-          <button class="small" @click="c.track.vigor = 0; c.track.resolve = 0">End of fight: clear vigor and resolve</button>
+          <h4>Statuses</h4>
+          <div class="row gap wrap">
+            <button v-for="s in STATUSES" :key="s" class="tiny" :class="{ bad: has('statuses', s) }" :title="tipOf(s)" @click="toggle('statuses', s)">{{ s }}</button>
+          </div>
+          <h4>Positive effects</h4>
+          <div class="row gap wrap">
+            <button v-for="s in EFFECTS" :key="s" class="tiny" :class="{ active: has('effects', s) }" :title="tipOf(s)" @click="toggle('effects', s)">{{ s }}</button>
+          </div>
+          <div class="tracker small">
+            <span class="label">Vigilance</span>
+            <button class="tiny" @click="c.track.vigilance = Math.max(0, (c.track.vigilance || 0) - 1)">−</button>
+            <b>{{ c.track.vigilance || 0 }}</b>
+            <button class="tiny" @click="c.track.vigilance = Math.min(6, (c.track.vigilance || 0) + 1)">+</button>
+            <span class="label">Blessings</span>
+            <button class="tiny" @click="c.track.blessings = Math.max(0, (c.track.blessings || 0) - 1)">−</button>
+            <b>{{ c.track.blessings || 0 }}</b>
+            <button class="tiny" @click="c.track.blessings = (c.track.blessings || 0) + 1">+</button>
+            <label v-if="usesCombo" class="inline"><input v-model="c.track.combo" type="checkbox" /> combo token</label>
+          </div>
+          <div v-if="stances.length" class="tracker small">
+            <span class="label">Stance</span>
+            <select v-model="c.track.stance">
+              <option :value="null">None</option>
+              <option v-for="s in stances" :key="s" :value="s">{{ s }}</option>
+            </select>
+          </div>
+          <div class="small">
+            <span class="label">Power dice</span>
+            <span v-for="(d, i) in c.track.powerDice || []" :key="i" class="chip">
+              {{ d.name }}: <button class="tiny" @click="d.value = Math.max(0, d.value - 1); if (!d.value) c.track.powerDice.splice(i, 1)">−</button>
+              <b>{{ d.value }}</b> <button class="tiny" @click="d.value = Math.min(d.max || 6, d.value + 1)">+</button>
+            </span>
+            <select v-if="dieSources.length" v-model="newDie" @change="addDie">
+              <option :value="null">Add a power die…</option>
+              <option v-for="s in dieSources" :key="s" :value="s">{{ s }}</option>
+            </select>
+          </div>
+          <input v-model="c.track.marks" class="full small" placeholder="Marks you've placed, summons, terrain effects" style="margin-top: 0.4rem" />
+          <button class="small" style="margin-top: 0.5rem" @click="endFight">End of fight</button>
+          <p class="small muted">End of fight: vigor, statuses, effects, stance, tokens and power dice clear; you gain 1 personal resolve; HP rises to the next 25% mark, or to 50% if you were at 25% or lower (p85, p99).</p>
           <h4>Your turn</h4>
           <p class="small">Move up to your speed ({{ cls.stats.speed }}), then two turn actions. One attack per turn, and no repeating the same ability.</p>
           <h4>Abilities</h4>
           <ul class="small tight">
-            <li v-for="a in abilities" :key="a.name"><b>{{ a.name }}</b> ({{ a.cost }})</li>
+            <li v-for="{ ability: a } in abilities" :key="a.name"><b>{{ a.name }}</b> ({{ a.cost }})</li>
           </ul>
         </template>
         <p v-else class="muted">Choose a job to track grid fights.</p>
