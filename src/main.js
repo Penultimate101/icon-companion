@@ -5,9 +5,10 @@ import Roster from './views/Roster.vue'
 import Builder from './views/Builder.vue'
 import Sheet from './views/Sheet.vue'
 import Compendium from './views/Compendium.vue'
-import Rules from './views/Rules.vue'
+import Reference from './views/Reference.vue'
 import LevelUp from './views/LevelUp.vue'
 import Party from './views/Party.vue'
+import stickyFit from './lib/stickyFit.js'
 import './style.css'
 
 const router = createRouter({
@@ -18,10 +19,11 @@ const router = createRouter({
     { path: '/sheet/:id', component: Sheet, props: true },
     { path: '/level/:id', component: LevelUp, props: true },
     { path: '/compendium/:tab?/:item?', component: Compendium, props: true },
-    { path: '/rules', component: Rules },
+    { path: '/reference', component: Reference },
+    { path: '/rules', redirect: '/reference' },
     { path: '/party', component: Party },
   ],
   scrollBehavior: () => ({ top: 0 }),
 })
 
-createApp(App).use(router).mount('#app')
+createApp(App).use(router).directive('sticky-fit', stickyFit).mount('#app')

@@ -1,4 +1,5 @@
 <script setup>
+import KwDef from '../components/KwDef.vue'
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import KText from '../components/KText.vue'
@@ -99,7 +100,7 @@ function open(t, item) {
   <template v-if="tab === 'jobs'">
     <div v-if="job" class="detail">
       <router-link to="/compendium/jobs" class="small">← All jobs</router-link>
-      <h2 :style="{ color: colorOf(job.class) }">{{ job.name }} <span class="muted small">{{ job.class }}</span></h2>
+      <h2 :style="{ '--cc': colorOf(job.class) }" data-cc>{{ job.name }} <span class="muted small">{{ job.class }}</span></h2>
       <h3>How it plays</h3>
       <p><KText :text="job.playstyle" /></p>
       <h3>Traits</h3>
@@ -110,10 +111,10 @@ function open(t, item) {
       <h3>Limit break: {{ job.limit_break.name }} ({{ job.limit_break.resolve }} resolve)</h3>
       <p><b>{{ jobItemSummary(job.name, job.limit_break.name) }}</b></p>
       <p class="small"><KText :text="job.limit_break.text" /></p>
-      <p v-if="job.limit_break.ultimate" class="small"><b>Ultimate (tier III):</b> <KText :text="job.limit_break.ultimate" /></p>
+      <p v-if="job.limit_break.ultimate" class="small"><b>Ultimate (chapter III):</b> <KText :text="job.limit_break.ultimate" /></p>
       <template v-for="tier in [1, 2, 3]" :key="tier">
-        <h3>Tier {{ tier }} abilities</h3>
-        <p v-if="tier === 3 && job.chapter3_trait" class="small trait"><b>Tier III trait.</b> <KText :text="job.chapter3_trait" /></p>
+        <h3>Chapter {{ ['', 'I', 'II', 'III'][tier] }} abilities</h3>
+        <p v-if="tier === 3 && job.chapter3_trait" class="small trait"><b>Chapter III trait.</b> <KText :text="job.chapter3_trait" /></p>
         <AbilityCard v-for="a in job.abilities.filter((x) => x.chapter === tier)" :key="a.name" :ability="a" :job="job" :color="colorOf(job.class)" />
       </template>
       <template v-if="job.extra_raw">
@@ -128,7 +129,7 @@ function open(t, item) {
     </div>
     <template v-else>
       <div v-for="k in CLASSES" :key="k.name" class="class-block">
-        <h2 :style="{ color: k.color }">{{ k.name }} <span class="small muted">complexity {{ k.complexity.toLowerCase() }}</span></h2>
+        <h2 :style="{ '--cc': k.color }" data-cc>{{ k.name }} <span class="small muted">complexity {{ k.complexity.toLowerCase() }}</span></h2>
         <p class="small"><b>Strengths:</b> {{ k.strengths }} <b>Weaknesses:</b> {{ k.weaknesses }}</p>
         <p class="small muted">HP {{ k.stats.hp }} · Defense {{ k.stats.defense }} · Speed {{ k.stats.speed }} · {{ k.stats.die }} + {{ k.stats.fray }} fray · Basic attack {{ k.stats.basic }}</p>
         <div class="grid cards4">
@@ -146,10 +147,10 @@ function open(t, item) {
     <div class="row gap wrap filters">
       <input v-model="q" placeholder="Search abilities, e.g. shove, heal, teleport" class="grow" />
       <select v-model.number="tierFilter">
-        <option :value="0">All tiers</option>
-        <option :value="1">Tier I</option>
-        <option :value="2">Tier II</option>
-        <option :value="3">Tier III</option>
+        <option :value="0">All chapters</option>
+        <option :value="1">Chapter I</option>
+        <option :value="2">Chapter II</option>
+        <option :value="3">Chapter III</option>
       </select>
       <select v-model="classFilter">
         <option value="">All classes</option>
@@ -169,11 +170,7 @@ function open(t, item) {
     <dl class="facts kwlist">
       <template v-for="k in keywordList" :key="k.base">
         <dt>{{ k.term }} <span v-if="k.page" class="small muted">p{{ k.page }}</span></dt>
-        <dd>
-          <div v-if="k.plain">{{ k.plain }}</div>
-          <div v-if="k.book" class="small muted">Book: {{ k.book }}</div>
-          <div v-if="k.note" class="small note">{{ k.note }}</div>
-        </dd>
+        <dd><KwDef :entry="k" /></dd>
       </template>
     </dl>
   </template>

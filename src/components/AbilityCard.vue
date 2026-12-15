@@ -26,12 +26,11 @@ const summary = computed(() => abilitySummary(props.job, props.ability))
       </div>
       <div class="meta">
         {{ ability.cost }}<template v-if="ability.tags"> · {{ ability.tags }}</template>
-        <template v-if="ability.chapter > 1"> · Tier {{ ability.chapter }}</template>
+        <template v-if="ability.chapter > 1"> · Chapter {{ ['', 'I', 'II', 'III'][ability.chapter] }}</template>
       </div>
     </div>
     <p class="summary">
       <KText :text="summary.text" />
-      <span v-if="!summary.plain" class="muted small"> (from the book; plain summary coming)</span>
     </p>
     <p v-if="talent && ability.talents?.[talent - 1]" class="small taken">
       <b>Talent {{ talent === 1 ? 'I' : 'II' }}:</b> <KText :text="ability.talents[talent - 1]" />

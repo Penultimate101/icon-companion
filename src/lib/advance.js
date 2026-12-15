@@ -23,7 +23,7 @@ export const ADVANCE_RULES = {
   xp: 'Level 0 becomes level 1 after the first session. After that, at 7 xp you gain +1 ap (at a camp, interlude or session end), and at 15 xp you clear the bar and bank a level up, taken at the end of an interlude or session. You can’t level past the campaign’s current chapter (p14).',
   ap: 'Ability points (ap) buy a new ability or one talent for an ability you know. Each ability has two talents, and you pick only one of them (p113).',
   mastery: 'Mastery points unlock an ability’s mastery. You get them at levels 3, 7, 10 and 12, and at levels 4 and 8 if you keep your jobs instead of taking a new one (p113).',
-  chapter: 'New abilities must come from your current chapter or lower: chapter 1 is levels 0 to 4, chapter 2 is 5 to 8, chapter 3 is 9 to 12 (p113).',
+  chapter: 'New abilities must come from your current chapter or lower: chapter I is levels 0 to 4, chapter II is 5 to 8, chapter III is 9 to 12 (p113).',
   loadout: 'You take at most 6 abilities on an expedition, and at least half must match your primary job’s class. Only your primary job’s class and job traits and limit break apply (p112-113).',
   jobs: 'At levels 4 and 8 you either take another job (+2 ap) or stay focused (+1 mastery point). Any job from any class is allowed (p113).',
   relics: 'Relics come at levels 2, 6 and 9 and grow as you infuse dust into them. The relic list is not in this app yet; note yours on the sheet.',
@@ -96,7 +96,7 @@ export function jobSlots(c) {
   return n
 }
 
-// Story side budgets.
+// Narrative budgets.
 export function powersAllowed(c) {
   let n = 1
   for (const l of LEVELS) {

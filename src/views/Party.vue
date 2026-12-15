@@ -66,7 +66,7 @@ const time = (t) => new Date(t).toLocaleString([], { weekday: 'short', hour: '2-
           <tr><th>Name</th><th>Bond / job</th><th>Effort used</th><th>Strain</th><th>HP</th><th>Wounds</th><th>xp</th><th>Dust</th><th></th></tr>
           <tr v-for="c in members" :key="c.id">
             <td><router-link :to="`/sheet/${c.id}`">{{ c.name || 'Unnamed' }}</router-link></td>
-            <td>{{ bondOf(c)?.name.replace('The ', '') || '?' }} / <span :style="{ color: classOf(c)?.color }">{{ jobOf(c)?.name || '?' }}</span> {{ c.level }}</td>
+            <td>{{ bondOf(c)?.name.replace('The ', '') || '?' }} / <span :style="{ '--cc': classOf(c)?.color }" data-cc>{{ jobOf(c)?.name || '?' }}</span> {{ c.level }}</td>
             <td>{{ c.track.effort }} / {{ maxEffort(c) }}</td>
             <td>{{ c.track.strain }} / {{ maxStrain(c) }}</td>
             <td>{{ c.track.hp ?? '?' }} / {{ maxHp(c) ?? '?' }}</td>

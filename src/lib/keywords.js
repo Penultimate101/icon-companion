@@ -77,3 +77,13 @@ export function keywordsIn(texts) {
 
 // Shared tooltip state.
 export const tip = reactive({ entry: null, x: 0, y: 0, pinned: false })
+
+// How a definition is shown everywhere (tooltips, compendium, sheet, quick reference).
+// 'book-first': the book's wording leads; a plain note follows where we have one.
+// 'plain-first': the plain summary leads; the book wording sits behind a click.
+export const KW_MODE = 'book-first'
+export function defOf(e) {
+  if (!e) return { main: '', extra: null }
+  if (KW_MODE === 'plain-first') return { main: e.plain || e.book, extra: e.plain && e.book ? e.book : null }
+  return { main: e.book || e.plain, extra: e.book && e.plain ? e.plain : null }
+}

@@ -128,7 +128,7 @@ const peekAbility = computed(() => (peek.value ? abilityByName(peek.value) : nul
     <div class="sheet-head">
       <div>
         <h1>Level up: {{ c.name || 'Unnamed character' }}</h1>
-        <div class="meta">{{ bond?.name || 'No bond' }} · {{ owned.join(', ') || 'No job' }} · Level {{ c.level }} · Chapter {{ chapter }}</div>
+        <div class="meta">{{ bond?.name || 'No bond' }} · {{ owned.join(', ') || 'No job' }} · Level {{ c.level }} · Chapter {{ ['', 'I', 'II', 'III'][chapter] }}</div>
       </div>
       <div class="row gap">
         <router-link class="button ghost" :to="`/sheet/${c.id}`">Sheet</router-link>
@@ -154,13 +154,13 @@ const peekAbility = computed(() => (peek.value ? abilityByName(peek.value) : nul
             <button class="small" :disabled="c.level <= 0" @click="setLevel(c.level - 1)">−</button>
             <b>Level {{ c.level }}</b>
             <button class="small" :disabled="c.level >= 12" @click="setLevel(c.level + 1)">+</button>
-            <span class="muted small">Chapter {{ chapter }}</span>
+            <span class="muted small">Chapter {{ ['', 'I', 'II', 'III'][chapter] }}</span>
             <label class="inline small">xp <input v-model.number="c.xp" type="number" min="0" max="15" class="num" /> / 15</label>
           </div>
           <p v-if="c.xp >= 15" class="warn small">15 xp: clear the bar and take a level up at the end of an interlude or session.</p>
           <p v-else-if="c.level >= 1 && c.xp >= 7" class="small">7 xp or more: you have earned this level's bonus ap (counted in the table's total).</p>
           <table class="tbl level-table">
-            <tr><th>Lvl</th><th>Ch</th><th>Grid</th><th>Story</th><th>Total ap</th></tr>
+            <tr><th>Lvl</th><th>Ch</th><th>Tactical</th><th>Narrative</th><th>Total ap</th></tr>
             <tr v-for="l in LEVELS" :key="l.level" :class="{ current: l.level === c.level, future: l.level > c.level }">
               <td>{{ l.level }}</td><td>{{ l.chapter }}</td><td>{{ l.combat }}</td><td>{{ l.narrativeText }}</td><td>{{ l.ap }}</td>
             </tr>
@@ -174,12 +174,12 @@ const peekAbility = computed(() => (peek.value ? abilityByName(peek.value) : nul
           <div v-for="L in [4, 8].filter((x) => c.level >= x)" :key="L" class="trait">
             <b>Level {{ L }}</b>
             <div class="row gap wrap small">
-              Grid:
+              Tactical:
               <button class="small" :class="{ active: c.jobChoice[L] === 'new' }" @click="c.jobChoice[L] = 'new'">New job, +2 ap</button>
               <button class="small" :class="{ active: c.jobChoice[L] === 'same' }" @click="c.jobChoice[L] = 'same'">Stay focused, +1 mastery</button>
             </div>
             <div class="row gap wrap small" style="margin-top: 0.3rem">
-              Story:
+              Narrative:
               <button class="small" :class="{ active: c.bondChoice[L] === 'actions' }" @click="c.bondChoice[L] = 'actions'">Improve two actions</button>
               <button class="small" :class="{ active: c.bondChoice[L] === 'power' }" @click="c.bondChoice[L] = 'power'">Gain a bond power</button>
             </div>
@@ -221,7 +221,7 @@ const peekAbility = computed(() => (peek.value ? abilityByName(peek.value) : nul
 
         <!-- STORY SIDE -->
         <div v-if="bond" class="card section-card" @mouseenter="peekTopic = 'actions'; peek = null">
-          <h2>Story side: {{ bond.name }}</h2>
+          <h2>Narrative: {{ bond.name }}</h2>
           <h3>Bond powers</h3>
           <div v-for="p in ownPowers" :key="p.name" class="row-card card" :class="{ selected: hasPower(p.name) }">
             <div class="grow">
@@ -272,9 +272,9 @@ const peekAbility = computed(() => (peek.value ? abilityByName(peek.value) : nul
 
         <!-- ABILITIES -->
         <div v-for="g in groups" :key="g.job.name" class="card section-card" :style="{ borderTopColor: classColor(g.job.class) }">
-          <h2 :style="{ color: classColor(g.job.class) }">{{ g.job.name }} abilities</h2>
+          <h2 :style="{ '--cc': classColor(g.job.class) }" data-cc>{{ g.job.name }} abilities</h2>
           <template v-for="tier in [1, 2, 3]" :key="tier">
-            <h3>Tier {{ tier }}<span v-if="tier > chapter" class="muted small"> · unlocks in chapter {{ tier }}</span></h3>
+            <h3>Chapter {{ ['', 'I', 'II', 'III'][tier] }}<span v-if="tier > chapter" class="muted small"> · unlocks in chapter {{ tier }}</span></h3>
             <div
               v-for="a in allOf(g.job).filter((x) => x.chapter === tier)"
               :key="a.name"
@@ -320,10 +320,10 @@ const peekAbility = computed(() => (peek.value ? abilityByName(peek.value) : nul
         </div>
       </section>
 
-      <aside class="panel">
+      <aside v-sticky-fit="peekAbility?.ability.name" class="panel">
         <template v-if="peekAbility">
           <h3>{{ peekAbility.ability.name }}</h3>
-          <p class="small muted">{{ peekAbility.job.name }} · tier {{ peekAbility.ability.chapter }}</p>
+          <p class="small muted">{{ peekAbility.job.name }} · chapter {{ ['', 'I', 'II', 'III'][peekAbility.ability.chapter] }}</p>
           <AbilityCard :ability="peekAbility.ability" :job="peekAbility.job" :color="classColor(peekAbility.job.class)" :open="true" :key="peekAbility.ability.name" />
           <p class="small muted">{{ ADVANCE_RULES.ap }}</p>
         </template>

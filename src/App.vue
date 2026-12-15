@@ -1,5 +1,6 @@
 <script setup>
 import KeywordTip from './components/KeywordTip.vue'
+import { THEMES, theme } from './lib/theme.js'
 </script>
 
 <template>
@@ -9,8 +10,14 @@ import KeywordTip from './components/KeywordTip.vue'
       <router-link to="/">Characters</router-link>
       <router-link to="/party">Party</router-link>
       <router-link to="/compendium">Compendium</router-link>
-      <router-link to="/rules">How to play</router-link>
+      <router-link to="/reference">Quick reference</router-link>
     </nav>
+    <label class="theme-pick muted">
+      Colours
+      <select v-model="theme">
+        <option v-for="t in THEMES" :key="t.id" :value="t.id">{{ t.name }}</option>
+      </select>
+    </label>
   </header>
   <main class="page">
     <router-view />

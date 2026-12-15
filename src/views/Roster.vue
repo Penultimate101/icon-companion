@@ -34,14 +34,14 @@ function onImport(e) {
   <section class="hero">
     <h1>Your characters</h1>
     <p>
-      An ICON character has two halves. Your <b>bond</b> is who you are in the story: it sets your story actions, your
-      powers and how you earn xp. Your <b>job</b> is what you do in grid fights: it sets your HP, defense, speed and
+      An ICON character has two halves. Your <b>bond</b> is who you are in narrative play: it sets your actions, your
+      powers and how you earn xp. Your <b>job</b> is what you do in tactical combat: it sets your HP, defense, speed and
       abilities. The builder walks you through both, one choice at a time, and explains each option as you look at it.
     </p>
     <div class="row gap">
       <button class="primary" @click="create">New character</button>
       <label class="button">Import a file<input type="file" accept=".json,application/json" hidden @change="onImport" /></label>
-      <router-link class="button ghost" to="/rules">Read how to play first</router-link>
+      <router-link class="button ghost" to="/reference">Quick reference</router-link>
     </div>
     <p v-if="importError" class="error">{{ importError }}</p>
   </section>
@@ -61,8 +61,10 @@ function onImport(e) {
       <div class="small muted">{{ progress(c).done }} of {{ progress(c).total }} creation steps done</div>
       <div class="row gap wrap actions">
         <router-link class="button small" :to="`/build/${c.id}`">{{ progress(c).done === progress(c).total ? 'Edit' : 'Continue' }}</router-link>
-        <router-link class="button small" :to="`/sheet/${c.id}`">Sheet</router-link>
-        <router-link class="button small" :to="`/level/${c.id}`">Level up</router-link>
+        <template v-if="!progress(c).missing.length">
+          <router-link class="button small" :to="`/sheet/${c.id}`">Sheet</router-link>
+          <router-link class="button small" :to="`/level/${c.id}`">Level up</router-link>
+        </template>
         <button class="small ghost" @click="duplicateCharacter(c.id)">Copy</button>
         <button class="small ghost" @click="download(c)">Export</button>
         <button v-if="confirming !== c.id" class="small ghost danger" @click="confirming = c.id">Delete</button>

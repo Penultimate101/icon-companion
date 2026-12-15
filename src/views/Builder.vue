@@ -144,6 +144,12 @@ const missing = computed(() =>
       </li>
     </ol>
 
+    <div class="row gap nav-buttons nav-top">
+      <button class="ghost" :disabled="stepIndex === 0" @click="prev">Back</button>
+      <span class="muted small">Step {{ stepIndex + 1 }} of {{ STEPS.length }}</span>
+      <button v-if="stepIndex < STEPS.length - 1" class="primary" @click="next">Next: {{ STEPS[stepIndex + 1].label }}</button>
+      <button v-else class="primary" :disabled="missing.length > 0" @click="router.push(`/sheet/${c.id}`)">Open the sheet</button>
+    </div>
     <div class="two-col">
       <!-- ============ LEFT: the choice ============ -->
       <section class="choice">
@@ -151,22 +157,24 @@ const missing = computed(() =>
         <template v-if="step === 'concept'">
           <h2>Who are you?</h2>
           <p class="lead">Start with a one-line idea. The rest of the builder will help you match it to a bond and a job.</p>
-          <label>Name <input v-model="c.name" placeholder="What people call you" /></label>
-          <label>Pronouns <input v-model="c.pronouns" placeholder="Optional" /></label>
-          <label>Concept <input v-model="c.concept" placeholder="e.g. Ex-paramedic who can hear the dead" /></label>
-          <label
-            >Background
-            <textarea v-model="c.background" rows="3" placeholder="Where you come from: family, community, upbringing. One of your four free dots will reflect this."></textarea>
-          </label>
-          <label>Look <input v-model="c.look" placeholder="Optional: what people notice first" /></label>
+          <div class="form-grid">
+            <label class="field">Name <input v-model="c.name" placeholder="What people call you" /></label>
+            <label class="field">Pronouns <input v-model="c.pronouns" placeholder="Optional" /></label>
+            <label class="field wide">Concept <input v-model="c.concept" placeholder="e.g. Ex-paramedic who can hear the dead" /></label>
+            <label class="field wide"
+              >Background
+              <textarea v-model="c.background" rows="3" placeholder="Where you come from: family, community, upbringing. One of your four free dots will reflect this."></textarea>
+            </label>
+            <label class="field wide">Look <input v-model="c.look" placeholder="Optional: what people notice first" /></label>
+          </div>
         </template>
 
         <!-- BOND -->
         <template v-if="step === 'bond'">
           <h2>Choose a bond</h2>
           <p class="lead">
-            Your bond is who you are in the story. Hover or tap a bond to read it in full on the right, then press
-            Choose. Pick the one that sounds like your character; every bond is equally simple to play.
+            Your bond is who you are in narrative play. Click a bond to choose it and read it in full on the right; you can
+            change your mind until you move on.
           </p>
           <div class="grid cards2">
             <div
@@ -174,15 +182,12 @@ const missing = computed(() =>
               :key="b.id"
               class="card pick"
               :class="{ selected: c.bond === b.id, peek: peekBond === b.id }"
-              @mouseenter="peekBond = b.id"
-              @click="peekBond = b.id"
+              @click="chooseBond(b)"
             >
               <div class="card-title">{{ b.name.replace('The ', '') }}</div>
               <div class="meta">+2 {{ b.actions.join(' or ') }}</div>
               <p class="small">{{ BOND_MODERN[b.id] }}</p>
-              <button class="small" :class="{ primary: c.bond !== b.id }" @click.stop="chooseBond(b)">
-                {{ c.bond === b.id ? 'Chosen' : 'Choose' }}
-              </button>
+              <span v-if="c.bond === b.id" class="badge chosen">Chosen</span>
             </div>
           </div>
         </template>
@@ -193,7 +198,7 @@ const missing = computed(() =>
           <p v-if="!bond" class="warn">Choose a bond first.</p>
           <template v-else>
             <p class="lead">
-              {{ bond.name }} starts with <b>2 dots</b> in one of two story actions. Each dot is one die when you roll
+              {{ bond.name }} starts with <b>2 dots</b> in one of two actions. Each dot is one die when you roll
               that action. Pick the one your character leans on most.
             </p>
             <div class="grid cards2">
@@ -206,10 +211,7 @@ const missing = computed(() =>
               >
                 <div class="card-title">{{ a }}</div>
                 <p>{{ ACTIONS.find((x) => x.name === a).text }}</p>
-                <p class="small muted">
-                  With 2 dice: {{ pct(odds(2).partial) }} chance of at least a partial success, {{ pct(odds(2).clean) }} of a
-                  clean one.
-                </p>
+
               </div>
             </div>
           </template>
@@ -220,7 +222,7 @@ const missing = computed(() =>
           <h2>Choose one power</h2>
           <p v-if="!bond" class="warn">Choose a bond first.</p>
           <template v-else>
-            <p class="lead">Powers are what make your bond special in the story. You get one now and more as you level.</p>
+            <p class="lead">Powers are what make your bond special in narrative play. You get one now and more as you level.</p>
             <div class="row gap filters">
               <button class="small" :class="{ active: powerFilter === 'all' }" @click="powerFilter = 'all'">All</button>
               <button class="small" :class="{ active: powerFilter === 'always' }" @click="powerFilter = 'always'">Always on</button>
@@ -231,8 +233,7 @@ const missing = computed(() =>
               :key="p.name"
               class="card pick row-card"
               :class="{ selected: c.power === p.name, peek: peekPower === p.name }"
-              @mouseenter="peekPower = p.name"
-              @click="peekPower = p.name"
+              @click="c.power = p.name"
             >
               <div class="grow">
                 <div class="card-title">
@@ -240,9 +241,7 @@ const missing = computed(() =>
                 </div>
                 <p class="small"><KText :text="pSummary(p)" /></p>
               </div>
-              <button class="small" :class="{ primary: c.power !== p.name }" @click.stop="c.power = p.name">
-                {{ c.power === p.name ? 'Chosen' : 'Choose' }}
-              </button>
+              <span v-if="c.power === p.name" class="badge chosen">Chosen</span>
             </div>
           </template>
         </template>
@@ -251,7 +250,7 @@ const missing = computed(() =>
         <template v-if="step === 'dots'">
           <h2>Spend four dots</h2>
           <p class="lead">
-            Add <b>{{ remaining }}</b> more {{ remaining === 1 ? 'dot' : 'dots' }} to your story actions. No action can go above
+            Add <b>{{ remaining }}</b> more {{ remaining === 1 ? 'dot' : 'dots' }} to your actions. No action can go above
             3 at level 0. Each dot is one die.
           </p>
           <div class="dot-rows">
@@ -273,9 +272,7 @@ const missing = computed(() =>
                 <button class="small" :disabled="!c.dots[a.name]" @click="removeDot(a.name)">−</button>
                 <button class="small" :disabled="remaining <= 0 || (ratings[a.name] || 0) >= 3" @click="addDot(a.name)">+</button>
               </div>
-              <div class="small odds">
-                {{ ratings[a.name] || 0 }}d: {{ pct(odds(ratings[a.name] || 0).partial) }} / {{ pct(odds(ratings[a.name] || 0).clean) }}
-              </div>
+              <div class="small odds">{{ ratings[a.name] || 0 }}d</div>
             </div>
           </div>
         </template>
@@ -284,7 +281,7 @@ const missing = computed(() =>
         <template v-if="step === 'job'">
           <h2>Choose a class, then a job</h2>
           <p class="lead">
-            Your job is what you do in grid fights. Jobs sit in four classes, and the class sets your role and how
+            Your job is what you do in tactical combat. Jobs sit in four classes, and the class sets your role and how
             complex you'll find it. {{ CREATION.jobVsBond }}
           </p>
           <div class="grid cards4">
@@ -294,25 +291,23 @@ const missing = computed(() =>
               class="card pick class-card"
               :style="{ borderTopColor: k.color }"
               :class="{ selected: shownClass?.name === k.name }"
-              @click="peekClass = k.name; peekJob = null"
-              @mouseenter="peekClass = k.name"
+              @click="peekClass = k.name"
             >
-              <div class="card-title" :style="{ color: k.color }">{{ k.name }}</div>
+              <div class="card-title" :style="{ '--cc': k.color }" data-cc>{{ k.name }}</div>
               <div class="meta">Complexity: {{ k.complexity }}</div>
               <p class="small">{{ k.tagline }}</p>
               <p class="small muted">HP {{ k.stats.hp }} · Def {{ k.stats.defense }} · {{ k.stats.die }}</p>
             </div>
           </div>
           <template v-if="shownClass">
-            <h3 :style="{ color: shownClass.color }">{{ shownClass.name }} jobs</h3>
+            <h3 :style="{ '--cc': shownClass.color }" data-cc>{{ shownClass.name }} jobs</h3>
             <div
               v-for="j in jobsOfClass"
               :key="j.name"
               class="card pick row-card"
               :class="{ selected: c.job === j.name, peek: peekJob === j.name }"
               :style="{ borderLeftColor: shownClass.color }"
-              @mouseenter="peekJob = j.name"
-              @click="peekJob = j.name"
+              @click="chooseJob(j)"
             >
               <div class="grow">
                 <div class="card-title">
@@ -320,9 +315,7 @@ const missing = computed(() =>
                 </div>
                 <p class="small">{{ firstSentence(j.playstyle) }}</p>
               </div>
-              <button class="small" :class="{ primary: c.job !== j.name }" @click.stop="chooseJob(j)">
-                {{ c.job === j.name ? 'Chosen' : 'Choose' }}
-              </button>
+              <span v-if="c.job === j.name" class="badge chosen">Chosen</span>
             </div>
           </template>
         </template>
@@ -334,7 +327,7 @@ const missing = computed(() =>
           <p v-else-if="c.level > 0" class="note">This character is level {{ c.level }}. Learn and change abilities on the <router-link :to="`/level/${c.id}`">Level up</router-link> page.</p>
           <template v-else>
             <p class="lead">
-              Pick <b>{{ 2 - c.abilities.length }}</b> more from the {{ job.name }}'s tier I abilities. {{ CREATION.abilityTip }}
+              Pick <b>{{ 2 - c.abilities.length }}</b> more from the {{ job.name }}'s chapter I abilities. {{ CREATION.abilityTip }}
             </p>
             <div v-for="(a, i) in tier1" :key="a.name" class="pick-wrap" :class="{ selected: c.abilities.includes(a.name) }">
               <AbilityCard :ability="a" :job="job" :color="cls.color" :show-talents="false" />
@@ -408,7 +401,7 @@ const missing = computed(() =>
             <tr><th>Name</th><td>{{ c.name || '—' }}</td></tr>
             <tr><th>Bond</th><td>{{ bond?.name || '—' }}<template v-if="c.power">, power: {{ c.power }}</template></td></tr>
             <tr>
-              <th>Story actions</th>
+              <th>Actions</th>
               <td>{{ Object.entries(ratings).filter(([, n]) => n).map(([a, n]) => `${a} ${n}`).join(', ') || '—' }}</td>
             </tr>
             <tr><th>Job</th><td>{{ job ? `${job.name} (${job.class})` : '—' }}</td></tr>
@@ -418,22 +411,22 @@ const missing = computed(() =>
           <ol class="small">
             <li v-for="t in XP_TRIGGERS" :key="t">{{ t }}</li>
           </ol>
-          <router-link class="button primary" :to="`/sheet/${c.id}`">Open the character sheet</router-link>
         </template>
 
         <div class="row gap nav-buttons">
-          <button v-if="stepIndex > 0" class="ghost" @click="prev">Back</button>
+          <button class="ghost" :disabled="stepIndex === 0" @click="prev">Back</button>
           <button v-if="stepIndex < STEPS.length - 1" class="primary" @click="next">Next: {{ STEPS[stepIndex + 1].label }}</button>
+          <button v-else class="primary" :disabled="missing.length > 0" @click="router.push(`/sheet/${c.id}`)">Open the sheet</button>
         </div>
       </section>
 
       <!-- ============ RIGHT: the info panel ============ -->
-      <aside class="panel">
+      <aside v-sticky-fit="[step, shownBond?.id, shownPower?.name, shownClass?.name, shownJob?.name].join('|')" class="panel">
         <template v-if="step === 'concept'">
           <h3>ICON in 30 seconds</h3>
-          <p>Most play is story scenes: you say what you do, the GM sets the stakes, and you roll a few d6 for one of ten story actions. A 6 is a clean success, 4 or 5 is success with a cost.</p>
-          <p>Big fights happen on a grid with tactics-game rules. There your job does the work, not your story actions.</p>
-          <p class="small muted">Bond and job are independent: a librarian can still be a tank on the grid.</p>
+          <p>Most play is narrative play: you say what you do, the GM sets the stakes, and you roll a few d6 for one of ten actions. A 6 is a clean success, 4 or 5 is success with a cost.</p>
+          <p>Big fights use tactical combat on a grid. There your job does the work, not your actions.</p>
+          <p class="small muted">Bond and job are independent: a librarian can still be a tank in tactical combat.</p>
         </template>
 
         <template v-if="step === 'bond' || step === 'action'">
@@ -453,7 +446,7 @@ const missing = computed(() =>
             <p class="small"><KText :text="shownBond.second_wind" /></p>
             <h4>Special ability</h4>
             <p class="small"><KText :text="shownBond.special" /></p>
-            <h4>Powers (you pick one now)</h4>
+            <h4>Powers</h4>
             <ul class="small tight">
               <li v-for="p in shownBond.powers.filter((p) => !p.gambit)" :key="p.name">
                 <b>{{ p.name }}</b>: {{ powerSummary(shownBond.id, p.name) || firstSentence(p.text) }}
@@ -491,7 +484,7 @@ const missing = computed(() =>
 
         <template v-if="step === 'job'">
           <template v-if="shownJob">
-            <h3 :style="{ color: classColor(shownJob.class) }">{{ shownJob.name }}</h3>
+            <h3 :style="{ '--cc': classColor(shownJob.class) }" data-cc>{{ shownJob.name }}</h3>
             <h4>How it plays</h4>
             <p class="small"><KText :text="shownJob.playstyle" /></p>
             <h4>Traits (always on)</h4>
@@ -503,7 +496,7 @@ const missing = computed(() =>
             <p class="small muted">ICON 1.5 p{{ shownJob.pages[0] }}-{{ shownJob.pages[1] }}</p>
           </template>
           <template v-else-if="shownClass">
-            <h3 :style="{ color: shownClass.color }">{{ shownClass.name }}</h3>
+            <h3 :style="{ '--cc': shownClass.color }" data-cc>{{ shownClass.name }}</h3>
             <p><b>Strengths:</b> {{ shownClass.strengths }}</p>
             <p><b>Weaknesses:</b> {{ shownClass.weaknesses }}</p>
             <p><b>Complexity:</b> {{ shownClass.complexity }}</p>
@@ -524,7 +517,7 @@ const missing = computed(() =>
         <template v-if="step === 'abilities'">
           <h3>Reading an ability</h3>
           <dl class="facts small">
-            <dt>1 action / 2 actions</dt><dd>How much of your turn it uses. You get two turn actions plus a move each turn.</dd>
+            <dt>1 action / 2 actions</dt><dd>How much of your turn it uses. You get two actions plus a standard move each turn.</dd>
             <dt>Interrupt X</dt><dd>A reaction used outside your turn, X times a round.</dd>
             <dt>Attack</dt><dd>Roll a d20 against the target's defense. A miss still deals fray damage.</dd>
             <dt>Talents, Mastery</dt><dd>Upgrades you unlock later with ability points and mastery points. They unlock from level 1.</dd>
@@ -547,7 +540,7 @@ const missing = computed(() =>
 
         <template v-if="step === 'review'">
           <h3>Next</h3>
-          <p class="small">Open the sheet to see your character as one page: story side, grid side, and every keyword your abilities use. It has trackers for play, and you can print it.</p>
+          <p class="small">Open the sheet to see your character as one page: narrative and tactical pages, and every keyword your abilities use. It has trackers for play, and you can print it.</p>
           <p class="small">Export the character from the Characters page to send it to your GM.</p>
         </template>
       </aside>

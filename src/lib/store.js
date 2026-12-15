@@ -134,6 +134,16 @@ export function maxHp(c) {
 }
 
 // Steps of level 0 creation and whether each is complete.
+const STEP_LABELS = {
+  concept: 'Name',
+  bond: 'Bond',
+  action: 'Bond action',
+  power: 'Power',
+  dots: 'Four dots',
+  job: 'Class and job',
+  abilities: 'Two abilities',
+}
+
 export function progress(c) {
   const bond = bondOf(c)
   const steps = {
@@ -146,7 +156,8 @@ export function progress(c) {
     abilities: c.abilities.length >= 2,
   }
   const done = Object.values(steps).filter(Boolean).length
-  return { steps, done, total: Object.keys(steps).length }
+  const missing = Object.keys(steps).filter((k) => !steps[k]).map((key) => ({ key, label: STEP_LABELS[key] }))
+  return { steps, done, total: Object.keys(steps).length, missing }
 }
 
 export function touch(c) {

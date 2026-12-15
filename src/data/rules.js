@@ -1,6 +1,6 @@
 // Hand-written rules content for players. Page numbers refer to the ICON 1.5 playtest PDF.
-// Wording follows the project's player handout: "story action" = the ten actions,
-// "turn action" = one of your two actions per grid turn, "tier" = the book's "chapter".
+// Wording follows the book: "actions" (the ten action ratings), "chapter" (I, II, III),
+// "narrative play" and "tactical combat".
 
 export const ACTIONS = [
   { name: 'Traverse', text: 'Get somewhere: run a rooftop, lose a tail, drive the back lanes.' },
@@ -55,7 +55,7 @@ export const CREATION = {
     { n: 1, label: 'Life experience', hint: 'Work, travels, education: what you have done so far.' },
   ],
   abilityTip: 'The book’s default is the first two abilities listed for your job (p112).',
-  jobVsBond: 'Your job only matters on the grid, and your bond and story actions only matter off it. A clumsy character can still be a whirlwind in a fight (p46).',
+  jobVsBond: 'Your job only matters in tactical combat, and your bond and actions only matter in narrative play. A clumsy character can still be a whirlwind in a fight (p46).',
 }
 
 export const AMBITIONS = {
@@ -77,12 +77,12 @@ export const XP_TRIGGERS = [
 
 export const TRACKS = [
   { key: 'effort', name: 'Effort', text: 'What you spend to push (+1 die), aid a teammate, or lead a team action. Comes back at a camp or interlude, and through your bond’s second wind.' },
-  { key: 'strain', name: 'Strain', text: 'Harm of every kind outside grid fights. A controlled action that goes wrong costs about 1, a risky one 2, a desperate one 4. Fill it and take more, and you break.' },
-  { key: 'burdens', name: 'Burdens', text: 'Lasting harm you take when you break. Pick which story actions it affects: they roll at -1 die until it heals. Invoking a burden to get into trouble earns xp.' },
+  { key: 'strain', name: 'Strain', text: 'Harm of every kind in narrative play. A controlled action that goes wrong costs about 1, a risky one 2, a desperate one 4. Fill it and take more, and you break.' },
+  { key: 'burdens', name: 'Burdens', text: 'Lasting harm you take when you break. Pick which actions it affects: they roll at -1 die until it heals. Invoking a burden to get into trouble earns xp.' },
 ]
 
 export const GRID_TERMS = [
-  { term: 'HP', text: 'Hit points. Only exist in grid fights.' },
+  { term: 'HP', text: 'Hit points. Only used in tactical combat.' },
   { term: 'VIT', text: 'Vitality. How much vigor you gain at once.' },
   { term: 'Vigor', text: 'A shield over your HP. Damage hits vigor first. You lose it all at the end of a fight.' },
   { term: 'Defense', text: 'What a foe’s d20 attack roll has to reach to hit you.' },
@@ -97,7 +97,7 @@ export const GRID_TERMS = [
 export const POWER_TERMS = [
   { term: 'Knack', text: 'A specific area of skill. When it applies to a roll, you get +1 die (p35).' },
   { term: '1/session', text: 'Usable that many times per game session. Uses come back at the start of the next session (p35).' },
-  { term: 'Tier scaling', text: 'Some powers grow at tier II and III (the book says chapter II and III). At level 0 you are in tier I.' },
+  { term: 'Chapter scaling', text: 'Some powers grow at chapter II and III. At level 0 you are in chapter I.' },
   { term: 'Gambit', text: 'Once you have four powers from your own bond, you can take one power from any other bond instead (p35). Not available at level 0.' },
 ]
 

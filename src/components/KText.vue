@@ -6,7 +6,8 @@ const props = defineProps({ text: { type: String, default: '' }, plain: Boolean 
 // Lines starting with "- " or "• " become bullet lines.
 const lines = computed(() =>
   (props.text || '')
-    .split(/\n|\s•\s/)
+    .replace(/\s•\s/g, '\n• ')
+    .split('\n')
     .map((l) => l.trim())
     .filter(Boolean)
     .map((l) => ({ bullet: /^(-|•)\s/.test(l), segs: segments(l.replace(/^(-|•)\s/, '')) })),
@@ -29,7 +30,7 @@ function pin(e, entry) {
 <template>
   <span class="ktext">
     <template v-for="(line, i) in lines" :key="i">
-      <span :class="{ kbullet: line.bullet }">
+      <span :class="line.bullet ? 'kbullet' : 'kline'">
         <template v-for="(s, j) in line.segs" :key="j">
           <span
             v-if="s.k && !plain"
@@ -44,7 +45,6 @@ function pin(e, entry) {
           ><template v-else>{{ s.t }}</template>
         </template>
       </span>
-      <br v-if="i < lines.length - 1" />
     </template>
   </span>
 </template>
