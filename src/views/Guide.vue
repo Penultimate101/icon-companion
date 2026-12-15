@@ -50,6 +50,7 @@ const HABITS = [
         <li><b>Session end:</b> everyone checks their xp triggers. Level 0 characters reach level 1 after the first session (p15, p44).</li>
         <li><b>Chapters:</b> a campaign has three chapters of four levels each. You can't level past the chapter the campaign is in (p11, p15).</li>
       </ul>
+          <router-link class="small" :to="'/rules/expeditions'">Read the full rules →</router-link>
     </section>
 
     <section :id="'g-narrative'" class="card guide-sec">
@@ -69,6 +70,7 @@ const HABITS = [
         <li><b>Clocks</b> track bigger obstacles and threats, including fights you don't take to the grid (p26-27, p32).</li>
         <li><b>Your bond</b> drives this half. Ideals earn you xp, and bond powers bend the narrative rules (p34-35).</li>
       </ul>
+          <router-link class="small" :to="'/rules/narrative'">Read the full rules →</router-link>
     </section>
 
     <section :id="'g-tactical'" class="card guide-sec">
@@ -84,6 +86,7 @@ const HABITS = [
         <li><b>Defeat:</b> at 0 HP you're defeated and take a wound. An ally can rescue you (p81).</li>
       </ul>
       <p class="small muted">The book gives two rules for healing after a fight. See the Appendix in Quick reference.</p>
+          <router-link class="small" :to="'/rules/tactical'">Read the full rules →</router-link>
     </section>
 
     <section :id="'g-building'" class="card guide-sec">
@@ -111,6 +114,7 @@ const HABITS = [
         <li><b>Choices stay open.</b> Talents are one-or-the-other picks. At levels 4 and 8 you can train broadly (a new job) or deeply (mastery). In an interlude you can refocus and rebuild for dust (p112-113).</li>
         <li><b>Jobs fill roles.</b> Each class leans into a role, and many abilities set up allies through shoves, marks and triggered effects, so it pays to plan builds together.</li>
       </ul>
+          <router-link class="small" :to="'/rules/creation'">Read the full rules →</router-link>
     </section>
 
     <section :id="'g-habits'" class="card guide-sec">

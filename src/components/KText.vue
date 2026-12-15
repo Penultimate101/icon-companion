@@ -2,10 +2,12 @@
 import { computed } from 'vue'
 import { segments, tip } from '../lib/keywords.js'
 
-const props = defineProps({ text: { type: String, default: '' }, plain: Boolean })
+const props = defineProps({ text: { type: String, default: '' }, plain: Boolean, inline: Boolean })
 // Lines starting with "- " or "• " become bullet lines.
 const lines = computed(() =>
-  (props.text || '')
+  props.inline
+    ? [{ bullet: false, segs: segments(props.text || '') }]
+    : (props.text || '')
     .replace(/\s•\s/g, '\n• ')
     .split('\n')
     .map((l) => l.trim())

@@ -22,10 +22,10 @@ const router = createRouter({
     { path: '/compendium/:tab?/:item?', component: Compendium, props: true },
     { path: '/reference', component: Reference },
     { path: '/guide', component: Guide },
-    { path: '/rules', redirect: '/reference' },
+    { path: '/rules/:chapter?', component: () => import('./views/Rules.vue') },
     { path: '/party', component: Party },
   ],
-  scrollBehavior: () => ({ top: 0 }),
+  scrollBehavior: (to, from) => (to.path === from.path ? false : to.path.startsWith('/rules') ? false : { top: 0 }),
 })
 
 createApp(App).use(router).directive('sticky-fit', stickyFit).mount('#app')

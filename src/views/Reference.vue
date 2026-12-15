@@ -118,6 +118,7 @@ const hasMore = (e) => !!(e.body && e.body.length)
 <template>
   <div class="reference">
     <h1>Quick reference</h1>
+    <p class="small muted">Short versions for the table. The complete book rules are on the <router-link to="/rules">Rules</router-link> page.</p>
     <div class="ref-tools">
       <input v-model="q" type="search" class="grow" placeholder="Search all rules and keywords, e.g. push, vigor, shove" />
       <select v-model="focus">
