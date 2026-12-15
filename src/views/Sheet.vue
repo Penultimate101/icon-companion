@@ -391,7 +391,7 @@ function printSheet() {
         <dl class="facts small kwlist">
           <template v-for="k in keywords" :key="k.base">
             <dt>{{ k.term }}</dt>
-            <dd><KwDef :entry="k" :show-note="false" /></dd>
+            <dd><KwDef :entry="k" /></dd>
           </template>
         </dl>
       </section>

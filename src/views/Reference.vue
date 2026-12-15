@@ -2,7 +2,6 @@
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import KText from '../components/KText.vue'
-import KwDef from '../components/KwDef.vue'
 import { REFERENCE } from '../data/reference.js'
 import { JOBS, CLASSES, BONDS, jobItemSummary, abilitySummary, powerSummary, norm } from '../lib/data.js'
 import { allKeywords, keywordsIn, defOf } from '../lib/keywords.js'
@@ -107,7 +106,7 @@ function jump(id) {
   closed.value[id] = false
   document.getElementById('ref-' + id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
-const hasMore = (e) => (e.body && e.body.length) || (e.keyword && (defOf(e.keyword).extra || e.keyword.note))
+const hasMore = (e) => (e.body && e.body.length) || (e.keyword && defOf(e.keyword).extra)
 </script>
 
 <template>
@@ -143,7 +142,7 @@ const hasMore = (e) => (e.body && e.body.length) || (e.keyword && (defOf(e.keywo
               <span class="ref-meta">{{ e.tag }}<template v-if="e.page"> p{{ e.page }}</template></span>
             </summary>
             <div class="ref-body">
-              <KwDef v-if="e.keyword" :entry="e.keyword" />
+              <div v-if="e.keyword" class="kw-extra small"><span class="kw-extra-label">In short:</span> {{ defOf(e.keyword).extra }}</div>
               <template v-else>
                 <div v-for="(b, i) in e.body" :key="i" class="small"><KText :text="b" /></div>
               </template>

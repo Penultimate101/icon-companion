@@ -1,4 +1,5 @@
 import { GLOSSARY, keywordDefs, norm } from './data.js'
+import BOOK_EXTRA from '../data/keywords-book-extra.json'
 import { reactive } from 'vue'
 
 // One entry per keyword: plain definition first (from summaries/keywords.json), book text second.
@@ -21,6 +22,7 @@ for (const [k, r] of keywordDefs) {
   const key = norm(baseOf(r.term))
   const e = entries.get(key) || { term: r.term, base: baseOf(r.term), book: null }
   e.plain = r.definition
+  if (!e.book && BOOK_EXTRA[r.term]) e.book = BOOK_EXTRA[r.term]
   e.page = r.page
   e.note = r.note || null
   e.usedBy = r.used_by || []
@@ -41,7 +43,16 @@ export function lookup(word) {
   return null
 }
 
-export const allKeywords = () => [...entries.values()].sort((a, b) => a.base.localeCompare(b.base))
+// Same book text under two names (Blind/Blinded, [D]/Damage die): list it once, keeping the one with a page.
+export const allKeywords = () => {
+  const byText = new Map()
+  for (const e of entries.values()) {
+    const k = e.book || e.term
+    const prev = byText.get(k)
+    if (!prev || (!prev.page && e.page)) byText.set(k, e)
+  }
+  return [...byText.values()].sort((a, b) => a.base.localeCompare(b.base))
+}
 
 // Regex over all bases, longest first, with optional suffixes and an optional number.
 const bases = [...new Set([...entries.values()].map((e) => e.base))]
@@ -78,12 +89,11 @@ export function keywordsIn(texts) {
 // Shared tooltip state.
 export const tip = reactive({ entry: null, x: 0, y: 0, pinned: false })
 
-// How a definition is shown everywhere (tooltips, compendium, sheet, quick reference).
-// 'book-first': the book's wording leads; a plain note follows where we have one.
-// 'plain-first': the plain summary leads; the book wording sits behind a click.
-export const KW_MODE = 'book-first'
+// Definitions show the book's wording (Heinrich, 15 Dec 2026). A short plain note is added
+// only for the few long, fiddly entries listed here. Book-conflict notes are GM-facing and
+// are kept in the data but not shown.
+export const SHORT_NOTES = new Set(['Bomb', 'Wild card', 'Vigilance', 'Summon', 'Combo', 'Interrupt'])
 export function defOf(e) {
   if (!e) return { main: '', extra: null }
-  if (KW_MODE === 'plain-first') return { main: e.plain || e.book, extra: e.plain && e.book ? e.book : null }
-  return { main: e.book || e.plain, extra: e.book && e.plain ? e.plain : null }
+  return { main: e.book || e.plain, extra: e.book && e.plain && SHORT_NOTES.has(e.base) ? e.plain : null }
 }
