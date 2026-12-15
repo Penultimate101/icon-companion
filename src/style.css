@@ -164,7 +164,16 @@ input[type='radio'], input[type='checkbox'] { accent-color: var(--accent); }
 .trait { margin: 0.4rem 0 0.6rem; }
 .row-card .boxes { margin-top: 0.3rem; }
 .row-card { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.7rem; }
-details.book-inline summary { cursor: pointer; color: var(--accent2); font-size: 0.8rem; }
+details.book-inline summary, .book-toggle {
+  cursor: pointer; color: var(--accent2); font-size: 0.82rem; font-weight: 600;
+  display: inline-block; margin-top: 0.3rem; padding: 0.1rem 0.55rem; border: 1px solid color-mix(in srgb, var(--accent2) 45%, transparent);
+  border-radius: 999px; background: color-mix(in srgb, var(--accent2) 7%, transparent); list-style: none;
+}
+details.book-inline summary::-webkit-details-marker { display: none; }
+details.book-inline summary::before { content: '▸ '; }
+details.book-inline[open] summary::before { content: '▾ '; }
+details.book-inline[open] summary { margin-bottom: 0.3rem; }
+.book-toggle:hover, details.book-inline summary:hover { background: color-mix(in srgb, var(--accent2) 15%, transparent); }
 details.book-inline[open] { color: color-mix(in srgb, var(--text) 85%, var(--bg)); font-size: 0.86rem; }
 
 /* definition lists and tables */
@@ -365,3 +374,20 @@ button.bad { background: var(--hard); color: var(--on-accent); border-color: var
 .card.inner { background: var(--card2); }
 .habits td { vertical-align: top; padding: 0.4rem 0.6rem; }
 .habits td:first-child { color: var(--muted); width: 40%; }
+
+/* Expand bar: a full-width strip at the foot of an ability card with a turning chevron. */
+.ability { padding-bottom: 0; overflow: hidden; }
+.expand-bar {
+  display: flex; align-items: center; justify-content: center; gap: 0.45rem; width: calc(100% + 2rem);
+  margin: 0.6rem -1rem 0; padding: 0.3rem 0; border: none; border-top: 1px solid var(--line); border-radius: 0;
+  background: color-mix(in srgb, var(--accent2) 8%, var(--card)); color: var(--accent2); font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer;
+}
+.expand-bar:hover { background: color-mix(in srgb, var(--accent2) 18%, var(--card)); }
+.expand-bar .chev {
+  width: 0.55rem; height: 0.55rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translate(-2px, -2px); transition: transform 0.15s;
+}
+.expand-bar.open .chev { transform: rotate(-135deg) translate(-2px, -2px); }
+@media print { .expand-bar { display: none; } }
+.ability .book .sub { font-weight: 700; margin-top: 0.7rem; color: var(--accent); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; }

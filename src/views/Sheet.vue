@@ -355,7 +355,7 @@ function printSheet() {
           </div>
           <div v-for="t in job.traits" :key="t.name" class="small trait">
             <b>{{ t.name }}:</b> <KText :text="jobItemSummary(job.name, t.name) || t.text" />
-            <details class="book-inline"><summary>Book wording</summary><KText :text="t.text" /></details>
+            <details class="book-inline"><summary>Book text</summary><KText :text="t.text" /></details>
           </div>
           <div class="small trait"><b>{{ cls.special.name }}:</b> <KText :text="cls.special.text" /></div>
           <h4>Abilities</h4>
@@ -374,7 +374,7 @@ function printSheet() {
             <span class="small muted">({{ c.level >= 1 ? '' : 'unlocks at level 1, ' }}{{ job.limit_break.resolve }} resolve)</span>
           </h4>
           <p class="small"><b>{{ jobItemSummary(job.name, job.limit_break.name) }}</b></p>
-          <details class="book-inline"><summary>Book wording</summary><KText :text="job.limit_break.text" /></details>
+          <details class="book-inline"><summary>Book text</summary><KText :text="job.limit_break.text" /></details>
           <p v-if="chapter >= 3 && job.limit_break.ultimate" class="small"><b>Ultimate:</b> <KText :text="job.limit_break.ultimate" /></p>
           <template v-if="chapter >= 3 && job.chapter3_trait">
             <h4>Chapter III trait</h4>

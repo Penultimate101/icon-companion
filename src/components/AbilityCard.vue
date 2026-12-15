@@ -39,7 +39,6 @@ const summary = computed(() => abilitySummary(props.job, props.ability))
       <b>Mastery, {{ ability.mastery.name }}:</b> <KText :text="ability.mastery.text" />
     </p>
     <slot />
-    <button class="link" @click.stop="expanded = !expanded">{{ expanded ? 'Hide' : 'Show' }} full rules</button>
     <div v-if="expanded" class="book">
       <p v-if="ability.flavor" class="flavor">{{ ability.flavor }}</p>
       <p v-for="(r, i) in ability.rules" :key="i">
@@ -54,5 +53,8 @@ const summary = computed(() => abilitySummary(props.job, props.ability))
         <p><KText :text="ability.mastery.text" /></p>
       </template>
     </div>
+    <button class="expand-bar" :class="{ open: expanded }" :aria-expanded="expanded" :title="expanded ? 'Hide the book text' : 'Show the full book text'" @click.stop="expanded = !expanded">
+      <span class="chev" aria-hidden="true"></span><span class="expand-label">Book text</span>
+    </button>
   </div>
 </template>
