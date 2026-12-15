@@ -5,7 +5,7 @@ import KText from '../components/KText.vue'
 import AbilityCard from '../components/AbilityCard.vue'
 import { BONDS, JOBS, CLASSES, powerSummary, firstSentence, jobItemSummary } from '../lib/data.js'
 import { allKeywords } from '../lib/keywords.js'
-import { BOND_MODERN, STARTER_PICKS, HARDER_STARTS } from '../data/rules.js'
+import { BOND_MODERN } from '../data/rules.js'
 
 const props = defineProps({ tab: String, item: String })
 const router = useRouter()
@@ -100,8 +100,6 @@ function open(t, item) {
     <div v-if="job" class="detail">
       <router-link to="/compendium/jobs" class="small">← All jobs</router-link>
       <h2 :style="{ color: colorOf(job.class) }">{{ job.name }} <span class="muted small">{{ job.class }}</span></h2>
-      <p v-if="STARTER_PICKS[job.name]" class="good small">{{ STARTER_PICKS[job.name] }}</p>
-      <p v-if="HARDER_STARTS[job.name]" class="warn small">{{ HARDER_STARTS[job.name] }}</p>
       <h3>How it plays</h3>
       <p><KText :text="job.playstyle" /></p>
       <h3>Traits</h3>
@@ -136,8 +134,6 @@ function open(t, item) {
         <div class="grid cards4">
           <div v-for="j in JOBS.filter((x) => x.class === k.name)" :key="j.name" class="card pick" :style="{ borderTopColor: k.color }" @click="open('jobs', j.name)">
             <div class="card-title">{{ j.name }}</div>
-            <span v-if="STARTER_PICKS[j.name]" class="badge good">good first job</span>
-            <span v-if="HARDER_STARTS[j.name]" class="badge hard">harder start</span>
             <p class="small">{{ firstSentence(j.playstyle) }}</p>
           </div>
         </div>

@@ -54,7 +54,7 @@ export const CREATION = {
     { n: 2, label: 'Personal qualities', hint: 'What you are like as a person.' },
     { n: 1, label: 'Life experience', hint: 'Work, travels, education: what you have done so far.' },
   ],
-  abilityTip: 'Not sure? The book suggests taking the first two abilities listed for your job (p112). You will get more at level 1.',
+  abilityTip: 'The book’s default is the first two abilities listed for your job (p112).',
   jobVsBond: 'Your job only matters on the grid, and your bond and story actions only matter off it. A clumsy character can still be a whirlwind in a fight (p46).',
 }
 
@@ -111,16 +111,3 @@ export const GEAR = {
   reskin: 'The kits are written for the book’s fantasy world. Your GM may swap items for modern equivalents (a phone for a journal, a car for a mount).',
 }
 
-// Proposed starter guidance. The book rates classes, not jobs; these job picks read each job's Playstyle text.
-export const STARTER_PICKS = {
-  'Demon Slayer': 'Good first job: attack every other turn for a slow but reliable rhythm.',
-  Freelancer: 'Good first job: one clear rule of thumb, fight from exactly range 3.',
-  Geomancer: 'Good first job: big, slow area hits that reward teamwork.',
-  Harvester: 'Good first support job: rewards attacking, so it plays like a fighter.',
-}
-export const HARDER_STARTS = {
-  Seer: 'Harder start: uses a card deck mechanic, and the book calls it high complexity.',
-  Fool: 'Harder start: lots of dice stacking and gambles to track.',
-  Colossus: 'Harder start: gets stronger at low HP, so mistakes are costly.',
-  Knave: 'Harder start: inflicts statuses on itself on purpose.',
-}

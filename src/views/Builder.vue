@@ -6,7 +6,7 @@ import AbilityCard from '../components/AbilityCard.vue'
 import { BONDS, JOBS, CLASSES, powerSummary, firstSentence, jobItemSummary } from '../lib/data.js'
 import { getCharacter, actionRatings, dotsSpent, bondOf, jobOf, classOf, progress, touch } from '../lib/store.js'
 import {
-  ACTIONS, BOND_MODERN, CREATION, odds, AMBITIONS, POWER_TERMS, GEAR, STARTER_PICKS, HARDER_STARTS, XP_TRIGGERS,
+  ACTIONS, BOND_MODERN, CREATION, odds, AMBITIONS, POWER_TERMS, GEAR, XP_TRIGGERS,
 } from '../data/rules.js'
 
 const props = defineProps({ id: String, step: String })
@@ -317,8 +317,6 @@ const missing = computed(() =>
               <div class="grow">
                 <div class="card-title">
                   {{ j.name }}
-                  <span v-if="STARTER_PICKS[j.name]" class="badge good">good first job</span>
-                  <span v-if="HARDER_STARTS[j.name]" class="badge hard">harder start</span>
                 </div>
                 <p class="small">{{ firstSentence(j.playstyle) }}</p>
               </div>
@@ -338,7 +336,7 @@ const missing = computed(() =>
               Pick <b>{{ 2 - c.abilities.length }}</b> more from the {{ job.name }}'s tier I abilities. {{ CREATION.abilityTip }}
             </p>
             <div v-for="(a, i) in tier1" :key="a.name" class="pick-wrap" :class="{ selected: c.abilities.includes(a.name) }">
-              <AbilityCard :ability="a" :job="job" :color="cls.color" :badge="i < 2 ? 'book tip' : ''" :show-talents="false" />
+              <AbilityCard :ability="a" :job="job" :color="cls.color" :show-talents="false" />
               <button
                 class="small pick-btn"
                 :class="{ primary: !c.abilities.includes(a.name) }"
@@ -434,7 +432,7 @@ const missing = computed(() =>
           <h3>ICON in 30 seconds</h3>
           <p>Most play is story scenes: you say what you do, the GM sets the stakes, and you roll a few d6 for one of ten story actions. A 6 is a clean success, 4 or 5 is success with a cost.</p>
           <p>Big fights happen on a grid with tactics-game rules. There your job does the work, not your story actions.</p>
-          <p class="small muted">Not sure what to play? Pick a bond that fits your idea first. The job can be anything; a librarian can still be a tank on the grid.</p>
+          <p class="small muted">Bond and job are independent: a librarian can still be a tank on the grid.</p>
         </template>
 
         <template v-if="step === 'bond' || step === 'action'">
@@ -493,8 +491,6 @@ const missing = computed(() =>
         <template v-if="step === 'job'">
           <template v-if="shownJob">
             <h3 :style="{ color: classColor(shownJob.class) }">{{ shownJob.name }}</h3>
-            <p v-if="STARTER_PICKS[shownJob.name]" class="good small">{{ STARTER_PICKS[shownJob.name] }}</p>
-            <p v-if="HARDER_STARTS[shownJob.name]" class="warn small">{{ HARDER_STARTS[shownJob.name] }}</p>
             <h4>How it plays</h4>
             <p class="small"><KText :text="shownJob.playstyle" /></p>
             <h4>Traits (always on)</h4>
@@ -530,7 +526,7 @@ const missing = computed(() =>
             <dt>1 action / 2 actions</dt><dd>How much of your turn it uses. You get two turn actions plus a move each turn.</dd>
             <dt>Interrupt X</dt><dd>A reaction used outside your turn, X times a round.</dd>
             <dt>Attack</dt><dd>Roll a d20 against the target's defense. A miss still deals fray damage.</dd>
-            <dt>Talents, Mastery</dt><dd>Upgrades you unlock later with ability points and mastery points. Ignore them for now.</dd>
+            <dt>Talents, Mastery</dt><dd>Upgrades you unlock later with ability points and mastery points. They unlock from level 1.</dd>
           </dl>
           <p class="small">Underlined words are keywords: hover or tap one for its meaning.</p>
           <p class="small muted">You can take up to six abilities into a job later, at least half of them your job's colour (p112).</p>
