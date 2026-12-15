@@ -1,0 +1,338 @@
+[
+ {
+  "job": "Bastion",
+  "kind": "ability",
+  "name": "Perseus",
+  "cost": "Interrupt 2",
+  "summary": "When an ally's area ability includes you, spread it 1 space further around you, and you can ignore its effects on yourself."
+ },
+ {
+  "job": "Bastion",
+  "kind": "ability",
+  "name": "Rook",
+  "cost": "2 actions, Attack",
+  "summary": "Hit and shove a foe, then gain a 1-space aura for a turn: foes in it are shoved further and get hit and shoved if they end their turn there."
+ },
+ {
+  "job": "Bastion",
+  "kind": "ability",
+  "name": "Great Giorgios",
+  "cost": "1 action",
+  "summary": "End your turn marking a foe in range 3; after its turn you charge up to 4 spaces at it and slam it back as far as you moved, dealing that much damage +2."
+ },
+ {
+  "job": "Demon Slayer",
+  "kind": "ability",
+  "name": "Soul Blade",
+  "cost": "1 action",
+  "summary": "A stance that builds a power die; spend its ticks when you attack to add a 3-space aether slash, and big spends also give you vigor."
+ },
+ {
+  "job": "Demon Slayer",
+  "kind": "ability",
+  "name": "Six Hells Trigram",
+  "cost": "1 action",
+  "summary": "End your turn marking a 2-space zone around you; next (slow) turn it activates, weakening foes inside and making them save to leave."
+ },
+ {
+  "job": "Demon Slayer",
+  "kind": "ability",
+  "name": "Wicked Sheath",
+  "cost": "1 action, attack",
+  "summary": "A shove attack that charges up each round you hold it, gaining extra damage, shove and accuracy until you land a hit."
+ },
+ {
+  "job": "Colossus",
+  "kind": "ability",
+  "name": "Gigaton Whip",
+  "cost": "1 action, Attack",
+  "summary": "Hit and shove a foe 2; if it slams into something, you catch it in mid air, carry it a space and drop it for extra damage."
+ },
+ {
+  "job": "Colossus",
+  "kind": "ability",
+  "name": "Raging Wolf",
+  "cost": "1 action",
+  "summary": "Only works while bloodied: lunge and slash a foe, and the lower your HP the more you add (leap and shove everyone, then do it all again)."
+ },
+ {
+  "job": "Colossus",
+  "kind": "ability",
+  "name": "Boiling Blood",
+  "cost": "Interrupt 1",
+  "summary": "When you're defeated, keep fighting at 1 HP until the end of your next turn, dealing bonus damage the whole time."
+ },
+ {
+  "job": "Knave",
+  "kind": "ability",
+  "name": "Intimidate",
+  "cost": "1 action, Mark",
+  "summary": "End your turn marking a distant foe; each time it hurts your side you close in and shove, and if you start next to it, it's stunned."
+ },
+ {
+  "job": "Knave",
+  "kind": "ability",
+  "name": "Sucker Punch",
+  "cost": "Interrupt 1",
+  "summary": "When a foe next to you makes a save, make it roll again and keep the second result."
+ },
+ {
+  "job": "Knave",
+  "kind": "ability",
+  "name": "Bleak Mercy",
+  "cost": "2 actions, attack",
+  "summary": "A heavy melee hit that ignores armor, vigor and defiance on a foe with 3 or more statuses; its combo stops nearby foes from being cured or saving."
+ },
+ {
+  "job": "Fool",
+  "kind": "ability",
+  "name": "Masquerade",
+  "cost": "Interrupt 1",
+  "summary": "When a foe uses an ability on you, swap places with a willing ally within 3 so it hits them instead."
+ },
+ {
+  "job": "Fool",
+  "kind": "ability",
+  "name": "Diablo",
+  "cost": "1 action, Attack, Range 3, Small Blast",
+  "summary": "Throw a cross-shaped blast that blinds the target and deals more area damage the more characters stand on its tips."
+ },
+ {
+  "job": "Fool",
+  "kind": "ability",
+  "name": "Chronotemper",
+  "cost": "1 action",
+  "summary": "Mark yourself or an ally: on other characters' turns they can gamble to dash around, hitting each adjacent foe they pass for 2."
+ },
+ {
+  "job": "Freelancer",
+  "kind": "ability",
+  "name": "Showdown",
+  "cost": "1 action, Range 3",
+  "summary": "Root yourself and call out a foe; if it ends its next turn 4 or more spaces away, you shoot it twice, and if it stays within 3 you can dash 2."
+ },
+ {
+  "job": "Freelancer",
+  "kind": "ability",
+  "name": "Warding Bolts",
+  "cost": "Interrupt 1, Range 3",
+  "summary": "On a crit or exceed, hang a field of bolts in the air; foes that start their turn inside and leave take damage and are dazed."
+ },
+ {
+  "job": "Freelancer",
+  "kind": "ability",
+  "name": "Soul Shot",
+  "cost": "1 action, Attack, Line 3",
+  "summary": "A piercing shot down a 3-space line that blinds the target, spares allies, and explodes in a big blinding blast on a finishing blow or exceed."
+ },
+ {
+  "job": "Shade",
+  "kind": "ability",
+  "name": "Assassinate",
+  "cost": "1 action, Range 3",
+  "summary": "End your turn picking a foe; after its turn you teleport next to it, stab it three times and blind it, then leap away."
+ },
+ {
+  "job": "Shade",
+  "kind": "ability",
+  "name": "Nocturne",
+  "cost": "Interrupt 1",
+  "summary": "When you trigger a finishing blow, cover the area around that foe in shadow clouds."
+ },
+ {
+  "job": "Shade",
+  "kind": "ability",
+  "name": "Incubus",
+  "cost": "1 action, Attack",
+  "summary": "Hit and mark a foe: whenever it and another foe end a turn next to each other, both take damage and are dazed."
+ },
+ {
+  "job": "Warden",
+  "kind": "ability",
+  "name": "Underway",
+  "cost": "1 action",
+  "summary": "Open leafy portals next to you; you and allies can step from one portal to any other as a free action."
+ },
+ {
+  "job": "Warden",
+  "kind": "ability",
+  "name": "Morrigan",
+  "cost": "1 action",
+  "summary": "End your turn; next (slow) turn a flock bursts out around you, letting allies dash and hide while foes are shoved and blinded."
+ },
+ {
+  "job": "Warden",
+  "kind": "ability",
+  "name": "Sidhe",
+  "cost": "1 action, attack",
+  "summary": "Hit and blind a foe and poison it: it takes 6 damage after its next turn, halved if it ends that turn next to an ally."
+ },
+ {
+  "job": "Chanter",
+  "kind": "ability",
+  "name": "Gentleness",
+  "cost": "1 action, Stance",
+  "summary": "A stance with a 1-space aura: everyone in it attacks worse and takes divine damage whenever they deal damage."
+ },
+ {
+  "job": "Chanter",
+  "kind": "ability",
+  "name": "Monogatari",
+  "cost": "1 action, gamble",
+  "summary": "Sing a random tale with a goal (attack, move far, help an ally...); allies who complete it are blessed and can fly 2."
+ },
+ {
+  "job": "Chanter",
+  "kind": "ability",
+  "name": "Chastise",
+  "cost": "1 action, Attack, Range 5",
+  "summary": "Seal a foe that can't dodge it; if it then damages the ally you chose, it takes divine damage three times."
+ },
+ {
+  "job": "Harvester",
+  "kind": "ability",
+  "name": "Crimson Bloom",
+  "cost": "1 action, range 4",
+  "summary": "Mark a character to build a power die each time it's hurt or attacks; at 6 it pays 6 HP for a burst of power and the mark jumps on."
+ },
+ {
+  "job": "Harvester",
+  "kind": "ability",
+  "name": "Fairy Ring",
+  "cost": "1 action",
+  "summary": "End your turn in a ring of mushrooms around you; foes who step in or out are teleported 2 and sealed."
+ },
+ {
+  "job": "Harvester",
+  "kind": "ability",
+  "name": "Dark Sliver",
+  "cost": "1 action, Attack, Range 2",
+  "summary": "Hit a foe and pin part of its soul to a nearby space; if it isn't standing there after its next turn, it takes piercing damage and is pacified."
+ },
+ {
+  "job": "Sealer",
+  "kind": "ability",
+  "name": "Divine Aegis",
+  "cost": "1 Action, Range 4",
+  "summary": "Mark an ally: foes must save before targeting them, and on a failed save the ally shrugs off that ability."
+ },
+ {
+  "job": "Sealer",
+  "kind": "ability",
+  "name": "Justice",
+  "cost": "Interrupt 1",
+  "summary": "On a crit or exceed, deal divine damage to foes around you, bless allies, then teleport 2."
+ },
+ {
+  "job": "Sealer",
+  "kind": "ability",
+  "name": "Open The Gates",
+  "cost": "1 action, Attack",
+  "summary": "Teleport and strike with a hit that can't miss the first time you use it, weaving teleports and shoves on an exceed."
+ },
+ {
+  "job": "Seer",
+  "kind": "ability",
+  "name": "Eclipse",
+  "cost": "1 action, Range 6",
+  "summary": "End your turn branding a space with star fire; next (slow) turn it burns whoever stands there, or explodes over a large area if it's empty."
+ },
+ {
+  "job": "Seer",
+  "kind": "ability",
+  "name": "Wish",
+  "cost": "Interrupt 1",
+  "summary": "When a big hit lands on an ally, it can't drop them below 1 HP and they're cured, but you sacrifice a quarter of your max HP."
+ },
+ {
+  "job": "Seer",
+  "kind": "ability",
+  "name": "The Tower",
+  "cost": "1 action, Attack, Range 5",
+  "summary": "Seal a foe that can't dodge it; after its turn a meteor hits everyone in a large area around it, allies included, and leaves a rock behind."
+ },
+ {
+  "job": "Enochian",
+  "kind": "ability",
+  "name": "Implode",
+  "cost": "1 action, Range 6",
+  "summary": "End your turn on a target space; next (slow) turn it pulls everything in a large blast toward it, and whoever is in the centre may be stunned."
+ },
+ {
+  "job": "Enochian",
+  "kind": "ability",
+  "name": "Pyroclast",
+  "cost": "1 action",
+  "summary": "After a chosen character's next turn, a magma spire erupts under them, lifting them up and burning and shoving everyone around it."
+ },
+ {
+  "job": "Enochian",
+  "kind": "ability",
+  "name": "Blackstar",
+  "cost": "2 actions, Attack, Range 8, Large Blast",
+  "summary": "A huge long-range blast that shatters the target, but costs half your max HP unless it's round 6 or later."
+ },
+ {
+  "job": "Geomancer",
+  "kind": "ability",
+  "name": "Realignment",
+  "cost": "2 actions",
+  "summary": "Purge every status from an adjacent character and turn each one into piercing damage around them; a foe can also be shattered."
+ },
+ {
+  "job": "Geomancer",
+  "kind": "ability",
+  "name": "Midas",
+  "cost": "Interrupt 1",
+  "summary": "After a foe's ability hits you or an ally, turn that character into a statue object until the start of their next turn."
+ },
+ {
+  "job": "Geomancer",
+  "kind": "ability",
+  "name": "Quaking Palm",
+  "cost": "1 action, Attack, Range 3",
+  "summary": "Hit and make a foe vulnerable; after its next turn it takes piercing damage for each object next to it."
+ },
+ {
+  "job": "Spellblade",
+  "kind": "ability",
+  "name": "Rampant Nail",
+  "cost": "1 action, Range 3",
+  "summary": "Plant a lightning spike; small hits near it charge it up until you detonate it to damage, shatter and shove everyone around it."
+ },
+ {
+  "job": "Spellblade",
+  "kind": "ability",
+  "name": "Sturmreiten",
+  "cost": "Interrupt 1",
+  "summary": "When a foe's ability damages you, flash 3 spaces in a line, damaging everyone you pass through."
+ },
+ {
+  "job": "Spellblade",
+  "kind": "ability",
+  "name": "Drifting Leaf",
+  "cost": "2 actions, Attack, Line 6",
+  "summary": "A heavy line attack that shatters the target, then lets you teleport away whenever a foe steps next to you until your next turn."
+ },
+ {
+  "job": "Stormbender",
+  "kind": "ability",
+  "name": "Deepwrath",
+  "cost": "1 action, mark",
+  "summary": "Mark a character to open a watery pit under them each turn; if they end a turn in a pit, drag them under and out of another pit."
+ },
+ {
+  "job": "Stormbender",
+  "kind": "ability",
+  "name": "Waterspout",
+  "cost": "1 actions",
+  "summary": "Summon a movable waterspout that sucks in characters near it and spits them out elsewhere at the end of your turn."
+ },
+ {
+  "job": "Stormbender",
+  "kind": "ability",
+  "name": "Eye Of The Storm",
+  "cost": "1 action, Attack, Range 8, Medium Blast",
+  "summary": "Drop a storm on a distant area, damaging those around its centre; a foe in the centre becomes vulnerable, while an ally there can fly 4."
+ }
+]
