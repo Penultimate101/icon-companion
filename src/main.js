@@ -6,6 +6,7 @@ import Builder from './views/Builder.vue'
 import Sheet from './views/Sheet.vue'
 import Compendium from './views/Compendium.vue'
 import Reference from './views/Reference.vue'
+import Guide from './views/Guide.vue'
 import LevelUp from './views/LevelUp.vue'
 import Party from './views/Party.vue'
 import stickyFit from './lib/stickyFit.js'
@@ -20,6 +21,7 @@ const router = createRouter({
     { path: '/level/:id', component: LevelUp, props: true },
     { path: '/compendium/:tab?/:item?', component: Compendium, props: true },
     { path: '/reference', component: Reference },
+    { path: '/guide', component: Guide },
     { path: '/rules', redirect: '/reference' },
     { path: '/party', component: Party },
   ],

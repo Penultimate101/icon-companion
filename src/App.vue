@@ -10,6 +10,7 @@ import { THEMES, theme } from './lib/theme.js'
       <router-link to="/">Characters</router-link>
       <router-link to="/party">Party</router-link>
       <router-link to="/compendium">Compendium</router-link>
+      <router-link to="/guide">Playing ICON</router-link>
       <router-link to="/reference">Quick reference</router-link>
     </nav>
     <label class="theme-pick muted">

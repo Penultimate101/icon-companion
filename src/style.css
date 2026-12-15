@@ -357,3 +357,11 @@ button.bad { background: var(--hard); color: var(--on-accent); border-color: var
   .ref-item > summary, .ref-item.flat { grid-template-columns: 1fr; gap: 0.1rem; }
   .ref-body { padding-left: 1.6rem; }
 }
+
+/* ---- guide ---- */
+.guide { max-width: 56rem; }
+.guide-sec { margin: 1rem 0; scroll-margin-top: 4.5rem; }
+.guide-sec li { margin: 0.35em 0; }
+.card.inner { background: var(--card2); }
+.habits td { vertical-align: top; padding: 0.4rem 0.6rem; }
+.habits td:first-child { color: var(--muted); width: 40%; }
