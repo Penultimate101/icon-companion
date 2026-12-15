@@ -82,11 +82,17 @@ const keywordGroup = computed(() => {
   return {
     id: 'keywords',
     title: target.value ? 'Keywords for this job' : 'Keywords',
-    entries: list.map((k) => ({ title: k.term, page: k.page, keyword: k, summary: defOf(k).main })),
+    entries: list.map((k) => {
+      const d = defOf(k)
+      // Fiddly keywords lead with the short note; the book wording opens below it.
+      return d.extra ? { title: k.term, page: k.page, summary: d.extra, body: [d.main] } : { title: k.term, page: k.page, keyword: k, summary: d.main }
+    }),
   }
 })
 
-const groups = computed(() => [focusGroup.value, ...REFERENCE, keywordGroup.value].filter(Boolean))
+const groups = computed(() =>
+  [focusGroup.value, ...REFERENCE.filter((g) => g.id !== 'appendix'), keywordGroup.value, REFERENCE.find((g) => g.id === 'appendix')].filter(Boolean),
+)
 
 const words = computed(() => norm(q.value).split(/\s+/).filter((w) => w.length > 1))
 function matches(e) {
@@ -106,7 +112,7 @@ function jump(id) {
   closed.value[id] = false
   document.getElementById('ref-' + id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
-const hasMore = (e) => (e.body && e.body.length) || (e.keyword && defOf(e.keyword).extra)
+const hasMore = (e) => !!(e.body && e.body.length)
 </script>
 
 <template>
@@ -133,6 +139,7 @@ const hasMore = (e) => (e.body && e.body.length) || (e.keyword && defOf(e.keywor
       <h2 class="ref-group-title" @click="toggleGroup(g.id)">
         <span class="caret">{{ closed[g.id] ? '▸' : '▾' }}</span> {{ g.title }}
       </h2>
+      <p v-if="g.intro && !closed[g.id]" class="small muted">{{ g.intro }}</p>
       <div v-show="!closed[g.id]" class="ref-list">
         <template v-for="e in g.entries" :key="e.title">
           <details v-if="hasMore(e)" class="ref-item" :open="words.length > 0 && g.entries.length <= 6">
@@ -142,10 +149,7 @@ const hasMore = (e) => (e.body && e.body.length) || (e.keyword && defOf(e.keywor
               <span class="ref-meta">{{ e.tag }}<template v-if="e.page"> p{{ e.page }}</template></span>
             </summary>
             <div class="ref-body">
-              <div v-if="e.keyword" class="kw-extra small"><span class="kw-extra-label">In short:</span> {{ defOf(e.keyword).extra }}</div>
-              <template v-else>
-                <div v-for="(b, i) in e.body" :key="i" class="small"><KText :text="b" /></div>
-              </template>
+              <div v-for="(b, i) in e.body" :key="i" class="small"><KText :text="b" /></div>
             </div>
           </details>
           <div v-else class="ref-item flat">

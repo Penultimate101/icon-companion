@@ -323,7 +323,7 @@ button.bad { background: var(--hard); color: var(--on-accent); border-color: var
 .gate h1 { font-size: 1.4rem; }
 .theme-pick { margin-left: auto; font-size: 0.85rem; }
 @media print { .tab-pane { display: block !important; } .tactical-pane { break-before: page; } .tabs { display: none; } }
-.kw-extra { color: var(--muted); margin-top: 0.2em; }
+.kw-extra { color: var(--muted); margin-bottom: 0.25em; }
 .kw-extra-label { font-weight: 600; }
 .card > h2:first-child, .card > h3:first-child, .card > h4:first-child { margin-top: 0; }
 

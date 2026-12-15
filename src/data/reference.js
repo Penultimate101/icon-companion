@@ -99,4 +99,23 @@ export const REFERENCE = [
       { title: 'Relics', summary: ADVANCE_RULES.relics },
     ],
   },
+  {
+    id: 'appendix',
+    title: 'Appendix: unclear points and FAQ',
+    intro: 'Places where the 1.5 playtest disagrees with itself or leaves a gap. Your GM has the final say; the suggested reading is what this app uses unless noted.',
+    entries: [
+      { title: 'When limit break unlocks', summary: 'Level 1 or level 2?', body: ['- Level 1: the advancement tables (p15, p115).', '- Level 2: the limit break rules (p99).', 'Suggested: level 1, as the tables say. This app uses level 1.'] },
+      { title: 'The bonus ability point', summary: 'At 7 xp, or unlocks at 5 and 10 xp?', body: ['- +1 ap at 7 xp (p15, p239-240).', '- Unlock an ability at 5 and 10 xp (p44).', 'Suggested: 7 xp. Two tables and the camp rules agree. This app uses 7 xp.'] },
+      { title: 'Healing after a fight', summary: 'Heal to bloodied, or to the next 25% mark?', body: ['- Always heal to bloodied (p81).', '- Heal to the next 25% mark, or to 50% from 25% or below (p100, Quick Combat sheet).', 'Suggested: the 25% steps. This app’s End of fight button uses them.'] },
+      { title: 'How burdens affect actions', summary: 'One action or two at -1 die?', body: ['- Pick one action for -1 die (p20).', '- Tick two actions at -1 die each (p30).', 'Suggested: two actions, as the fuller Breaks and Burdens section says. This app uses two.'] },
+      { title: 'Who deploys first', summary: 'Player characters or foes?', body: ['- Player characters, then foes (p87).', '- Foes first, then player characters (p294, Quick Combat sheet).', 'Suggested: foes first by default, players first when they set the ambush.'] },
+      { title: 'Expedition dust', summary: '3 dust for the party, or per player?', body: ['- 3 dust (p41, p238).', '- 3 dust per player (p242).', 'Suggested: 3 per player. The Party page lets the GM set the amount.'] },
+      { title: 'What cover protects against', summary: 'Ranged abilities only, or half damage from abilities?', body: ['- Resistance against ranged abilities (p89, and the Artillery trait).', '- Half damage from abilities, with positioning rules (p92).', 'Suggested: use p92’s positioning rules, and apply cover only to ranged abilities as p89 says.'] },
+      { title: 'Aura and its source', summary: 'Does an aura cover the character it comes from?', body: ['- The glossary (p102) doesn’t say.', '- The Mendicant page (p173) says it does.'] },
+      { title: 'Flying and terrain', summary: 'Two wordings of what flying ignores.', body: ['- Glossary (p104).', '- The Wright page (p205) words it as ignoring all terrain except impassable terrain.'] },
+      { title: 'Pierce and vigor', summary: 'Does pierce ignore vigor?', body: ['- The glossary (p104) doesn’t say.', '- The Wright page (p205) says it also ignores vigor.'] },
+      { title: 'Vigilance cap', summary: 'Do vigilance charges stack without limit?', body: ['- The glossary (p105) says charges stack.', '- The Stalwart page (p117) caps them at 6. This app caps the tracker at 6.'] },
+      { title: 'The narrative play example', summary: 'The worked example (p36-38) predates 1.5.', body: ['It deals 3 strain where the rules allow 1, 2 or 4, and mentions resistance to strain, which the 1.5 update notes say was removed (p3). Learn the procedure from it, but take the numbers from the rules pages.'] },
+    ],
+  },
 ]
