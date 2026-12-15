@@ -62,6 +62,7 @@ function onImport(e) {
       <div class="row gap wrap actions">
         <router-link class="button small" :to="`/build/${c.id}`">{{ progress(c).done === progress(c).total ? 'Edit' : 'Continue' }}</router-link>
         <router-link class="button small" :to="`/sheet/${c.id}`">Sheet</router-link>
+        <router-link class="button small" :to="`/level/${c.id}`">Level up</router-link>
         <button class="small ghost" @click="duplicateCharacter(c.id)">Copy</button>
         <button class="small ghost" @click="download(c)">Export</button>
         <button v-if="confirming !== c.id" class="small ghost danger" @click="confirming = c.id">Delete</button>

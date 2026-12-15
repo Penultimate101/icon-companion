@@ -6,6 +6,7 @@ import Builder from './views/Builder.vue'
 import Sheet from './views/Sheet.vue'
 import Compendium from './views/Compendium.vue'
 import Rules from './views/Rules.vue'
+import LevelUp from './views/LevelUp.vue'
 import './style.css'
 
 const router = createRouter({
@@ -14,6 +15,7 @@ const router = createRouter({
     { path: '/', component: Roster },
     { path: '/build/:id/:step?', component: Builder, props: true },
     { path: '/sheet/:id', component: Sheet, props: true },
+    { path: '/level/:id', component: LevelUp, props: true },
     { path: '/compendium/:tab?/:item?', component: Compendium, props: true },
     { path: '/rules', component: Rules },
   ],

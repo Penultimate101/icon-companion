@@ -6,6 +6,7 @@ import { powerSummary, firstSentence, jobItemSummary } from '../lib/data.js'
 import { keywordsIn } from '../lib/keywords.js'
 import { getCharacter, actionRatings, bondOf, jobOf, classOf, maxEffort, maxStrain, maxHp, progress } from '../lib/store.js'
 import { ACTIONS, TRACKS, GRID_TERMS, XP_TRIGGERS, odds } from '../data/rules.js'
+import { loadoutOf, abilityByName, ownedJobs, chapterOf, unspent, bondPowerByKey, classColor } from '../lib/advance.js'
 
 const props = defineProps({ id: String })
 const c = computed(() => getCharacter(props.id))
@@ -13,8 +14,15 @@ const bond = computed(() => c.value && bondOf(c.value))
 const job = computed(() => c.value && jobOf(c.value))
 const cls = computed(() => c.value && classOf(c.value))
 const ratings = computed(() => (c.value ? actionRatings(c.value) : {}))
-const power = computed(() => bond.value?.powers.find((p) => p.name === c.value.power))
-const abilities = computed(() => (job.value ? job.value.abilities.filter((a) => c.value.abilities.includes(a.name)) : []))
+const powers = computed(() =>
+  bond.value ? [c.value.power, ...(c.value.extraPowers || [])].map((n) => bond.value.powers.find((p) => p.name === n)).filter(Boolean) : [],
+)
+const gambit = computed(() => bondPowerByKey(c.value?.gambitPower))
+const abilities = computed(() => (c.value ? loadoutOf(c.value).map(abilityByName).filter(Boolean) : []))
+const benched = computed(() => (c.value ? c.value.abilities.filter((n) => !loadoutOf(c.value).includes(n)) : []))
+const chapter = computed(() => chapterOf(c.value?.level))
+const left = computed(() => (c.value ? unspent(c.value) : {}))
+const anyLeft = computed(() => Object.values(left.value).some((v) => v > 0))
 const hpMax = computed(() => (c.value ? maxHp(c.value) : null))
 const mode = ref('sheet')
 
@@ -26,7 +34,12 @@ const keywords = computed(() => {
     cls.value.special.text,
     ...job.value.traits.map((t) => t.text),
     job.value.limit_break.text,
-    ...abilities.value.flatMap((a) => [a.tags, ...a.rules.map((r) => r.text)]),
+    ...abilities.value.flatMap(({ ability: a }) => [
+      a.tags,
+      ...a.rules.map((r) => r.text),
+      c.value.talents?.[a.name] ? a.talents[c.value.talents[a.name] - 1] : '',
+      c.value.masteries?.includes(a.name) ? a.mastery?.text : '',
+    ]),
   ]
   return keywordsIn(texts)
 })
@@ -63,7 +76,9 @@ function printSheet() {
         <h1>{{ c.name || 'Unnamed character' }}</h1>
         <div class="meta">
           <span v-if="c.pronouns">{{ c.pronouns }} · </span>{{ bond?.name || 'No bond' }} ·
-          <span :style="{ color: cls?.color }">{{ job?.name || 'No job' }}</span> · Level {{ c.level }}
+          <span :style="{ color: cls?.color }">{{ job?.name || 'No job' }}</span>
+          <template v-if="ownedJobs(c).length > 1"> (also {{ ownedJobs(c).filter((j) => j !== job?.name).join(', ') }})</template>
+          · Level {{ c.level }} · Chapter {{ chapter }} · xp {{ c.xp }}/15
         </div>
         <p v-if="c.concept" class="lead">{{ c.concept }}</p>
       </div>
@@ -71,9 +86,13 @@ function printSheet() {
         <button :class="{ active: mode === 'sheet' }" @click="mode = 'sheet'">Sheet</button>
         <button :class="{ active: mode === 'play' }" @click="mode = 'play'">Play mode</button>
         <router-link class="button ghost" :to="`/build/${c.id}`">Edit</router-link>
+        <router-link class="button ghost" :to="`/level/${c.id}`">Level up</router-link>
         <button class="ghost" @click="printSheet">Print</button>
       </div>
     </div>
+    <p v-if="c.level > 0 && anyLeft" class="warn noprint">
+      Points left to spend. <router-link :to="`/level/${c.id}`">Open level up</router-link>.
+    </p>
     <p v-if="progress(c).done < progress(c).total" class="warn noprint">
       This character isn't finished. <router-link :to="`/build/${c.id}`">Continue building</router-link>.
     </p>
@@ -188,10 +207,15 @@ function printSheet() {
             <h4>Special ability</h4>
             <p class="small"><KText :text="bond.special" /></p>
           </template>
-          <template v-if="power">
+          <template v-for="power in powers" :key="power.name">
             <h4>Power: {{ power.name }} <span v-if="power.per_session" class="badge">{{ power.per_session }}/session</span></h4>
             <p class="small"><b>{{ powerSummary(bond.id, power.name) || '' }}</b></p>
             <p class="small"><KText :text="power.text" /></p>
+          </template>
+          <template v-if="gambit?.power">
+            <h4>Gambit power: {{ gambit.power.name }} <span class="muted small">({{ gambit.bond.name }})</span></h4>
+            <p class="small"><b>{{ powerSummary(gambit.bond.id, gambit.power.name) || '' }}</b></p>
+            <p class="small"><KText :text="gambit.power.text" /></p>
           </template>
           <template v-if="c.ambitions.length">
             <h4>Ambitions</h4>
@@ -230,10 +254,31 @@ function printSheet() {
             </div>
             <div class="small trait"><b>{{ cls.special.name }}:</b> <KText :text="cls.special.text" /></div>
             <h4>Abilities</h4>
-            <AbilityCard v-for="a in abilities" :key="a.name" :ability="a" :job="job" :color="cls.color" />
-            <h4>Limit break: {{ job.limit_break.name }} <span class="small muted">(level 1+, {{ job.limit_break.resolve }} resolve)</span></h4>
+            <AbilityCard
+              v-for="{ ability: a, job: j } in abilities"
+              :key="a.name"
+              :ability="a"
+              :job="j"
+              :color="classColor(j.name)"
+              :talent="c.talents?.[a.name] || 0"
+              :mastered="c.masteries?.includes(a.name)"
+            />
+            <p v-if="benched.length" class="small muted">Known but not in this loadout: {{ benched.join(', ') }}</p>
+            <h4>
+              Limit break: {{ job.limit_break.name }}
+              <span class="small muted">({{ c.level >= 1 ? '' : 'unlocks at level 1, ' }}{{ job.limit_break.resolve }} resolve)</span>
+            </h4>
             <p class="small"><b>{{ jobItemSummary(job.name, job.limit_break.name) }}</b></p>
             <details class="book-inline"><summary>Book wording</summary><KText :text="job.limit_break.text" /></details>
+            <p v-if="chapter >= 3 && job.limit_break.ultimate" class="small"><b>Ultimate:</b> <KText :text="job.limit_break.ultimate" /></p>
+            <template v-if="chapter >= 3 && job.chapter3_trait">
+              <h4>Chapter III trait</h4>
+              <p class="small"><KText :text="job.chapter3_trait" /></p>
+            </template>
+            <template v-if="c.relics?.some((r) => r.name)">
+              <h4>Relics</h4>
+              <ul class="small"><li v-for="r in c.relics.filter((x) => x.name)" :key="r.name"><b>{{ r.name }}</b> {{ r.notes }}</li></ul>
+            </template>
           </template>
         </section>
       </div>

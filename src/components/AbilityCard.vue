@@ -10,6 +10,8 @@ const props = defineProps({
   open: Boolean,
   badge: String,
   showTalents: { type: Boolean, default: true },
+  talent: { type: Number, default: 0 },
+  mastered: Boolean,
 })
 const expanded = ref(props.open)
 const summary = computed(() => abilitySummary(props.job, props.ability))
@@ -31,6 +33,13 @@ const summary = computed(() => abilitySummary(props.job, props.ability))
       <KText :text="summary.text" />
       <span v-if="!summary.plain" class="muted small"> (from the book; plain summary coming)</span>
     </p>
+    <p v-if="talent && ability.talents?.[talent - 1]" class="small taken">
+      <b>Talent {{ talent === 1 ? 'I' : 'II' }}:</b> <KText :text="ability.talents[talent - 1]" />
+    </p>
+    <p v-if="mastered && ability.mastery" class="small taken">
+      <b>Mastery, {{ ability.mastery.name }}:</b> <KText :text="ability.mastery.text" />
+    </p>
+    <slot />
     <button class="link" @click.stop="expanded = !expanded">{{ expanded ? 'Hide' : 'Show' }} full rules</button>
     <div v-if="expanded" class="book">
       <p v-if="ability.flavor" class="flavor">{{ ability.flavor }}</p>

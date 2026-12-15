@@ -331,6 +331,7 @@ const missing = computed(() =>
         <template v-if="step === 'abilities'">
           <h2>Choose two abilities</h2>
           <p v-if="!job" class="warn">Choose a job first.</p>
+          <p v-else-if="c.level > 0" class="note">This character is level {{ c.level }}. Learn and change abilities on the <router-link :to="`/level/${c.id}`">Level up</router-link> page.</p>
           <template v-else>
             <p class="lead">
               Pick <b>{{ 2 - c.abilities.length }}</b> more from the {{ job.name }}'s tier I abilities. {{ CREATION.abilityTip }}

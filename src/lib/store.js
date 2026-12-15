@@ -1,12 +1,13 @@
 import { reactive, watch } from 'vue'
 import { BONDS, JOBS, CLASSES } from './data.js'
+import { migrate, activeJobName } from './advance.js'
 
 const KEY = 'icon-companion.characters.v1'
 
 function load() {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY))
-    return Array.isArray(raw) ? raw : []
+    return Array.isArray(raw) ? raw.map(migrate) : []
   } catch {
     return []
   }
@@ -25,9 +26,9 @@ function uid() {
 }
 
 export function blankCharacter() {
-  return {
+  return migrate({
     id: uid(),
-    version: 1,
+    version: 2,
     name: '',
     pronouns: '',
     concept: '',
@@ -49,7 +50,7 @@ export function blankCharacter() {
     track: { effort: 0, strain: 0, burdens: [], hp: null, vigor: 0, wounds: 0, resolve: 0 },
     created: Date.now(),
     updated: Date.now(),
-  }
+  })
 }
 
 export function newCharacter() {
@@ -83,6 +84,7 @@ export function importCharacter(obj) {
   const c = Object.assign(blankCharacter(), obj)
   c.id = uid()
   c.track = Object.assign(blankCharacter().track, obj.track || {})
+  migrate(c)
   state.characters.push(c)
   return c
 }
@@ -93,6 +95,7 @@ export function actionRatings(c) {
   const r = {}
   if (c.bondAction) r[c.bondAction] = 2
   for (const [a, n] of Object.entries(c.dots || {})) r[a] = (r[a] || 0) + n
+  for (const [a, n] of Object.entries(c.dotsAdv || {})) r[a] = (r[a] || 0) + n
   return r
 }
 
@@ -104,8 +107,10 @@ export function bondOf(c) {
   return c.bond ? BONDS.find((b) => b.id === c.bond) : null
 }
 
+// The primary (active) job: its class and job traits and limit break apply.
 export function jobOf(c) {
-  return c.job ? JOBS.find((j) => j.name === c.job) : null
+  const name = activeJobName(c)
+  return name ? JOBS.find((j) => j.name === name) : null
 }
 
 export function classOf(c) {
@@ -138,7 +143,7 @@ export function progress(c) {
     power: !!c.power,
     dots: dotsSpent(c) === 4,
     job: !!c.job,
-    abilities: c.abilities.length === 2,
+    abilities: c.abilities.length >= 2,
   }
   const done = Object.values(steps).filter(Boolean).length
   return { steps, done, total: Object.keys(steps).length }
