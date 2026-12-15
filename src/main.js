@@ -25,7 +25,15 @@ const router = createRouter({
     { path: '/rules/:chapter?', component: () => import('./views/Rules.vue') },
     { path: '/party', component: Party },
   ],
-  scrollBehavior: (to, from) => (to.path === from.path ? false : to.path.startsWith('/rules') ? false : { top: 0 }),
+  scrollBehavior(to, from) {
+    // Deep links: /compendium/relics/Maiden, /compendium/fixtures/Cauldron, /reference?g=appendix
+    const item = to.params.item
+    if (to.path.startsWith('/compendium/relics/') && item) return { el: '#' + CSS.escape('relic-' + item), top: 72 }
+    if (to.path.startsWith('/compendium/fixtures/') && item) return { el: '#' + CSS.escape('fixture-' + item), top: 72 }
+    if (to.path === '/reference' && to.query.g) return { el: '#ref-' + CSS.escape(String(to.query.g)), top: 72 }
+    if (to.path === from.path || to.path.startsWith('/rules')) return false
+    return { top: 0 }
+  },
 })
 
 createApp(App).use(router).directive('sticky-fit', stickyFit).mount('#app')

@@ -1,6 +1,6 @@
 <script setup>
 import KwDef from '../components/KwDef.vue'
-import { computed, ref } from 'vue'
+import { computed, ref, watch, nextTick, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import KText from '../components/KText.vue'
 import AbilityCard from '../components/AbilityCard.vue'
@@ -60,6 +60,15 @@ const fixtureList = computed(() =>
   FIXTURES.filter((f) => !q.value || norm(f.name + ' ' + f.blocks.map((b) => b.x || '').join(' ')).includes(norm(q.value))),
 )
 const trophyList = computed(() => TROPHIES.filter((t) => !q.value || norm(t.name + ' ' + t.text).includes(norm(q.value))))
+// /compendium/relics/Maiden and /compendium/fixtures/Cauldron scroll to that entry.
+async function scrollToItem() {
+  if (!['relics', 'fixtures'].includes(tab.value) || !props.item) return
+  await nextTick()
+  const el = document.getElementById(tab.value.slice(0, -1) + '-' + props.item)
+  if (el) { el.scrollIntoView({ block: 'start' }); el.classList.add('flash') }
+}
+watch(() => [tab.value, props.item], scrollToItem)
+onMounted(scrollToItem)
 function open(t, item) {
   router.push(`/compendium/${t}/${encodeURIComponent(item || '')}`)
 }
@@ -217,7 +226,7 @@ function open(t, item) {
       <RuleBlocks :blocks="FIXTURE_INTRO" />
     </details>
     <input v-model="q" placeholder="Search fixtures, e.g. flask, cooking, dust" class="full" />
-    <article v-for="f in fixtureList" :key="f.name" class="card fixture">
+    <article v-for="f in fixtureList" :id="'fixture-' + f.name" :key="f.name" class="card fixture">
       <header class="relic-head">
         <h3>{{ f.name }}</h3>
         <span class="small muted">Purchase {{ f.purchase }} · upgrade {{ f.upgrade }} · p{{ f.page }}</span>

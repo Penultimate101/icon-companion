@@ -434,3 +434,6 @@ button.bad { background: var(--hard); color: var(--on-accent); border-color: var
 .fixture { margin-bottom: 0.8rem; }
 .relic-slot { padding: 0.5rem 0 0.5rem 0.6rem; border-left: 4px solid var(--cc, var(--border)); margin-bottom: 0.5rem; display: grid; gap: 0.35rem; }
 .relic-on-sheet { border-left: 3px solid var(--cc, var(--border)); padding-left: 0.6rem; margin-bottom: 0.6rem; }
+.flash { animation: flash 1.6s ease-out; }
+@keyframes flash { from { box-shadow: 0 0 0 4px var(--accent); } to { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .flash { animation: none; } }

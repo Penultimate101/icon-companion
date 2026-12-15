@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, onMounted, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import KText from '../components/KText.vue'
 import { REFERENCE } from '../data/reference.js'
@@ -14,7 +14,7 @@ const q = ref('')
 // Filter lives in the URL so a player can bookmark "my character's rules".
 const focus = computed({
   get: () => route.query.for || '',
-  set: (v) => router.replace({ query: v ? { for: v } : {} }),
+  set: (v) => router.replace({ query: v ? { for: v } : {} }), // drops ?g once the reader filters
 })
 const roster = computed(() => state.characters.filter((c) => c.job))
 
@@ -112,6 +112,12 @@ function jump(id) {
   closed.value[id] = false
   document.getElementById('ref-' + id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
+// /reference?g=appendix opens the page at a group (narrative, actions, tactical, downtime, progress, keywords, appendix).
+onMounted(async () => {
+  if (!route.query.g) return
+  await nextTick()
+  jump(route.query.g)
+})
 const hasMore = (e) => !!(e.body && e.body.length)
 </script>
 
