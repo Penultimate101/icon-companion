@@ -87,7 +87,7 @@ export function keywordsIn(texts) {
 }
 
 // Shared tooltip state.
-export const tip = reactive({ entry: null, x: 0, y: 0, pinned: false })
+export const tip = reactive({ entry: null, anchor: null, pointerY: 0, n: 0, pinned: false })
 
 // Definitions show the book's wording (Heinrich, 15 Dec 2026). A short plain note is added
 // only for the few long, fiddly entries listed here. Book-conflict notes are GM-facing and

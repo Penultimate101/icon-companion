@@ -1,24 +1,37 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, markRaw } from 'vue'
 import { segments, tip } from '../lib/keywords.js'
 
-const props = defineProps({ text: { type: String, default: '' }, plain: Boolean, inline: Boolean })
+const props = defineProps({ text: { type: String, default: '' }, plain: Boolean, inline: Boolean, allow: { type: Object, default: null } })
+// With `allow`, link only those keywords, each at its first mention in this text.
+function limit(segs) {
+  if (!props.allow) return segs
+  const used = new Set()
+  return segs.map((s) => {
+    if (!s.k) return s
+    if (props.allow.has(s.k.base) && !used.has(s.k.base)) { used.add(s.k.base); return s }
+    return { t: s.t }
+  })
+}
 // Lines starting with "- " or "• " become bullet lines.
 const lines = computed(() =>
   props.inline
-    ? [{ bullet: false, segs: segments(props.text || '') }]
+    ? [{ bullet: false, segs: limit(segments(props.text || '')) }]
     : (props.text || '')
     .replace(/\s•\s/g, '\n• ')
     .split('\n')
     .map((l) => l.trim())
     .filter(Boolean)
-    .map((l) => ({ bullet: /^(-|•)\s/.test(l), segs: segments(l.replace(/^(-|•)\s/, '')) })),
+    .map((l) => ({ bullet: /^(-|•)\s/.test(l), segs: segments(l.replace(/^(-|•)\s/, '')) }))
+    .map((l) => ({ ...l, segs: limit(l.segs) })),
 )
+// The tip anchors to the word's element; KeywordTip measures it (and keeps
+// following it on scroll), opening below or above the line under the cursor.
 function show(e, entry) {
-  const r = e.target.getBoundingClientRect()
+  tip.anchor = markRaw(e.target)
+  tip.pointerY = e.clientY || 0
   tip.entry = entry
-  tip.x = r.left + window.scrollX
-  tip.y = r.bottom + window.scrollY + 6
+  tip.n++
 }
 function hide() {
   if (!tip.pinned) tip.entry = null

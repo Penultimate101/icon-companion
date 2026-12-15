@@ -39,6 +39,8 @@ def clean(t):
     t = re.sub(r'\s+([.,;:])', r'\1', t)
     t = re.sub(r'(\*\*[.,;:!?])(?=[A-Za-z])', r'\1 ', t)
     t = re.sub(r'([a-z][.,;:])(?=\*\*[A-Za-z])', r'\1 ', t)
+    # A word split across a bold/italic run in the PDF ("**smash** ing", "_Dangerou_ s").
+    t = re.sub(r'(\*\*|_)([A-Za-z]+)\1 (ing|ed|ng|s)\b', r'\1\2\3\1', t)
     t = re.sub(r'\s{2,}', ' ', t).strip()
     return t
 

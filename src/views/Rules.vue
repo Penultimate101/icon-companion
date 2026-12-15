@@ -5,6 +5,7 @@ import RULEBOOK from '../data/rulebook.json'
 import RichText from '../components/RichText.vue'
 import { LEVELS } from '../lib/advance.js'
 import { norm } from '../lib/data.js'
+import { richParts, firstMentions } from '../lib/rich.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -14,6 +15,14 @@ const index = computed(() => RULEBOOK.findIndex((c) => c.id === chapterId.value)
 const prevCh = computed(() => RULEBOOK[index.value - 1])
 const nextCh = computed(() => RULEBOOK[index.value + 1])
 const ROMAN = ['', 'I', 'II', 'III']
+
+// Highlight each keyword once per section (Heinrich, 15 Dec 2026): allow[si][bi]
+// is the set of keywords whose first mention in section si falls in block bi.
+const allow = computed(() =>
+  chapter.value.sections.map((s) =>
+    firstMentions(s.blocks.map((b) => (b.t === 'p' || b.t === 'li' ? richParts(b.x).map((p) => p.t) : []))),
+  ),
+)
 
 // Search across the whole rulebook.
 const q = ref('')
@@ -84,7 +93,7 @@ onMounted(scrollToQuery)
             <h3 v-if="b.t === 'h3'">{{ b.x }}</h3>
             <h4 v-else-if="b.t === 'h4'">{{ b.x }}</h4>
             <h5 v-else-if="b.t === 'h5'">{{ b.x }}</h5>
-            <div v-else-if="b.t === 'li'" class="rb-li" :class="{ num: /^\d+\./.test(b.x) }"><RichText :text="b.x" /></div>
+            <div v-else-if="b.t === 'li'" class="rb-li" :class="{ num: /^\d+\./.test(b.x) }"><RichText :text="b.x" :allow="allow[si][bi]" /></div>
             <table v-else-if="b.t === 'table'" class="tbl rb-table">
               <tr v-for="(r, ri) in b.rows" :key="ri">
                 <component :is="ri === 0 ? 'th' : 'td'" v-for="(cell, ci) in r" :key="ci">{{ cell }}</component>
@@ -96,7 +105,7 @@ onMounted(scrollToQuery)
                 <td>{{ l.level }}</td><td>{{ ROMAN[l.chapter] }}</td><td>{{ l.combat }}</td><td>{{ l.narrativeText }}</td><td>{{ l.ap }}</td>
               </tr>
             </table>
-            <p v-else><RichText :text="b.x" /></p>
+            <p v-else><RichText :text="b.x" :allow="allow[si][bi]" /></p>
           </template>
         </section>
         <div v-if="chapterId === 'creation'" class="note small">

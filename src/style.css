@@ -261,7 +261,7 @@ table.tbl, table.mini { border-collapse: collapse; margin: 0.3rem 0 0.8rem; }
 .kbullet { display: block; position: relative; padding-left: 1.1em; margin-top: 0.15em; }
 .kbullet::before { content: '•'; position: absolute; left: 0.25em; color: var(--muted); }
 .keyword-tip {
-  position: fixed; z-index: 100; max-width: 360px; background: var(--card); border: 1px solid var(--accent2);
+  position: fixed; z-index: 100; max-width: min(360px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow: auto; background: var(--card); border: 1px solid var(--accent2);
   border-radius: var(--radius); padding: 0.6rem 0.8rem; font-size: 0.86rem; box-shadow: 0 8px 24px var(--shadow);
 }
 .kt-term { font-weight: 700; color: var(--accent2); margin-bottom: 0.2rem; }

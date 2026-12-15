@@ -220,7 +220,7 @@
 },
 {
 "t": "p",
-"x": "You’ll notice that some of these actions have a little overlap, but are flavored differently. For example, taking someone’s purse from them could be cutting it from their belt (with **Excel)** - quick but not necessarily quietly. Alternately, it could be taking it quietly with **Sneak**. You could even perhaps **Charm** them to divert their attention while you take it off them. A heavy dungeon door could be **tinker** ed (if it has a lock). Alternately, it could be **smash** ed with a fireball, or perhaps someone could **endure** lifting and holding it open for the group to pass through.",
+"x": "You’ll notice that some of these actions have a little overlap, but are flavored differently. For example, taking someone’s purse from them could be cutting it from their belt (with **Excel)** - quick but not necessarily quietly. Alternately, it could be taking it quietly with **Sneak**. You could even perhaps **Charm** them to divert their attention while you take it off them. A heavy dungeon door could be **tinkered** (if it has a lock). Alternately, it could be **smashed** with a fireball, or perhaps someone could **endure** lifting and holding it open for the group to pass through.",
 "p": 18
 },
 {
@@ -290,7 +290,7 @@
 },
 {
 "t": "p",
-"x": "Sometimes an action has extraordinary effect, is heroic or outsized in scale, or pushes beyond mortal limits. This level of effect is called **superpowered.** Characters can get a superpowered effect by pushing their effect beyond powerful through their abilities or getting a critical hit on a powerful action. A superpowered effect can accomplish feats that are far beyond the character’s current abilities - like **traversing** that 50 foot wall in a single leap, **smash** ing a tower to rubble with a blow of your sword, or **sneaki** ng through a whole army.",
+"x": "Sometimes an action has extraordinary effect, is heroic or outsized in scale, or pushes beyond mortal limits. This level of effect is called **superpowered.** Characters can get a superpowered effect by pushing their effect beyond powerful through their abilities or getting a critical hit on a powerful action. A superpowered effect can accomplish feats that are far beyond the character’s current abilities - like **traversing** that 50 foot wall in a single leap, **smashing** a tower to rubble with a blow of your sword, or **sneaking** through a whole army.",
 "p": 19
 },
 {
@@ -7740,7 +7740,7 @@
 },
 {
 "t": "li",
-"x": "**III.** _Dangerou_ s terrain deals +1 more damage to foes inside your Domain. _Difficult_ terrain costs 2 spaces for foes to exit instead of 1. **Aspected: Invoke (Round 4+):** Your Domain becomes _difficult_ and _dangerous_ terrain for foes.",
+"x": "**III.** _Dangerous_ terrain deals +1 more damage to foes inside your Domain. _Difficult_ terrain costs 2 spaces for foes to exit instead of 1. **Aspected: Invoke (Round 4+):** Your Domain becomes _difficult_ and _dangerous_ terrain for foes.",
 "p": 250
 },
 {
