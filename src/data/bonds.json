@@ -1,0 +1,1698 @@
+[
+ {
+  "id": "pathfinder",
+  "name": "The Pathfinder",
+  "description": "Discover new things, meet new people, learn new things. The Pathfinder is always looking to horizon. They’re the first to clamber up the mountain, leap across the river, or dash down the slope. The road is their friend and they can’t wait to see what’s around the corner.",
+  "actions": [
+   "Traverse",
+   "Sense"
+  ],
+  "effort": 3,
+  "strain": 5,
+  "ideals": [
+   "I addressed challenges with curiosity, exploration, or understanding",
+   "I expressed my heritage, background, or beliefs through my actions",
+   "I saw, heard, or tasted something truly unique"
+  ],
+  "second_wind": "Regain 1 effort when you enter a new scene. This ability can activate any number of times a session.",
+  "special": "Leading a team action only costs 1 effort for you.",
+  "powers": [
+   {
+    "name": "Saddleborn",
+    "gambit": false,
+    "per_session": null,
+    "text": "Get a knack for riding or piloting:\n- Chapter I: Animals or Vehicles\n- Chapter II: Monsters\n- Chapter III: An entire herd of animals or monsters."
+   },
+   {
+    "name": "Windrider",
+    "gambit": false,
+    "per_session": null,
+    "text": "When you push yourself to take a traverse or sneak action, you also get increased effect and choose one of the following for the action per chapter: you don’t touch the ground, you don’t make a sound, you can’t be touched while moving."
+   },
+   {
+    "name": "Dabbler",
+    "gambit": false,
+    "per_session": null,
+    "text": "Get +1 point to put in any action rating. At the start of an interlude, you must swap this point around to a new action. It can’t take any rating higher than 1+ the chapter number"
+   },
+   {
+    "name": "Freesoul",
+    "gambit": false,
+    "per_session": null,
+    "text": "You can escape from any restraint, grab, shackle, hold, or prison cell without rolling, appropriate to chapter. You can conceal this ability if you wish."
+   },
+   {
+    "name": "Lay Burdens",
+    "gambit": false,
+    "per_session": 1,
+    "text": "When you enter a populated location, untick 1 segment on all burdens, and you may push your next action for free."
+   },
+   {
+    "name": "Airfeel",
+    "gambit": false,
+    "per_session": null,
+    "text": "When you camp or start an expedition, you can ask any of the following questions about the next day or so of travel and get a truthful yes or no answer from the GM. Get increased effect when next acting on the answers.\n- Is it a long, dangerous, or arduous journey?\n- Is the journey defended or contested?\n- Are you currently being pursued, tracked, or hunted?"
+   },
+   {
+    "name": "Colortongue",
+    "gambit": false,
+    "per_session": null,
+    "text": "You can understand and speak all languages and read all scripts. When you interact with a living creature that doesn’t speak language, you can understand its intents and feelings and get a knack to interact with it socially. At chapter II or higher, you can use this to interact with even non-living creatures, such as magical constructs or the undead."
+   },
+   {
+    "name": "Horizon Sweeper",
+    "gambit": false,
+    "per_session": null,
+    "text": "Your sense actions have increased effect and aren’t affected by:\n- Chapter I: Darkness or time of day\n- Chapter II: Weather or visibility\n- Chapter III: Distance of any kind"
+   },
+   {
+    "name": "Memory of the Sole",
+    "gambit": false,
+    "per_session": null,
+    "text": "Name a location you last set up camp or spent an interlude. The GM will determine the difficulty of the journey there by answering the questions below. When the next scene starts, you and up to ten other willing people can choose to be safely there if you take 2 strain for each ‘yes’ answer, which could cause you to break. Work backwards to figure out how you got there (the scene doesn’t necessarily have to take place the next hour or day, for example).\n- Is it a long, dangerous, or arduous journey?\n- Is the location defended or contested?\n- Are you currently being pursued, tracked, or hunted?"
+   },
+   {
+    "name": "Lightspeed",
+    "gambit": false,
+    "per_session": 1,
+    "text": "Your next traverse action has superpowered effect"
+   },
+   {
+    "name": "Gambit of Gaia",
+    "gambit": true,
+    "requires": "4 powers",
+    "per_session": null,
+    "text": "Take a power from another Bond."
+   }
+  ],
+  "kits": [
+   {
+    "name": "Adventurer’s kit",
+    "items": [
+     "Lantern",
+     "pack",
+     "bedroll",
+     "rope",
+     "flint and tinder",
+     "journal",
+     "rations",
+     "cooking pot",
+     "knife",
+     "canvas tent"
+    ]
+   },
+   {
+    "name": "Highland kit",
+    "items": [
+     "Pitons",
+     "climbing harness",
+     "hooks",
+     "zipline",
+     "cold weather outfit",
+     "preserved rations",
+     "thermos",
+     "foldable canvass glider that can carry one person"
+    ]
+   },
+   {
+    "name": "Lowland kit",
+    "items": [
+     "Arkentech compass",
+     "warm weather outfit",
+     "shovel",
+     "local maps",
+     "a reliable one or two person mount - horse",
+     "dog",
+     "arkentech heliobike"
+    ]
+   },
+   {
+    "name": "Extreme kit",
+    "items": [
+     "Uncomfortable but safe hazard gear",
+     "blight testing strips and curatives",
+     "diving suit",
+     "foldable kayak",
+     "Arkentech rebreather - 1 hr of clean air for water",
+     "gas",
+     "etc",
+     "two refills for rebreather"
+    ]
+   }
+  ],
+  "custom_kit_slots": 3,
+  "gear_notes": [],
+  "adventurers_kit": true
+ },
+ {
+  "id": "seeker",
+  "name": "The Seeker",
+  "description": "Uncover forbidden knowledge, untangle people, teeter on the edge of sanity. The Seeker wants answers - about the world, about magic, about monsters, about themselves - all of it. Their keen wits let them cut through any situation, even if they may not like what they uncover.",
+  "actions": [
+   "Study",
+   "Sense"
+  ],
+  "effort": 3,
+  "strain": 5,
+  "ideals": [
+   "I addressed challenges with investigation, intuition, or recklessness",
+   "I expressed my heritage, background, or beliefs through my actions",
+   "I questioned my own understanding of the world"
+  ],
+  "second_wind": "Regain all effort when you discover something hidden, forbidden, or secret.",
+  "special": "When exhausted, you get +1d on study and sense actions and can aid in those actions without spending effort.",
+  "powers": [
+   {
+    "name": "Heartsight",
+    "gambit": false,
+    "per_session": 1,
+    "text": "Close your eyes. You can view a location for 1 minute, anywhere:\n- I: Close by, within shouting distance\n- II: Within a few miles\n- III: Anywhere in Arden Eld You view the location as if an invisible observer, hearing and seeing everything. You cannot move your point of vision, and your body is immobile and vulnerable while taking this action. You can end it any time. You don’t have to be able to see the location you’re trying to view."
+   },
+   {
+    "name": "Library Organ",
+    "gambit": false,
+    "per_session": 1,
+    "text": "Get +1d on study and sense for the rest of the scene, but all other actions are at 0d. At chapter III, also increase all effect from study and sense."
+   },
+   {
+    "name": "Argus",
+    "gambit": false,
+    "per_session": null,
+    "text": "You get a knack for sensing:\n- I: Hidden objects, paths, tracks, or traps\n- II: Hidden people, monsters, or ambushes\n- III: Invisible or metaphysical objects or forces, such as the flow of magic"
+   },
+   {
+    "name": "Midnight Eyes",
+    "gambit": false,
+    "per_session": null,
+    "text": "You can see in the dark, which could make your risk and effect better. Your study and sense actions get increased effect in darkness. At Chapter III or higher, you can see anything close by in good detail without the use of your eyes."
+   },
+   {
+    "name": "Unhinge",
+    "gambit": false,
+    "per_session": null,
+    "text": "When you push a desperate action, it also gains increased effect."
+   },
+   {
+    "name": "Dark Clarity",
+    "gambit": false,
+    "per_session": 2,
+    "text": "You may study the ambient emotional state of:\n- I: One person close by\n- II: One person or monster close by\n- III: All people or monsters close by You get an impression of how they are feeling and what the strongest emotion they are feeling is. Your next action including your target(s) that can act on this information gets +1 boon or increased effect."
+   },
+   {
+    "name": "Possession",
+    "gambit": false,
+    "per_session": 2,
+    "text": "Ask a presence inside you for advice. The GM will answer as the presence. Get +1d on the next action that follows that advice."
+   },
+   {
+    "name": "Instinctive",
+    "gambit": false,
+    "per_session": 2,
+    "text": "Describe a course of action to the GM you plan to take this session. You will receive an answer that is truthful, if unclear, that comes from a feeling. The GM can choose from the following options: Wheel (good/positive outcomes), Stone (bad/negative outcomes), and Chaos (a mix of good and bad outcomes)."
+   },
+   {
+    "name": "Geist",
+    "gambit": false,
+    "per_session": null,
+    "text": "When you are able to touch someone skin to skin, even if you break contact, you can see through their eyes and experience their sensations and ambient emotional state, though you can do little but observe, and they are not aware of your presence. The effect can be accessed:\n- I: Until the end of the scene\n- II: Until the end of the expedition\n- III: Indefinitely The effect is canceled when you use this ability again, and while you’re concentrating on it, you cannot do anything yourself except sit in quiet focus, otherwise the effect breaks. A player character must be willing, and you may need a roll to be able to touch a hostile, unaware, or unwilling character."
+   },
+   {
+    "name": "Terrible Truth",
+    "gambit": false,
+    "per_session": 1,
+    "text": "Increase the effect of your next Study action to Superpowered"
+   },
+   {
+    "name": "Gambit of the Outsider",
+    "gambit": true,
+    "requires": "4 powers",
+    "per_session": null,
+    "text": "Take a power from another Bond."
+   }
+  ],
+  "kits": [
+   {
+    "name": "Adventurer’s kit",
+    "items": [
+     "Lantern",
+     "pack",
+     "bedroll",
+     "rope",
+     "flint and tinder",
+     "journal",
+     "rations",
+     "cooking pot",
+     "knife",
+     "canvas tent"
+    ]
+   },
+   {
+    "name": "Ritual kit",
+    "items": [
+     "Tightly bound tome of rituals",
+     "mysterious occult scroll",
+     "candles",
+     "chalk",
+     "salt",
+     "paper for talismans",
+     "reagents for burning",
+     "holy icon",
+     "silver bowl",
+     "dead light lantern - pierces supernatural darkeness",
+     "weather",
+     "or obscurement"
+    ]
+   },
+   {
+    "name": "Archaeologist’s kit",
+    "items": [
+     "Thick tome of dungeon lore",
+     "pick",
+     "shovel",
+     "head lantern",
+     "extra spool of rope",
+     "climbing harness",
+     "arkentech ruin sensor 2 mile effectiveness"
+    ]
+   },
+   {
+    "name": "Scholar’s kit",
+    "items": [
+     "Academic almanac",
+     "telescope",
+     "star chart",
+     "tattered personal notes",
+     "magnifying arkentech lenses - 10x zoom",
+     "Aether compass senses",
+     "qualifies",
+     "and measures ambient aether"
+    ]
+   }
+  ],
+  "custom_kit_slots": 3,
+  "gear_notes": [],
+  "adventurers_kit": true
+ },
+ {
+  "id": "mighty",
+  "name": "The Mighty",
+  "description": "Use your prodigious physical or magical strength to destroy obstacles and help your friends. The Mighty revels in strength and power, and presents an unbreakable front to the enemy, but uses that power not to oppress and control, but to protect the vulnerable and stand against evil.",
+  "actions": [
+   "Smash",
+   "Endure"
+  ],
+  "effort": 3,
+  "strain": 5,
+  "ideals": [
+   "I addressed challenges with strength, leadership, or force",
+   "I expressed my heritage, background, or beliefs through my actions",
+   "I didn’t back down when faced with a challenge"
+  ],
+  "second_wind": "Regain all effort when you take injury or harm while protecting someone else",
+  "special": "When an ally close to you suffers strain, you can take the strain for them. In addition, you can spend 1 Effort when you take any strain to reduce it by 1, to a minimum of 1.",
+  "powers": [
+   {
+    "name": "True Grit",
+    "gambit": false,
+    "per_session": null,
+    "text": "When you break, you remain in control of your character for the rest of the scene. If you would remain broken longer than that (you have 3 burdens for example) this effect ends at the end of the scene."
+   },
+   {
+    "name": "Iron jaw",
+    "gambit": false,
+    "per_session": null,
+    "text": "You can’t suffer critical strain (take 4 strain instead)"
+   },
+   {
+    "name": "Volcanic",
+    "gambit": false,
+    "per_session": 2,
+    "text": "When someone or something harms an ally in your presence, you can trigger this ability to get +1d or increased effect (choose) on all actions against them for the rest of the scene"
+   },
+   {
+    "name": "Hammersoul",
+    "gambit": false,
+    "per_session": null,
+    "text": "Your Smash actions have increased effect when you’re exhausted."
+   },
+   {
+    "name": "Overpower",
+    "gambit": false,
+    "per_session": null,
+    "text": "You can push by taking 2 strain instead of spending effort for Endure and Smash actions"
+   },
+   {
+    "name": "The Tower",
+    "gambit": false,
+    "per_session": null,
+    "text": "While you’re at maximum strain, characters can aid you without spending effort. If you break, all characters that witness it recover 1 effort."
+   },
+   {
+    "name": "Force of Will",
+    "gambit": false,
+    "per_session": 1,
+    "text": "You can choose to automatically treat your next Command action roll against another character as a 6. The GM can decide a character is too strong willed for this to work on them, forcing you to roll normally, but if they do, regain 2 effort after that roll resolves. It always works on foes from a lower chapter than you."
+   },
+   {
+    "name": "Half Light",
+    "gambit": false,
+    "per_session": null,
+    "text": "When you gather information about violence or possible threats, you can use Endure, Smash, or Command"
+   },
+   {
+    "name": "The Wall",
+    "gambit": false,
+    "per_session": 1,
+    "text": "This scene only, reduce all strain suffered by you or an ally of your choice by 1, to a minimum of 1"
+   },
+   {
+    "name": "Make Total Destroy",
+    "gambit": false,
+    "per_session": 1,
+    "text": "Increase the effect of your next Smash action to superpowered"
+   },
+   {
+    "name": "Gambit of The Storm Lord",
+    "gambit": true,
+    "requires": "4 powers",
+    "per_session": null,
+    "text": "Take a power from another Bond."
+   }
+  ],
+  "kits": [
+   {
+    "name": "Adventurer’s kit",
+    "items": [
+     "Lantern",
+     "pack",
+     "bedroll",
+     "rope",
+     "flint and tinder",
+     "journal",
+     "rations",
+     "cooking pot",
+     "knife",
+     "canvas tent"
+    ]
+   },
+   {
+    "name": "Soldier’s kit",
+    "items": [
+     "Extra rations",
+     "whetstone",
+     "oil",
+     "two pairs of good boots",
+     "extra large pack",
+     "badge of rank",
+     "protection ward"
+    ]
+   },
+   {
+    "name": "Mercenary’s kit",
+    "items": [
+     "Fortifying snack",
+     "iron flask",
+     "bounty ledger",
+     "backup weapon",
+     "foldable hand cart",
+     "heavy object for hitting someone with"
+    ]
+   },
+   {
+    "name": "Brawler’s kit",
+    "items": [
+     "Healing ointment",
+     "copious bandages",
+     "splint",
+     "thick gauntlets or gloves",
+     "foldable stretcher",
+     "good luck charm"
+    ]
+   }
+  ],
+  "custom_kit_slots": 3,
+  "gear_notes": [],
+  "adventurers_kit": true
+ },
+ {
+  "id": "wolf",
+  "name": "The Wolf",
+  "description": "You are a tough exterior covered in scars. Your competency makes you strong, but you also can’t let anyone see where you’re vulnerable. The wolf stands strong alone, but can’t forget that they ultimately rely on the pack.",
+  "actions": [
+   "Excel",
+   "Sneak"
+  ],
+  "effort": 3,
+  "strain": 5,
+  "ideals": [
+   "I addressed challenges with precision, coldness, or intimidation",
+   "I expressed my heritage, background, or beliefs through my actions",
+   "I let people see a glimpse of who I am beneath my mask"
+  ],
+  "second_wind": "Regain all effort when you fix someone else’s mistakes, or someone else fixes yours.",
+  "special": "You are hardened. Your 4 clock burden gives you no penalties.",
+  "powers": [
+   {
+    "name": "Clarity",
+    "gambit": false,
+    "per_session": null,
+    "text": "If you break, regain all effort, and you can push your next action for free"
+   },
+   {
+    "name": "Scarcoat",
+    "gambit": false,
+    "per_session": null,
+    "text": "+1 max strain per Burden you have"
+   },
+   {
+    "name": "Blood Scent",
+    "gambit": false,
+    "per_session": null,
+    "text": "You get a knack for tracking or intimidating anyone or anything that’s wounded"
+   },
+   {
+    "name": "Go for a Walk",
+    "gambit": false,
+    "per_session": 1,
+    "text": "When you separate from the group to do something alone, you can trigger this ability to get +1d and increased effect on your action. ‘Cut to black’ and roll the action ‘off-screen’, then cut back to when you return to the group, describing what happened."
+   },
+   {
+    "name": "Cornered",
+    "gambit": false,
+    "per_session": null,
+    "text": "When you are outnumbered in a tense or violent situation, leading team actions does not cost effort for you."
+   },
+   {
+    "name": "Lurk",
+    "gambit": false,
+    "per_session": 1,
+    "text": "When the GM describes a scene, you can choose to be there, hidden, appropriate to chapter. Don’t worry about how you got there."
+   },
+   {
+    "name": "It’s Nothing",
+    "gambit": false,
+    "per_session": null,
+    "text": "During Heal Burdens, heal 2 extra ticks on a burden of your choice if nobody helps you heal burdens. Heal 1 tick on two burdens if someone does help you heal, instead of just one burden. If you do so, you can’t help other people heal burdens."
+   },
+   {
+    "name": "Crack Shell",
+    "gambit": false,
+    "per_session": null,
+    "text": "When you’re exhausted, you can take aid actions without spending effort"
+   },
+   {
+    "name": "Bishop",
+    "gambit": false,
+    "per_session": null,
+    "text": "When you set someone up, that person gets both +1d and increased effect on the set up roll."
+   },
+   {
+    "name": "Wick",
+    "gambit": false,
+    "per_session": 1,
+    "text": "Increase the power of your next Excel action to superpowered"
+   },
+   {
+    "name": "Gambit of Arenheir",
+    "gambit": true,
+    "requires": "4 powers",
+    "per_session": null,
+    "text": "Take a power from another Bond."
+   }
+  ],
+  "kits": [
+   {
+    "name": "Adventurer’s kit",
+    "items": [
+     "Lantern",
+     "pack",
+     "bedroll",
+     "rope",
+     "flint and tinder",
+     "journal",
+     "rations",
+     "cooking pot",
+     "knife",
+     "canvas tent"
+    ]
+   },
+   {
+    "name": "Solo’s kit",
+    "items": [
+     "Shadow cloak",
+     "collapsible weapon",
+     "spiked gloves and boots for climbing and combat",
+     "single use flash bomb",
+     "toxin vial - sleep toxin",
+     "slow acting poison",
+     "paralyzing toxin"
+    ]
+   },
+   {
+    "name": "Survivor’s kit",
+    "items": [
+     "Pick-me-up - something to take the edge off",
+     "old bandages",
+     "lock picks",
+     "change of clothes",
+     "concealed weapon(s)",
+     "faded memento",
+     "extensive memory of local street layout and back doors"
+    ]
+   },
+   {
+    "name": "Wanderer’s kit",
+    "items": [
+     "Weatherproof cloak",
+     "hardy traveling outfit",
+     "extra rope",
+     "survival rations",
+     "hunting weapon",
+     "general knowledge of local fauna and flora - from good and bad experiences"
+    ]
+   }
+  ],
+  "custom_kit_slots": 3,
+  "gear_notes": [],
+  "adventurers_kit": true
+ },
+ {
+  "id": "harlequin",
+  "name": "The Harlequin",
+  "description": "Trick, humiliate, and dance around the powerful. The Harlequin despises those who take themselves too seriously, and delights in slipping in and out of conversations, roles, and situations.",
+  "actions": [
+   "Sneak",
+   "Charm"
+  ],
+  "effort": 3,
+  "strain": 5,
+  "ideals": [
+   "I addressed challenges with cunning, subterfuge, or deceit",
+   "I expressed my heritage, background, or beliefs through my actions",
+   "I talked or slipped my way out of a charged situation"
+  ],
+  "second_wind": "Regain all effort when your actions get you in trouble with someone or something powerful",
+  "special": "When you’re exhausted, get +1d and increased effect on sneak",
+  "powers": [
+   {
+    "name": "Mirrormask",
+    "gambit": false,
+    "per_session": null,
+    "text": "You can always tell if someone is lying if you can see their face, though the nature of the lie is unclear. At chapter III, you only need to hear someone’s voice or read something they have written."
+   },
+   {
+    "name": "Mercurio",
+    "gambit": false,
+    "per_session": null,
+    "text": "You can change your appearance completely in only a few moments by spending 1 effort, including height, weight, gender presentation, etc. Anyone in view of you can witness you change. You must appear as Kin (a person), but you could be a different Kintype, and otherwise everything else is up to you. This effect lasts until you camp, or until you eat or drink something, and while active you get a knack for impersonating your new form, although if you’re trying to impersonate a specific person, people who know them will see through your disguise up close. At chapter III, this effect no longer costs effort if it's only used once a scene."
+   },
+   {
+    "name": "Mockingbird",
+    "gambit": false,
+    "per_session": null,
+    "text": "You get a knack for mimicking sounds or voices."
+   },
+   {
+    "name": "Fast Friends",
+    "gambit": false,
+    "per_session": 2,
+    "text": "You can choose to automatically treat your next charm action roll as a 6. If you do, its effects only last:\n- I: 1 minute\n- II: an hour\n- III a whole day After the duration expires, its target(s) realize they were manipulated."
+   },
+   {
+    "name": "The Big Show",
+    "gambit": false,
+    "per_session": null,
+    "text": "Critical hits on excel, charm, or sneak actions regain 2 effort for all party members who witness your feats"
+   },
+   {
+    "name": "Habitual Line Stepper",
+    "gambit": false,
+    "per_session": 2,
+    "text": "You instantly disappear from sight and re-appear somewhere:\n- I: Nearby\n- II: Within two or three hundred paces\n- IIII: Within a mile You don’t have to see your destination, but you are shunted back to your starting point if it’s occupied or obstructed (like trying to hop into solid rock, for example)."
+   },
+   {
+    "name": "Quickfingers",
+    "gambit": false,
+    "per_session": 1,
+    "text": "Name a number of objects nearby equal to the chapter number that you can see that could fit or carry in one or both hands. By the start of the next scene, you have possession of them. If you stole them, the person you stole it from will find out within the hour"
+   },
+   {
+    "name": "Ridi Pagliacci",
+    "gambit": false,
+    "per_session": null,
+    "text": "You can invoke each of your burdens instead of spending 1 effort, once a session for each burden"
+   },
+   {
+    "name": "Exuent",
+    "gambit": false,
+    "per_session": null,
+    "text": "When you lead an action to flee or escape trouble, don’t spend effort."
+   },
+   {
+    "name": "Step of the Smiling Few",
+    "gambit": false,
+    "per_session": 1,
+    "text": "Increase the power of your next Sneak action to superpowered"
+   },
+   {
+    "name": "Gambit of the Laughing God",
+    "gambit": true,
+    "requires": "4 powers",
+    "per_session": null,
+    "text": "Take a power from another Bond."
+   }
+  ],
+  "kits": [
+   {
+    "name": "Adventurer’s kit",
+    "items": [
+     "Lantern",
+     "pack",
+     "bedroll",
+     "rope",
+     "flint and tinder",
+     "journal",
+     "rations",
+     "cooking pot",
+     "knife",
+     "canvas tent"
+    ]
+   },
+   {
+    "name": "Entertainer’s kit",
+    "items": [
+     "Instrument",
+     "fancy outfit",
+     "three free meals",
+     "tome of song lore",
+     "tickets to a show",
+     "extensive knowledge of local haunts",
+     "free entry and lodging for a single inn",
+     "tavern",
+     "or place to stay"
+    ]
+   },
+   {
+    "name": "Rake’s kit",
+    "items": [
+     "Hooded lantern",
+     "lock picks",
+     "paramour’s portrait",
+     "concealed weapon",
+     "loaded dice",
+     "gaming set",
+     "three extra outfits",
+     "disguise kit - wigs",
+     "outfits",
+     "fake noses - etc - can be applied to others"
+    ]
+   },
+   {
+    "name": "Trickster’s kit",
+    "items": [
+     "Someone else’s pocket contents",
+     "ball bearings",
+     "official looking uniform",
+     "fire starter",
+     "very convenient key",
+     "large pouch of mysterious powder"
+    ]
+   }
+  ],
+  "custom_kit_slots": 3,
+  "gear_notes": [],
+  "adventurers_kit": true
+ },
+ {
+  "id": "highborn",
+  "name": "The Highborn",
+  "description": "You were born into a sheltered existence, both protected and constrained by wealth, walls, or rules, a curse as much as it is a blessing. You have privileges, power, and knowledge that others envy, but have so much else to learn about the world.",
+  "actions": [
+   "Charm",
+   "Study"
+  ],
+  "effort": 3,
+  "strain": 5,
+  "ideals": [
+   "I addressed challenges with poise, passion, or social status",
+   "I challenged or acted against my heritage, background, or standing beliefs with my actions",
+   "I learned something new about my companions"
+  ],
+  "second_wind": "You may regain all effort when someone else relieves all effort",
+  "special": "When you’re exhausted, characters that aid you spend no effort",
+  "powers": [
+   {
+    "name": "Rarefied",
+    "gambit": false,
+    "per_session": null,
+    "text": "You have a knack for actions involving people considered highborn or high class. However, if you use this knack, all actions involving people considered low class or lowborn are 0d at best until the end of the session."
+   },
+   {
+    "name": "Private Tutor",
+    "gambit": false,
+    "per_session": null,
+    "text": "You've had specialized training. Choose any action. You can re-roll any ‘1’s you roll as part of that action, keeping the new result. However, choose one other action that you neglected - you must re-roll any ‘6’s as part of this action, keeping the new result."
+   },
+   {
+    "name": "Silver Spoon",
+    "gambit": false,
+    "per_session": null,
+    "text": "You can never be accused of trespassing except by someone considered high rank or high class (a manager, a noble, a military officer, etc), appropriate to chapter. This effect does not extend to anyone else with you, but get +1d on rolls to cover for them. At chapter II, you can cover for one extra person without question, and at chapter III you can cover for anyone you like within reason."
+   },
+   {
+    "name": "Trust the Fund",
+    "gambit": false,
+    "per_session": null,
+    "text": "You always have enough in your pockets to sway someone when you try to gain access, assets, or information. If you do, gain +1d or increased effect, but it’s incredibly obvious that you’re bribing them."
+   },
+   {
+    "name": "Special reserve",
+    "gambit": false,
+    "per_session": null,
+    "text": "Get +1d or increased effect when you gather information or recall info on something rare, expensive, or hard to find."
+   },
+   {
+    "name": "Ivory Tower",
+    "gambit": false,
+    "per_session": 2,
+    "text": "When the GM describes a location, monster, person, or historical event, you can ask the GM for an additional detail only an expert would know and get a truthful answer. Get +1d the next time you act on the answer."
+   },
+   {
+    "name": "Honor Student",
+    "gambit": false,
+    "per_session": null,
+    "text": "If you forgo healing burdens, you can tick an extra segment on an ambition. If you take one other character along with you to observe, they can also tick a segment on their own ambitions."
+   },
+   {
+    "name": "Passionate",
+    "gambit": false,
+    "per_session": null,
+    "text": "You always have a secret passion ambition you can work on, something you’ve wanted to try but never been able to. It’s a 12 segment ambition clock that gives 3 xp for completing it, and can be worked on for free each interlude. If you complete your passion, you can pursue a new one."
+   },
+   {
+    "name": "Unflappable",
+    "gambit": false,
+    "per_session": null,
+    "text": "Leading actions to Command or Charm a large group costs no effort for you"
+   },
+   {
+    "name": "Perfect Grace",
+    "gambit": false,
+    "per_session": 1,
+    "text": "Increase the effect of your next Charm action to superpowered."
+   },
+   {
+    "name": "Gambit of the Bronze Queen",
+    "gambit": true,
+    "requires": "4 powers",
+    "per_session": null,
+    "text": "Take a power from another Bond."
+   }
+  ],
+  "kits": [
+   {
+    "name": "Noble’s kit",
+    "items": [
+     "Two changes of fancy clothes",
+     "dueling weapon",
+     "personal reference",
+     "traveling trunk",
+     "expensive jewelry",
+     "general knowledge of city politics",
+     "noble pedigree or family reputation"
+    ]
+   },
+   {
+    "name": "Academic kit",
+    "items": [
+     "Thick-bound almanac",
+     "late night snacks",
+     "massive sheathes of rambling but extensive notes",
+     "hobby journal",
+     "sample kit",
+     "extra large pack",
+     "expensive arkentech contraption compass",
+     "scope",
+     "etc - top of the line but breakable and can only be used once"
+    ]
+   },
+   {
+    "name": "Cloister kit",
+    "items": [
+     "Simple ritual gear - candles",
+     "bowl",
+     "talismans",
+     "protective ward",
+     "traveling staff or walking stick",
+     "good hat",
+     "badge of a scholarly",
+     "wright",
+     "or religious order - proving membership",
+     "old arkentech relic of unknown use"
+    ]
+   }
+  ],
+  "custom_kit_slots": 5,
+  "gear_notes": [
+   "You do not have an adventurer’s kit, but can pick a combo of two basic kits instead, or five items for your custom kit."
+  ],
+  "adventurers_kit": false
+ },
+ {
+  "id": "mender",
+  "name": "The Mender",
+  "description": "You gather your group with cheer and good attitude. You use your power to fix, heal, and mend. You can be quiet, but when you’re loud, people listen.",
+  "actions": [
+   "Tinker",
+   "Charm"
+  ],
+  "effort": 6,
+  "strain": 5,
+  "ideals": [
+   "I addressed challenges with diplomacy, positivity, or empathy",
+   "I expressed my heritage, background, or beliefs through my actions",
+   "I learned how someone or something was broken."
+  ],
+  "second_wind": "You only regain effort from bond powers, camping, or interludes.",
+  "special": "You can allow someone else to regain 1 effort by spending 1 effort.",
+  "powers": [
+   {
+    "name": "Push through",
+    "gambit": false,
+    "per_session": null,
+    "text": "You can take 1 strain instead of spending effort to take aid actions, which cannot be reduced or ignored."
+   },
+   {
+    "name": "Divine Luck",
+    "gambit": false,
+    "per_session": null,
+    "text": "When you take strain as a consequence, roll a 1d6 fortune roll. On 6, reduce the strain suffered to 0 (even critical strain)."
+   },
+   {
+    "name": "Illuminate",
+    "gambit": false,
+    "per_session": null,
+    "text": "Your actions have +1 boon or increased effect (choose) with or against characters or creatures that trust you."
+   },
+   {
+    "name": "Untangle",
+    "gambit": false,
+    "per_session": null,
+    "text": "When you help someone else lift burdens, you increase their segments healed by +1, and heal 1 segment yourself"
+   },
+   {
+    "name": "Pangloss",
+    "gambit": false,
+    "per_session": null,
+    "text": "When you fail a desperate action, your next action can be pushed without spending effort."
+   },
+   {
+    "name": "A Better Way",
+    "gambit": false,
+    "per_session": null,
+    "text": "When you study to understand how something or someone is hurt or broken, or tinker to fix something, get +1d or increased effect. This ability works without effect loss on:\n- I: One person or a small object\n- II: A whole group of people or a large object\n- III: A whole town, or a massive object such as a train, huge machine, etc"
+   },
+   {
+    "name": "Mender",
+    "gambit": false,
+    "per_session": 2,
+    "text": "You can charm or tinker to heal someone’s strain. Check the final result:\n- 0-3 - Characters can spend 1 effort to heal 1 strain\n- 4-5 - Character heals 1 strain\n- 6 - Character heals 2 strain\n- 6,6 - Character heals 4 strain"
+   },
+   {
+    "name": "Encourage",
+    "gambit": false,
+    "per_session": 2,
+    "text": "Spend a use of this ability to use aid without spending effort or exposing yourself to consequences"
+   },
+   {
+    "name": "Iron Cutting",
+    "gambit": false,
+    "per_session": null,
+    "text": "At the end of each interlude, you can tick 2 segments total, split between any ambition, project clock, or ritual clock of your choice, even those belonging to another character."
+   },
+   {
+    "name": "Heart Forge",
+    "gambit": false,
+    "per_session": 1,
+    "text": "Increase the effect of your next Tinker action to superpowered"
+   },
+   {
+    "name": "Gambit of the Forge Titan",
+    "gambit": true,
+    "requires": "4 powers",
+    "per_session": null,
+    "text": "Take a power from another Bond."
+   }
+  ],
+  "kits": [
+   {
+    "name": "Adventurer’s kit",
+    "items": [
+     "Lantern",
+     "pack",
+     "bedroll",
+     "rope",
+     "flint and tinder",
+     "journal",
+     "rations",
+     "cooking pot",
+     "knife",
+     "canvas tent"
+    ]
+   },
+   {
+    "name": "Mending kit",
+    "items": [
+     "Healing ointment",
+     "light reading",
+     "snacks",
+     "bandages",
+     "blanket",
+     "splint",
+     "salve",
+     "blight remedies",
+     "apron",
+     "clean gloves",
+     "holy icon",
+     "copious sweets"
+    ]
+   },
+   {
+    "name": "Hearth kit",
+    "items": [
+     "Great cooking pot",
+     "oversized coat",
+     "bright lantern",
+     "extra ingredients",
+     "seasoning",
+     "firewood",
+     "spacious tent",
+     "large pack",
+     "arkentech hot plate and igniter that can start a fire anywhere",
+     "even underwater"
+    ]
+   },
+   {
+    "name": "Work kit",
+    "items": [
+     "Goggles",
+     "sandwich",
+     "vials for storage",
+     "weak acid",
+     "metal augur",
+     "heavy toolbox - pliers",
+     "spanners",
+     "tools",
+     "wire",
+     "etc",
+     "repurposed arkentech doodad - single use"
+    ]
+   }
+  ],
+  "custom_kit_slots": 3,
+  "gear_notes": [],
+  "adventurers_kit": true
+ },
+ {
+  "id": "brave",
+  "name": "The Brave",
+  "description": "Use your courage, luck, and wits to smash head on into problems. The Brave is always at the front line, hurling themselves at problems, and hoping their allies will pick up the pieces. They’re at their best when relying on fate, teamwork, and the power of perseverance.",
+  "actions": [
+   "Endure",
+   "Command"
+  ],
+  "effort": 3,
+  "strain": 5,
+  "ideals": [
+   "I addressed challenges with perseverance, friendship, and courage",
+   "I expressed my heritage, background, or beliefs through my actions",
+   "I used my heart rather than my head to solve a problem"
+  ],
+  "second_wind": "Regain all effort when you charge forth without a plan",
+  "special": "When you lead a team action, get +1d on the action or increased effect",
+  "powers": [
+   {
+    "name": "Strike the road",
+    "gambit": false,
+    "per_session": null,
+    "text": "The first team action you lead in a session costs you 0 effort"
+   },
+   {
+    "name": "Crush Limiter",
+    "gambit": false,
+    "per_session": 1,
+    "text": "You can give your next action superpowered effect, but take a burden at the end of the scene."
+   },
+   {
+    "name": "Luck as a Constant",
+    "gambit": false,
+    "per_session": null,
+    "text": "When you critical hit, regain all effort, heal all strain, and mark 1 xp"
+   },
+   {
+    "name": "All in",
+    "gambit": false,
+    "per_session": null,
+    "text": "Using Aid to help a character taking a desperate action costs 0 effort for you"
+   },
+   {
+    "name": "Joyluck Wind Thrower",
+    "gambit": false,
+    "per_session": null,
+    "text": "When you take a desperate action, you can take +1d on the action. If you do, treat any die less than a 6 as a 1."
+   },
+   {
+    "name": "The Sun",
+    "gambit": false,
+    "per_session": 1,
+    "text": "Gain increased effect on all actions for the rest of the scene"
+   },
+   {
+    "name": "Coordinate",
+    "gambit": false,
+    "per_session": null,
+    "text": "Aiding you on team actions costs 0 effort"
+   },
+   {
+    "name": "Heart of Hearts",
+    "gambit": false,
+    "per_session": 1,
+    "text": "You can flash back to a scene from your past or hometown and describe how your memory of that time inspires you in the current moment. You can treat your next roll as though you rolled a critical hit (6,6). You can only use this ability three times ever, and when you expend its third use, replace this power with another one."
+   },
+   {
+    "name": "Team Player",
+    "gambit": false,
+    "per_session": null,
+    "text": "When any ally sets you up, you have increased effect on the roll"
+   },
+   {
+    "name": "Brave Destiny",
+    "gambit": false,
+    "per_session": 1,
+    "text": "Increase the effect of the next team action you take to superpowered."
+   },
+   {
+    "name": "Gambit of the Hundred Sword God",
+    "gambit": true,
+    "requires": "4 powers",
+    "per_session": null,
+    "text": "Take a power from another Bond."
+   }
+  ],
+  "kits": [
+   {
+    "name": "Adventurer’s kit",
+    "items": [
+     "Lantern",
+     "pack",
+     "bedroll",
+     "rope",
+     "flint and tinder",
+     "journal",
+     "rations",
+     "cooking pot",
+     "knife",
+     "canvas tent"
+    ]
+   },
+   {
+    "name": "Brave kit",
+    "items": [
+     "Signature outfit",
+     "3 arkentech light gems",
+     "map to a mysterious place",
+     "northstone always tells north and time of day",
+     "even underground",
+     "trinket from home",
+     "arkentech power gauntlet - single use",
+     ""
+    ]
+   },
+   {
+    "name": "Explorer kit",
+    "items": [
+     "Waterproof cloak",
+     "extendable walking pole - 3 to 10 ft",
+     "compass",
+     "flask",
+     "three empty bottles",
+     "chalk",
+     "6 depth stones - toss to check depth of pits",
+     "abyss stone - glows when monsters are nearby"
+    ]
+   },
+   {
+    "name": "Inherited kit",
+    "items": [
+     "Hexagonal key",
+     "oddly fitting clothing",
+     "antique armor piece",
+     "broken arkenrelic",
+     "heirloom weapon",
+     "memories of a prophecy"
+    ]
+   }
+  ],
+  "custom_kit_slots": 3,
+  "gear_notes": [],
+  "adventurers_kit": true
+ },
+ {
+  "id": "broker",
+  "name": "The Broker",
+  "description": "Use your superior skills, class, intellect, or delicate touch to handle situations with elegance. You’ve been there before, and you have a plan for everything under the sun. Some may call you stuck up, but they don’t see how the strings you pull save their sorry hides again and again.",
+  "actions": [
+   "Command",
+   "Tinker"
+  ],
+  "effort": 3,
+  "strain": 5,
+  "ideals": [
+   "I addressed challenges with manipulation, influence, or planning",
+   "I expressed my heritage, background, or beliefs through my actions",
+   "Despite my best efforts, we went wildly off plan"
+  ],
+  "second_wind": "You can regain all effort when another team mate becomes exhausted or breaks.",
+  "special": "When you become exhausted or break, all team mates regain 1 effort",
+  "powers": [
+   {
+    "name": "Contingency",
+    "gambit": false,
+    "per_session": 2,
+    "text": "You can use this power to ‘flash back’ in time to tell the GM how you prepared for a situation. You can use this ability before or after any action roll to do one of the following: Set up a character for the next action (even yourself), resist consequences of something that just happened by taking strain, even for another character, increase effect or lower risk. To do so, however, you need to be able to tell the GM how you prepared and also make fortune roll using one of your actions to see how well your preparation went. On a 4+ gain the expected effect, on a 6 choose an extra effect, and on a 1-3 you had to abandon the plan (this ability has no effect this scene and regain 1 use)."
+   },
+   {
+    "name": "Swoon",
+    "gambit": false,
+    "per_session": 1,
+    "text": "When you would take consequences as a result of your actions, you have may another willing character nearby take the consequences instead of you after you learn what they are. If they do, they take 1 xp."
+   },
+   {
+    "name": "Immaculate",
+    "gambit": false,
+    "per_session": null,
+    "text": "Get a knack for situations where being dressed appropriately would help you (disguises, uniforms, outfits, formalwear, etc), appropriate to chapter."
+   },
+   {
+    "name": "Beg, Borrow, or Steal",
+    "gambit": false,
+    "per_session": null,
+    "text": "When you need the right tool for the job (a disguise, a tool, a weapon, a portable boat, a ladder) you can choose to have it right now. The tool’s power, type, and rarity depends on chapter, and it lasts until the end of the session, or until you use this ability again. Gain +1d on actions using the tool, but the GM chooses one:\n- It was stolen from someone, who will track you down by next interlude\n- It’s poor quality and breaks after the scene is over\n- It gets you into trouble after the scene is over (it attracts attention, there’s an unwanted side effect, it leads you somewhere you weren’t expecting to go)"
+   },
+   {
+    "name": "Fruitful",
+    "gambit": false,
+    "per_session": null,
+    "text": "You have a contact or family member in every populated location. Define this person with the GM and pick one (choose carefully): not in trouble with the law, reliable, won’t need a favor. Roll +1d on actions where your contact could help you."
+   },
+   {
+    "name": "Faust",
+    "gambit": false,
+    "per_session": 1,
+    "text": "The next time you roll, treat all 1s as 6s. The next time you roll after that, treat all 6s as 1s."
+   },
+   {
+    "name": "Make it work",
+    "gambit": false,
+    "per_session": 1,
+    "text": "You may use your highest rated action for any single action with normal effectiveness (charming a door to open for example). Explain to the GM how you’re doing this. At chapter III, you don’t need to explain."
+   },
+   {
+    "name": "Coordinator",
+    "gambit": false,
+    "per_session": null,
+    "text": "You get 2 xp for pursuing a group ambition instead of 1, and gain +1d when working on a group ambition."
+   },
+   {
+    "name": "Ladder Climber",
+    "gambit": false,
+    "per_session": null,
+    "text": "You can pursue ambitions twice during an interlude, but only if you pursue different ambitions."
+   },
+   {
+    "name": "Golden Hand",
+    "gambit": false,
+    "per_session": 1,
+    "text": "Increase the effect of your next Command action to superpowered."
+   },
+   {
+    "name": "Gambit of the Weeper",
+    "gambit": true,
+    "requires": "4 powers",
+    "per_session": null,
+    "text": "Take a power from another Bond."
+   }
+  ],
+  "kits": [
+   {
+    "name": "Adventurer’s kit",
+    "items": [
+     "Lantern",
+     "pack",
+     "bedroll",
+     "rope",
+     "flint and tinder",
+     "journal",
+     "rations",
+     "cooking pot",
+     "knife",
+     "canvas tent"
+    ]
+   },
+   {
+    "name": "Shady kit",
+    "items": [
+     "False identity papers",
+     "tilted hat",
+     "quick disguise",
+     "coat with six hidden pockets",
+     "lock picks",
+     "forgery tools",
+     "convenient bribe",
+     "arkentech skeleton key - opens or activates most arkentech devices"
+    ]
+   },
+   {
+    "name": "Socialite’s kit",
+    "items": [
+     "Two fancy outfits",
+     "one very fancy outfit",
+     "one inconspicuous outfit",
+     "one servant’s outfit",
+     "really nice pair of shoes",
+     "jewelry",
+     "tailoring supplies",
+     "address of anyone in a city or town",
+     "single invite to any party"
+    ]
+   },
+   {
+    "name": "Boss’s kit",
+    "items": [
+     "Ledger",
+     "gambling kit",
+     "crowbar",
+     "flask of something strong - coffee",
+     "tea",
+     "or alcohol",
+     "guild membership badge",
+     "key to a warehouse",
+     "scuffed pair of arkentech radios not effective over distance"
+    ]
+   }
+  ],
+  "custom_kit_slots": 3,
+  "gear_notes": [],
+  "adventurers_kit": true
+ },
+ {
+  "id": "elder",
+  "name": "The Elder",
+  "description": "You’ve been around a long time - maybe too long. You’ve seen a lot of what Arden Eld has to offer the good and the bad. The adventuring life, with its threats, its challenges, and it’s wandering lifestyle, are something you would perhaps want put behind you, but you have a little more work to do before you can put your gear away for good. There are people out there who need you.",
+  "actions": [
+   "Endure",
+   "Excel"
+  ],
+  "effort": 3,
+  "strain": 5,
+  "ideals": [
+   "I addressed challenges with patience, wisdom, or experience",
+   "I expressed my heritage, background, or beliefs through my actions",
+   "I defused a potentially violent situation"
+  ],
+  "second_wind": "You can regain all effort when you manage to avoid confrontation or violence through your actions.",
+  "special": "At the start of a session, choose another character to watch over. The first time in the session that character would take a burden, you can intervene and choose to take that burden instead if you have one free. If you do, regain all effort and clear all strain, and mark +1 xp.",
+  "powers": [
+   {
+    "name": "Parable",
+    "gambit": false,
+    "per_session": null,
+    "text": "Twice a session, you can ask the GM about any path of action ahead of you. The GM will answer as truthfully as possible with the phrase ‘This is the path of ____”, with the blank part being an animal, plant, or natural element (fire/water/earth/wind) that the GM feels best fits the situation. Gain +1d when next acting on the answer."
+   },
+   {
+    "name": "Pacifist",
+    "gambit": false,
+    "per_session": null,
+    "text": "If you leave a scene of violence without harming anyone, heal 1 strain and regain 1 effort."
+   },
+   {
+    "name": "Long Memory",
+    "gambit": false,
+    "per_session": null,
+    "text": "Gain +1d on rolls to gather information about any event that happened more than ten years ago. At chapter III, if it happened in your lifetime, you can also tell the GM you remember it clearly or were actually there and can’t fail the roll (treat a 1-3 as a 4+)."
+   },
+   {
+    "name": "Been Around",
+    "gambit": false,
+    "per_session": null,
+    "text": "Unless they draw a weapon, nobody younger than you can harm, restrain, or touch you in any way unless you let them. This effect ignores chapter."
+   },
+   {
+    "name": "Spinner of Tales",
+    "gambit": false,
+    "per_session": null,
+    "text": "You get a 12 segment ambition clock that you can work on for free each interlude, to tell a story from your past. When the clock is complete, a character of your choice that listened to you can improve an action by 1. A character can only gain this benefit once."
+   },
+   {
+    "name": "Pillar of Rock",
+    "gambit": false,
+    "per_session": null,
+    "text": "Until you use violence or coerce someone or something in a session, reduce all strain taken from other people by 1, to a minimum of 1."
+   },
+   {
+    "name": "Saltbelly",
+    "gambit": false,
+    "per_session": null,
+    "text": "Gain +1d for the rest of the session against anyone that shares a meal, shares a drink, or plays a game of skill against you."
+   },
+   {
+    "name": "Mentor",
+    "gambit": false,
+    "per_session": null,
+    "text": "You can forgo working on your own ambitions to come along and help someone else with theirs. If you do, they tick 1 more segment and gain +1d."
+   },
+   {
+    "name": "Reputation",
+    "gambit": false,
+    "per_session": null,
+    "text": "When you enter a populated area you haven’t visited before, you can decide that people there have heard of you. This gives you +1d to interact with them socially for the rest of the session, but anyone who wants to find or track you can find you easily. This works on:\n- I. Any town\n- II. Any city or small village\n- III. Anywhere"
+   },
+   {
+    "name": "The Mountain",
+    "gambit": false,
+    "per_session": 1,
+    "text": "Increase the effect of your next Endure action to superpowered."
+   },
+   {
+    "name": "Gambit of Tsumi",
+    "gambit": true,
+    "requires": "4 powers",
+    "per_session": null,
+    "text": "Take a power from another Bond."
+   }
+  ],
+  "kits": [
+   {
+    "name": "Weathered adventurer’s kit",
+    "items": [
+     "Rusted lantern",
+     "well-worn pack",
+     "flat bedroll",
+     "three loops of sturdy rope",
+     "flint and tinder",
+     "arkentech firestarter",
+     "thick journal",
+     "extra rations",
+     "sturdy cooking pot",
+     "nicked utility knife",
+     "sleeping bag"
+    ]
+   },
+   {
+    "name": "Veteran’s kit",
+    "items": [
+     "Broken famous weapon",
+     "old badge of rank",
+     "weapon care kit",
+     "painful memento",
+     "the most solid boots in the world",
+     "thick and warm cloak",
+     "good knowledge of wound care"
+    ]
+   },
+   {
+    "name": "Hermit’s kit",
+    "items": [
+     "Herbal medicine",
+     "icon of a magic or religious order",
+     "heavy and sturdy walking stave",
+     "light pack",
+     "excellent hat",
+     "good knowledge of local foraging - food",
+     "medicine",
+     "poisonous plants",
+     "etc"
+    ]
+   },
+   {
+    "name": "Nostalgic kit",
+    "items": [
+     "Memories of the local area from a long time ago",
+     "a useful story you heard once",
+     "a safe place you know about nearby",
+     "an excellent sense of direction"
+    ]
+   }
+  ],
+  "custom_kit_slots": 3,
+  "gear_notes": [],
+  "adventurers_kit": true
+ },
+ {
+  "id": "outsider",
+  "name": "The Outsider",
+  "description": "You’re not from around here. You’re a little strange or unique in appearance, customs, or culture, and it can make people cautious or uneasy, but also curious. You may have come from a chronicler monastery, or a hermit village at the edge of the world, or you might literally be a fish out of water, from a town on the sea floor. Your perspective on things can be refreshing and you have powerful talents you can bring to bear.",
+  "actions": [
+   "Sense",
+   "Traverse"
+  ],
+  "effort": 3,
+  "strain": 5,
+  "ideals": [
+   "I addressed challenges with my unique perspective, talents, or culture",
+   "I expressed heritage, background, or beliefs through my actions",
+   "I made a new friend, or deepened an existing friendship."
+  ],
+  "second_wind": "Regain all effort when you spend a scene trying not to use your unique talents or abilities",
+  "special": "You gain +1d to set characters up.",
+  "powers": [
+   {
+    "name": "Xenoclash",
+    "gambit": false,
+    "per_session": null,
+    "text": "Choose two actions. Once a session, you can push each of these actions without spending effort. Describe the unique talents or abilities that allow you to do this."
+   },
+   {
+    "name": "Gaia Compass",
+    "gambit": false,
+    "per_session": null,
+    "text": "You have a knack for navigation. You always know the distance and direction of the nearest (I) village (II) town (III) settlement of any kind. You can sense dungeons within a few miles, and get a bad feeling when one is about to surface."
+   },
+   {
+    "name": "Open Up",
+    "gambit": false,
+    "per_session": null,
+    "text": "You can spend time with one other character during an interlude trying to understand each other. If you do, you can each aid each other once without spending effort during the next expedition."
+   },
+   {
+    "name": "Bloom",
+    "gambit": false,
+    "per_session": null,
+    "text": "Any character can set out a unique ambition clock once with 4 segments to try and learn a little of your language and customs. If they finish the clock, they gain 1 xp and they can understand your language, allowing you to communicate with them privately. You can decide whether an NPC speaks your language or not."
+   },
+   {
+    "name": "Earth Glide",
+    "gambit": false,
+    "per_session": null,
+    "text": "You have an unusual way of moving due to skills, magical talent, or anatomy. You gain a knack for movement through certain terrain and don’t suffer reduced effect moving through it. Pick one per chapter: Forests, Oceans, Mountains, Snow, Swamps, Deserts."
+   },
+   {
+    "name": "Tour Guide",
+    "gambit": false,
+    "per_session": null,
+    "text": "When a character works on ambitions or a project, they can bring you along. Roll a 1d6 fortune roll. On a 1, despite your best efforts you don’t help, giving -1d on the roll. On a 2-5, your unique insights help, giving +1d on the roll. On a 6, you offer a perspective that both gives +1d and allows them to tick 1 more segment."
+   },
+   {
+    "name": "Earth Speech",
+    "gambit": false,
+    "per_session": null,
+    "text": "You can speak and understand something unusual, and have normal effect while doing so. Your conversation partners might not speak language, or be particularly eloquent. Whether they are actually talking back or not is up to the tone of your game. Pick one per chapter: Animals, Plants, Rocks, Weapons, Tools, Vehicles"
+   },
+   {
+    "name": "Centered",
+    "gambit": false,
+    "per_session": 1,
+    "text": "You have a unique cuisine, or a unique eating or drinking stricture or habit. When you share it with someone or explain it to them, they gain +1d to set you up for the rest of the session, and you get +1d on the next roll involving them."
+   },
+   {
+    "name": "Resourceful",
+    "gambit": false,
+    "per_session": null,
+    "text": "You can bring one more piece of loose gear with you on an expedition."
+   },
+   {
+    "name": "The Wave",
+    "gambit": false,
+    "per_session": 1,
+    "text": "Increase the effect of your next sense action to superpowered."
+   },
+   {
+    "name": "Gambit of the Formless",
+    "gambit": true,
+    "requires": "4 powers",
+    "per_session": null,
+    "text": "Take a power from another Bond."
+   }
+  ],
+  "kits": [
+   {
+    "name": "Outsider’s kit",
+    "items": [
+     "Strangely shaped lantern",
+     "pack",
+     "bedroll",
+     "5 fire stones - hot!",
+     "food from home",
+     "foreign clothes",
+     "local clothes",
+     "icon from a distant land",
+     "unique weapon or tool",
+     "script in a foreign language"
+    ]
+   }
+  ],
+  "custom_kit_slots": 0,
+  "gear_notes": [
+   "You only have the outsider’s kit. However, you can take four pieces of loose gear with you on an expedition, at the end of an interlude can take any other piece of gear from any other bond used by player character in your party and add it to your loose gear list."
+  ],
+  "adventurers_kit": false
+ },
+ {
+  "id": "dreamer",
+  "name": "The Dreamer",
+  "description": "You are optimistic, perhaps to a fault. You might be new the to the adventuring life, young, or a little green around the ears - or perhaps you are simply too wise to be cynical. Not everything goes right when you try it, but try it you must.",
+  "actions": [
+   "Sneak",
+   "Smash"
+  ],
+  "effort": 3,
+  "strain": 5,
+  "ideals": [
+   "I addressed challenges with creativity, cheer, or trust in my allies",
+   "I expressed my heritage, background, or beliefs through my actions",
+   "I failed miserably"
+  ],
+  "second_wind": "You can regain all effort when someone helps you out of a bad situation. Your rescuer can also recover 1 effort.",
+  "special": "Characters that successfully aid you or set you up can recover 1 effort, but no more than once a session.",
+  "powers": [
+   {
+    "name": "Improvise",
+    "gambit": false,
+    "per_session": 2,
+    "text": "You can push a smash roll for free if you can somehow use something that’s not a weapon from your environment. This could also increase or decrease effect, depending on the item. You can use something:\n- I: Small, like a vase or stool\n- II: Large, like a piece of furniture or a door\n- III: Massive, like a horse cart or boulder"
+   },
+   {
+    "name": "Punching Bag",
+    "gambit": false,
+    "per_session": null,
+    "text": "If you take strain from anything, everyone else gets increased effect against that thing for the rest of the scene."
+   },
+   {
+    "name": "Best efforts",
+    "gambit": false,
+    "per_session": null,
+    "text": "If you fail a set-up roll, you can take 1 strain to re-roll it, taking the second result. You can do this any number of times."
+   },
+   {
+    "name": "Bright Eyed",
+    "gambit": false,
+    "per_session": null,
+    "text": "At the start of each session, you may choose another character to look up to. You can aid that character without spending effort this session (you still share in any consequences), but aiding other characters costs 2 effort."
+   },
+   {
+    "name": "Follow the Leader",
+    "gambit": false,
+    "per_session": 1,
+    "text": "Make an action roll using any character’s action rating for that action. Describe how that character taught or inspired you."
+   },
+   {
+    "name": "Lost cat",
+    "gambit": false,
+    "per_session": null,
+    "text": "If you invoked your burdens to get into trouble during a session, you can choose a character that came to your aid and let them mark 1 xp at the end of a session."
+   },
+   {
+    "name": "Rash",
+    "gambit": false,
+    "per_session": 1,
+    "text": "Once a session, if you boast about your success on a roll before you roll, you can force yourself to roll at a max of 0d, but you regain 1 effort after the roll. If you actually succeed (4+), everyone else can regain 1 effort as well."
+   },
+   {
+    "name": "Underdog",
+    "gambit": false,
+    "per_session": null,
+    "text": "When you become exhausted, your next action gains +1d and increased effect."
+   },
+   {
+    "name": "Heart Held Dream",
+    "gambit": false,
+    "per_session": null,
+    "text": "You gain +1d to work on any ambition clock that’s 10 segments or longer. When you finish such a clock, you can lift a burden, or allow an ally to lift a burden."
+   },
+   {
+    "name": "The Lobster",
+    "gambit": false,
+    "per_session": null,
+    "text": "If you break, your next action can be made normally, even while broken, and gains superpowered effect."
+   },
+   {
+    "name": "Gambit of The Wanderers",
+    "gambit": true,
+    "requires": "4 powers",
+    "per_session": null,
+    "text": "Take a power from another bond."
+   }
+  ],
+  "kits": [
+   {
+    "name": "Adventurer’s kit",
+    "items": [
+     "Lantern",
+     "pack",
+     "bedroll",
+     "rope",
+     "flint and tinder",
+     "journal",
+     "rations",
+     "cooking pot",
+     "knife",
+     "canvas tent"
+    ]
+   },
+   {
+    "name": "Improvised kit",
+    "items": [
+     "Fistful of sand",
+     "convenient rock",
+     "makeshift key",
+     "homemade tool",
+     "pocket snacks",
+     "slingshot"
+    ]
+   },
+   {
+    "name": "Unlucky kit",
+    "items": [
+     "A sudden fall",
+     "an untied knot",
+     "a slip",
+     "a broken pot or cup",
+     "a flying object"
+    ]
+   },
+   {
+    "name": "Lucky kit",
+    "items": [
+     "A single useful clue",
+     "a sudden change in lighting",
+     "a shift in the weather",
+     "a convenient noise",
+     "a useful crack in a wall or door"
+    ]
+   }
+  ],
+  "custom_kit_slots": 3,
+  "gear_notes": [],
+  "adventurers_kit": true
+ }
+]

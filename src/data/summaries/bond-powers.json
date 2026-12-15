@@ -1,0 +1,782 @@
+[
+ {
+  "bond": "The Pathfinder",
+  "power": "Second Wind",
+  "summary": "Regain 1 effort whenever you enter a new scene, as often as it happens."
+ },
+ {
+  "bond": "The Pathfinder",
+  "power": "Special",
+  "summary": "Leading a team action costs you only 1 effort."
+ },
+ {
+  "bond": "The Pathfinder",
+  "power": "Saddleborn",
+  "summary": "You have a knack for riding or driving: vehicles and animals at tier I, monsters at tier II, whole herds at tier III."
+ },
+ {
+  "bond": "The Pathfinder",
+  "power": "Windrider",
+  "summary": "Pushing a Traverse or Sneak roll also gives increased effect, and you can move without touching ground, making noise or being touched."
+ },
+ {
+  "bond": "The Pathfinder",
+  "power": "Dabbler",
+  "summary": "Gain a floating action dot that you move to a different action at the start of each interlude."
+ },
+ {
+  "bond": "The Pathfinder",
+  "power": "Freesoul",
+  "summary": "Slip any restraint, grab or cell without rolling, within what your tier allows."
+ },
+ {
+  "bond": "The Pathfinder",
+  "power": "Lay Burdens",
+  "summary": "Once a session, entering a populated place heals 1 segment of every burden and makes your next push free."
+ },
+ {
+  "bond": "The Pathfinder",
+  "power": "Airfeel",
+  "summary": "When you camp or set out, ask the GM yes-or-no questions about the journey ahead and gain increased effect acting on the answers."
+ },
+ {
+  "bond": "The Pathfinder",
+  "power": "Colortongue",
+  "summary": "Understand all languages and scripts, and read the intent of creatures that can't speak; from tier II, even constructs and undead."
+ },
+ {
+  "bond": "The Pathfinder",
+  "power": "Horizon Sweeper",
+  "summary": "Sense rolls get increased effect and ignore darkness, then weather at tier II, then distance at tier III."
+ },
+ {
+  "bond": "The Pathfinder",
+  "power": "Memory of the Sole",
+  "summary": "Take strain to jump yourself and up to ten companions back to your last camp or interlude spot."
+ },
+ {
+  "bond": "The Pathfinder",
+  "power": "Lightspeed",
+  "summary": "Once a session, your next Traverse roll has superpowered effect."
+ },
+ {
+  "bond": "The Pathfinder",
+  "power": "Gambit of Gaia",
+  "summary": "Requires 4 powers: take a power from another bond."
+ },
+ {
+  "bond": "The Seeker",
+  "power": "Second Wind",
+  "summary": "Regain all effort when you discover something hidden, forbidden or secret."
+ },
+ {
+  "bond": "The Seeker",
+  "power": "Special",
+  "summary": "While exhausted, gain +1 die on Study and Sense, and you can aid those rolls without spending effort."
+ },
+ {
+  "bond": "The Seeker",
+  "power": "Heartsight",
+  "summary": "Once a session, watch and listen to a distant place for a minute while your body stays helpless; range grows with tier."
+ },
+ {
+  "bond": "The Seeker",
+  "power": "Library Organ",
+  "summary": "Once a session, +1 die on Study and Sense for the scene, but every other story action drops to 0 dice."
+ },
+ {
+  "bond": "The Seeker",
+  "power": "Argus",
+  "summary": "A knack for spotting hidden things: traps and tracks at tier I, ambushes at tier II, magic and unseen forces at tier III."
+ },
+ {
+  "bond": "The Seeker",
+  "power": "Midnight Eyes",
+  "summary": "You see in the dark, and Study and Sense get increased effect there."
+ },
+ {
+  "bond": "The Seeker",
+  "power": "Unhinge",
+  "summary": "Pushing a desperate roll also gives it increased effect."
+ },
+ {
+  "bond": "The Seeker",
+  "power": "Dark Clarity",
+  "summary": "Twice a session, read the strongest emotion of people nearby and gain a bonus die or effect acting on it."
+ },
+ {
+  "bond": "The Seeker",
+  "power": "Possession",
+  "summary": "Twice a session, ask a presence inside you for advice, and gain +1 die if you follow it."
+ },
+ {
+  "bond": "The Seeker",
+  "power": "Instinctive",
+  "summary": "Twice a session, describe a plan and the GM tells you, as a gut feeling, whether it leans good, bad or mixed."
+ },
+ {
+  "bond": "The Seeker",
+  "power": "Geist",
+  "summary": "After touching someone's skin, you can see through their eyes and feel what they feel while you sit still and focus."
+ },
+ {
+  "bond": "The Seeker",
+  "power": "Terrible Truth",
+  "summary": "Once a session, your next Study roll has superpowered effect."
+ },
+ {
+  "bond": "The Seeker",
+  "power": "Gambit of the Outsider",
+  "summary": "Requires 4 powers: take a power from another bond."
+ },
+ {
+  "bond": "The Mighty",
+  "power": "Second Wind",
+  "summary": "Regain all effort when you get hurt protecting someone else."
+ },
+ {
+  "bond": "The Mighty",
+  "power": "Special",
+  "summary": "Take strain in place of an ally near you, and spend 1 effort to reduce any strain you take by 1."
+ },
+ {
+  "bond": "The Mighty",
+  "power": "True Grit",
+  "summary": "When you break, you keep control of your character for the rest of the scene."
+ },
+ {
+  "bond": "The Mighty",
+  "power": "Iron jaw",
+  "summary": "Critical strain never happens to you; you take 4 strain instead."
+ },
+ {
+  "bond": "The Mighty",
+  "power": "Volcanic",
+  "summary": "Twice a session, when someone harms an ally in front of you, gain a bonus die or effect against them all scene."
+ },
+ {
+  "bond": "The Mighty",
+  "power": "Hammersoul",
+  "summary": "While exhausted, your Smash rolls get increased effect."
+ },
+ {
+  "bond": "The Mighty",
+  "power": "Overpower",
+  "summary": "Push Endure and Smash rolls by taking 2 strain in place of effort."
+ },
+ {
+  "bond": "The Mighty",
+  "power": "The Tower",
+  "summary": "At maximum strain, others aid you for free, and if you break, everyone who sees it regains 1 effort."
+ },
+ {
+  "bond": "The Mighty",
+  "power": "Force of Will",
+  "summary": "Once a session, treat a Command roll against someone as a 6, unless the GM rules they're too strong willed."
+ },
+ {
+  "bond": "The Mighty",
+  "power": "Half Light",
+  "summary": "Use Endure, Smash or Command to gather information about violence or threats."
+ },
+ {
+  "bond": "The Mighty",
+  "power": "The Wall",
+  "summary": "Once a session, for one scene, cut all strain you or a chosen ally takes by 1."
+ },
+ {
+  "bond": "The Mighty",
+  "power": "Make Total Destroy",
+  "summary": "Once a session, your next Smash roll has superpowered effect."
+ },
+ {
+  "bond": "The Mighty",
+  "power": "Gambit of The Storm Lord",
+  "summary": "Requires 4 powers: take a power from another bond."
+ },
+ {
+  "bond": "The Wolf",
+  "power": "Second Wind",
+  "summary": "Regain all effort when you fix someone else's mistake, or someone fixes yours."
+ },
+ {
+  "bond": "The Wolf",
+  "power": "Special",
+  "summary": "You're hardened: your 4-segment burden gives you no penalty."
+ },
+ {
+  "bond": "The Wolf",
+  "power": "Clarity",
+  "summary": "When you break, regain all effort and push your next roll for free."
+ },
+ {
+  "bond": "The Wolf",
+  "power": "Scarcoat",
+  "summary": "Gain 1 extra strain box for each burden you carry."
+ },
+ {
+  "bond": "The Wolf",
+  "power": "Blood Scent",
+  "summary": "A knack for tracking or intimidating anyone who's wounded."
+ },
+ {
+  "bond": "The Wolf",
+  "power": "Go for a Walk",
+  "summary": "Once a session, act alone off-screen with +1 die and increased effect, then tell the group what happened."
+ },
+ {
+  "bond": "The Wolf",
+  "power": "Cornered",
+  "summary": "When you're outnumbered in a tense or violent moment, leading team actions costs you no effort."
+ },
+ {
+  "bond": "The Wolf",
+  "power": "Lurk",
+  "summary": "Once a session, choose to already be hidden in a scene the GM describes."
+ },
+ {
+  "bond": "The Wolf",
+  "power": "It’s Nothing",
+  "summary": "Heal burdens faster on your own between jobs, but you can't help others heal theirs."
+ },
+ {
+  "bond": "The Wolf",
+  "power": "Crack Shell",
+  "summary": "While exhausted, you can aid others without spending effort."
+ },
+ {
+  "bond": "The Wolf",
+  "power": "Bishop",
+  "summary": "When you set someone up, they get both +1 die and increased effect."
+ },
+ {
+  "bond": "The Wolf",
+  "power": "Wick",
+  "summary": "Once a session, your next Excel roll has superpowered effect."
+ },
+ {
+  "bond": "The Wolf",
+  "power": "Gambit of Arenheir",
+  "summary": "Requires 4 powers: take a power from another bond."
+ },
+ {
+  "bond": "The Harlequin",
+  "power": "Second Wind",
+  "summary": "Regain all effort when your actions get you in trouble with someone or something powerful."
+ },
+ {
+  "bond": "The Harlequin",
+  "power": "Special",
+  "summary": "While exhausted, gain +1 die and increased effect on Sneak."
+ },
+ {
+  "bond": "The Harlequin",
+  "power": "Mirrormask",
+  "summary": "You always know when someone lies to your face, though not what the lie is."
+ },
+ {
+  "bond": "The Harlequin",
+  "power": "Mercurio",
+  "summary": "Spend 1 effort to change your appearance completely until you rest, eat or drink, with a knack for passing as your new self."
+ },
+ {
+  "bond": "The Harlequin",
+  "power": "Mockingbird",
+  "summary": "A knack for mimicking sounds and voices."
+ },
+ {
+  "bond": "The Harlequin",
+  "power": "Fast Friends",
+  "summary": "Twice a session, treat a Charm roll as a 6, but the target realises later that they were played."
+ },
+ {
+  "bond": "The Harlequin",
+  "power": "The Big Show",
+  "summary": "A critical on Excel, Charm or Sneak restores 2 effort to every teammate who sees it."
+ },
+ {
+  "bond": "The Harlequin",
+  "power": "Habitual Line Stepper",
+  "summary": "Twice a session, vanish and reappear somewhere you choose, further away at higher tiers."
+ },
+ {
+  "bond": "The Harlequin",
+  "power": "Quickfingers",
+  "summary": "Once a session, name small objects you can see, and by the next scene you have them."
+ },
+ {
+  "bond": "The Harlequin",
+  "power": "Ridi Pagliacci",
+  "summary": "Once a session per burden, invoke that burden in place of spending 1 effort."
+ },
+ {
+  "bond": "The Harlequin",
+  "power": "Exuent",
+  "summary": "Leading a team action to flee or escape costs you no effort."
+ },
+ {
+  "bond": "The Harlequin",
+  "power": "Step of the Smiling Few",
+  "summary": "Once a session, your next Sneak roll has superpowered effect."
+ },
+ {
+  "bond": "The Harlequin",
+  "power": "Gambit of the Laughing God",
+  "summary": "Requires 4 powers: take a power from another bond."
+ },
+ {
+  "bond": "The Highborn",
+  "power": "Second Wind",
+  "summary": "Regain all effort when someone else relieves all of their effort."
+ },
+ {
+  "bond": "The Highborn",
+  "power": "Special",
+  "summary": "While you're exhausted, teammates aid you for free."
+ },
+ {
+  "bond": "The Highborn",
+  "power": "Rarefied",
+  "summary": "A knack with high-class people, but using it drops your rolls with working-class people to 0 dice for the session."
+ },
+ {
+  "bond": "The Highborn",
+  "power": "Private Tutor",
+  "summary": "Reroll 1s on one chosen story action, but you must reroll 6s on another you neglected."
+ },
+ {
+  "bond": "The Highborn",
+  "power": "Silver Spoon",
+  "summary": "Nobody short of real authority can accuse you of trespassing, and you can cover for companions."
+ },
+ {
+  "bond": "The Highborn",
+  "power": "Trust the Fund",
+  "summary": "You always have money to bribe your way to access or information, with a bonus die or effect, but it's obvious."
+ },
+ {
+  "bond": "The Highborn",
+  "power": "Special reserve",
+  "summary": "Bonus die or increased effect when gathering information about something rare, expensive or hard to find."
+ },
+ {
+  "bond": "The Highborn",
+  "power": "Ivory Tower",
+  "summary": "Twice a session, ask the GM for an expert detail about something described, and gain +1 die acting on it."
+ },
+ {
+  "bond": "The Highborn",
+  "power": "Honor Student",
+  "summary": "Skip healing burdens to tick an extra ambition segment, and bring a friend along for the same benefit."
+ },
+ {
+  "bond": "The Highborn",
+  "power": "Passionate",
+  "summary": "You always have a secret 12-segment passion ambition worth 3 xp that you can work on free each interlude."
+ },
+ {
+  "bond": "The Highborn",
+  "power": "Unflappable",
+  "summary": "Leading Command or Charm rolls aimed at a large group costs you no effort."
+ },
+ {
+  "bond": "The Highborn",
+  "power": "Perfect Grace",
+  "summary": "Once a session, your next Charm roll has superpowered effect."
+ },
+ {
+  "bond": "The Highborn",
+  "power": "Gambit of the Bronze Queen",
+  "summary": "Requires 4 powers: take a power from another bond."
+ },
+ {
+  "bond": "The Mender",
+  "power": "Second Wind",
+  "summary": "You regain effort only from bond powers, camps and interludes."
+ },
+ {
+  "bond": "The Mender",
+  "power": "Special",
+  "summary": "Spend 1 of your effort to let someone else regain 1 effort."
+ },
+ {
+  "bond": "The Mender",
+  "power": "Push through",
+  "summary": "Aid others by taking 1 strain in place of spending effort."
+ },
+ {
+  "bond": "The Mender",
+  "power": "Divine Luck",
+  "summary": "When you take strain as a consequence, roll a d6; on a 6 you take none."
+ },
+ {
+  "bond": "The Mender",
+  "power": "Illuminate",
+  "summary": "Bonus die or increased effect with or against anyone who trusts you."
+ },
+ {
+  "bond": "The Mender",
+  "power": "Untangle",
+  "summary": "When you help someone heal burdens, they heal 1 extra segment and you heal 1 too."
+ },
+ {
+  "bond": "The Mender",
+  "power": "Pangloss",
+  "summary": "After failing a desperate roll, push your next roll for free."
+ },
+ {
+  "bond": "The Mender",
+  "power": "A Better Way",
+  "summary": "Bonus die or effect when you study what's broken or tinker to fix it, on bigger things at higher tiers."
+ },
+ {
+  "bond": "The Mender",
+  "power": "Mender",
+  "summary": "Twice a session, roll Charm or Tinker to heal someone's strain."
+ },
+ {
+  "bond": "The Mender",
+  "power": "Encourage",
+  "summary": "Twice a session, aid someone without spending effort or sharing their consequences."
+ },
+ {
+  "bond": "The Mender",
+  "power": "Iron Cutting",
+  "summary": "After each interlude, tick 2 segments split across anyone's ambition, project or ritual clocks."
+ },
+ {
+  "bond": "The Mender",
+  "power": "Heart Forge",
+  "summary": "Once a session, your next Tinker roll has superpowered effect."
+ },
+ {
+  "bond": "The Mender",
+  "power": "Gambit of the Forge Titan",
+  "summary": "Requires 4 powers: take a power from another bond."
+ },
+ {
+  "bond": "The Brave",
+  "power": "Second Wind",
+  "summary": "Regain all effort when you charge in without a plan."
+ },
+ {
+  "bond": "The Brave",
+  "power": "Special",
+  "summary": "When you lead a team action, gain +1 die or increased effect."
+ },
+ {
+  "bond": "The Brave",
+  "power": "Strike the road",
+  "summary": "Your first team action each session costs you no effort."
+ },
+ {
+  "bond": "The Brave",
+  "power": "Crush Limiter",
+  "summary": "Once a session, make your next roll superpowered, but take a burden at the end of the scene."
+ },
+ {
+  "bond": "The Brave",
+  "power": "Luck as a Constant",
+  "summary": "On a critical, regain all effort, clear all strain and mark 1 xp."
+ },
+ {
+  "bond": "The Brave",
+  "power": "All in",
+  "summary": "Aiding someone on a desperate roll costs you no effort."
+ },
+ {
+  "bond": "The Brave",
+  "power": "Joyluck Wind Thrower",
+  "summary": "Take +1 die on desperate rolls, but only 6s count."
+ },
+ {
+  "bond": "The Brave",
+  "power": "The Sun",
+  "summary": "Once a session, increased effect on everything for the rest of the scene."
+ },
+ {
+  "bond": "The Brave",
+  "power": "Coordinate",
+  "summary": "Teammates aiding your team actions spend no effort."
+ },
+ {
+  "bond": "The Brave",
+  "power": "Heart of Hearts",
+  "summary": "Once a session, share a memory from home and treat your next roll as a critical; three uses ever."
+ },
+ {
+  "bond": "The Brave",
+  "power": "Team Player",
+  "summary": "When a teammate sets you up, you get increased effect."
+ },
+ {
+  "bond": "The Brave",
+  "power": "Brave Destiny",
+  "summary": "Once a session, your next team action has superpowered effect."
+ },
+ {
+  "bond": "The Brave",
+  "power": "Gambit of the Hundred Sword God",
+  "summary": "Requires 4 powers: take a power from another bond."
+ },
+ {
+  "bond": "The Broker",
+  "power": "Second Wind",
+  "summary": "Regain all effort when a teammate becomes exhausted or breaks."
+ },
+ {
+  "bond": "The Broker",
+  "power": "Special",
+  "summary": "When you become exhausted or break, every teammate regains 1 effort."
+ },
+ {
+  "bond": "The Broker",
+  "power": "Contingency",
+  "summary": "Twice a session, flash back to how you prepared, then make a fortune roll to set someone up, absorb a consequence or improve a roll."
+ },
+ {
+  "bond": "The Broker",
+  "power": "Swoon",
+  "summary": "Once a session, a willing teammate takes your consequences instead, and earns 1 xp for it."
+ },
+ {
+  "bond": "The Broker",
+  "power": "Immaculate",
+  "summary": "A knack for any situation where the right outfit or disguise helps."
+ },
+ {
+  "bond": "The Broker",
+  "power": "Beg, Borrow, or Steal",
+  "summary": "Produce the right tool for the job right now, with +1 die, but the GM picks a catch."
+ },
+ {
+  "bond": "The Broker",
+  "power": "Fruitful",
+  "summary": "You have a contact in every town, and +1 die when they can help."
+ },
+ {
+  "bond": "The Broker",
+  "power": "Faust",
+  "summary": "Once a session, your next roll counts 1s as 6s, and the roll after counts 6s as 1s."
+ },
+ {
+  "bond": "The Broker",
+  "power": "Make it work",
+  "summary": "Once a session, use your best story action for any roll, if you can explain how."
+ },
+ {
+  "bond": "The Broker",
+  "power": "Coordinator",
+  "summary": "Group ambitions earn you 2 xp instead of 1, and you get +1 die working on them."
+ },
+ {
+  "bond": "The Broker",
+  "power": "Ladder Climber",
+  "summary": "Pursue two different ambitions in one interlude."
+ },
+ {
+  "bond": "The Broker",
+  "power": "Golden Hand",
+  "summary": "Once a session, your next Command roll has superpowered effect."
+ },
+ {
+  "bond": "The Broker",
+  "power": "Gambit of the Weeper",
+  "summary": "Requires 4 powers: take a power from another bond."
+ },
+ {
+  "bond": "The Elder",
+  "power": "Second Wind",
+  "summary": "Regain all effort when you avoid a confrontation or violence through your actions."
+ },
+ {
+  "bond": "The Elder",
+  "power": "Special",
+  "summary": "Each session, watch over one teammate and take the first burden they would suffer."
+ },
+ {
+  "bond": "The Elder",
+  "power": "Parable",
+  "summary": "Twice a session, ask about a path ahead and get a symbolic answer, with +1 die acting on it."
+ },
+ {
+  "bond": "The Elder",
+  "power": "Pacifist",
+  "summary": "Leave a violent scene without hurting anyone to heal 1 strain and regain 1 effort."
+ },
+ {
+  "bond": "The Elder",
+  "power": "Long Memory",
+  "summary": "+1 die gathering information about events more than ten years ago."
+ },
+ {
+  "bond": "The Elder",
+  "power": "Been Around",
+  "summary": "Nobody younger than you can lay a hand on you without drawing a weapon, unless you allow it."
+ },
+ {
+  "bond": "The Elder",
+  "power": "Spinner of Tales",
+  "summary": "A free 12-segment ambition telling an old story; when done, a listener improves one story action."
+ },
+ {
+  "bond": "The Elder",
+  "power": "Pillar of Rock",
+  "summary": "Until you use violence or coercion in a session, strain you take from people drops by 1."
+ },
+ {
+  "bond": "The Elder",
+  "power": "Saltbelly",
+  "summary": "+1 die for the session against anyone who shares a meal, drink or game of skill with you."
+ },
+ {
+  "bond": "The Elder",
+  "power": "Mentor",
+  "summary": "Skip your own ambition to help someone with theirs, giving them +1 die and an extra segment."
+ },
+ {
+  "bond": "The Elder",
+  "power": "Reputation",
+  "summary": "Declare that people in a new place have heard of you for +1 die socially, but you're easy to find."
+ },
+ {
+  "bond": "The Elder",
+  "power": "The Mountain",
+  "summary": "Once a session, your next Endure roll has superpowered effect."
+ },
+ {
+  "bond": "The Elder",
+  "power": "Gambit of Tsumi",
+  "summary": "Requires 4 powers: take a power from another bond."
+ },
+ {
+  "bond": "The Outsider",
+  "power": "Second Wind",
+  "summary": "Regain all effort when you spend a scene trying not to use your unusual talents."
+ },
+ {
+  "bond": "The Outsider",
+  "power": "Special",
+  "summary": "Gain +1 die when setting other characters up."
+ },
+ {
+  "bond": "The Outsider",
+  "power": "Xenoclash",
+  "summary": "Pick two story actions; once a session each, push them for free thanks to your unusual talents."
+ },
+ {
+  "bond": "The Outsider",
+  "power": "Gaia Compass",
+  "summary": "A knack for navigation: you always know the way to the nearest settlement and sense nearby dungeons."
+ },
+ {
+  "bond": "The Outsider",
+  "power": "Open Up",
+  "summary": "Spend an interlude with a teammate, and you can each aid the other once for free next job."
+ },
+ {
+  "bond": "The Outsider",
+  "power": "Bloom",
+  "summary": "Teammates can learn your language and customs through a 4-segment clock, earning xp and a private way to talk."
+ },
+ {
+  "bond": "The Outsider",
+  "power": "Earth Glide",
+  "summary": "A knack for moving through one chosen kind of terrain per tier without losing effect."
+ },
+ {
+  "bond": "The Outsider",
+  "power": "Tour Guide",
+  "summary": "Join a teammate's ambition or project and roll a d6 to help, usually for +1 die."
+ },
+ {
+  "bond": "The Outsider",
+  "power": "Earth Speech",
+  "summary": "Talk with something unusual, such as animals, machines or vehicles, one kind per tier."
+ },
+ {
+  "bond": "The Outsider",
+  "power": "Centered",
+  "summary": "Once a session, share your unusual food or habit with someone for bonus dice between you."
+ },
+ {
+  "bond": "The Outsider",
+  "power": "Resourceful",
+  "summary": "Bring one extra piece of loose gear on each job."
+ },
+ {
+  "bond": "The Outsider",
+  "power": "The Wave",
+  "summary": "Once a session, your next Sense roll has superpowered effect."
+ },
+ {
+  "bond": "The Outsider",
+  "power": "Gambit of the Formless",
+  "summary": "Requires 4 powers: take a power from another bond."
+ },
+ {
+  "bond": "The Dreamer",
+  "power": "Second Wind",
+  "summary": "Regain all effort when someone helps you out of a bad situation; your rescuer regains 1 too."
+ },
+ {
+  "bond": "The Dreamer",
+  "power": "Special",
+  "summary": "Teammates who successfully aid you or set you up regain 1 effort, once a session."
+ },
+ {
+  "bond": "The Dreamer",
+  "power": "Improvise",
+  "summary": "Twice a session, push a Smash roll for free by using something from your surroundings as a weapon."
+ },
+ {
+  "bond": "The Dreamer",
+  "power": "Punching Bag",
+  "summary": "When something gives you strain, everyone else gets increased effect against it for the scene."
+ },
+ {
+  "bond": "The Dreamer",
+  "power": "Best efforts",
+  "summary": "Take 1 strain to reroll a failed setup roll, as often as you like."
+ },
+ {
+  "bond": "The Dreamer",
+  "power": "Bright Eyed",
+  "summary": "Each session, pick a teammate to look up to: aiding them is free, aiding anyone else costs 2 effort."
+ },
+ {
+  "bond": "The Dreamer",
+  "power": "Follow the Leader",
+  "summary": "Once a session, roll using a teammate's dots in that story action, describing how they taught you."
+ },
+ {
+  "bond": "The Dreamer",
+  "power": "Lost cat",
+  "summary": "If you invoked burdens in a session, a teammate who came to your rescue marks 1 xp."
+ },
+ {
+  "bond": "The Dreamer",
+  "power": "Rash",
+  "summary": "Once a session, boast before rolling at 0 dice for 1 effort back; succeed and everyone regains 1 effort."
+ },
+ {
+  "bond": "The Dreamer",
+  "power": "Underdog",
+  "summary": "When you become exhausted, your next roll gains +1 die and increased effect."
+ },
+ {
+  "bond": "The Dreamer",
+  "power": "Heart Held Dream",
+  "summary": "+1 die on long ambitions, and finishing one lifts a burden from you or an ally."
+ },
+ {
+  "bond": "The Dreamer",
+  "power": "The Lobster",
+  "summary": "When you break, your next roll works normally and has superpowered effect."
+ },
+ {
+  "bond": "The Dreamer",
+  "power": "Gambit of The Wanderers",
+  "summary": "Requires 4 powers: take a power from another bond."
+ }
+]

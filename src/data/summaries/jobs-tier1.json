@@ -1,0 +1,1332 @@
+[
+ {
+  "job": "Stalwart",
+  "kind": "trait",
+  "name": "Armor 2",
+  "cost": "passive",
+  "summary": "Take 2 less damage from every hit."
+ },
+ {
+  "job": "Stalwart",
+  "kind": "trait",
+  "name": "Fortify",
+  "cost": "passive",
+  "summary": "Foes can't dash, fly or teleport into or out of spaces next to you, and you gain 1 Vigilance each turn."
+ },
+ {
+  "job": "Stalwart",
+  "kind": "trait",
+  "name": "Rush X",
+  "cost": "passive",
+  "summary": "Your abilities can rush: move X spaces while unstoppable and immune to all damage."
+ },
+ {
+  "job": "Vagabond",
+  "kind": "trait",
+  "name": "Skirmisher",
+  "cost": "passive",
+  "summary": "You can move diagonally, and your dash covers your full speed."
+ },
+ {
+  "job": "Vagabond",
+  "kind": "trait",
+  "name": "Dodge",
+  "cost": "passive",
+  "summary": "You take no damage from missed attacks, successful saves or area effects."
+ },
+ {
+  "job": "Vagabond",
+  "kind": "trait",
+  "name": "Prowl",
+  "cost": "1 action",
+  "summary": "Gain stealth, and it costs nothing when no foes are within 2 spaces."
+ },
+ {
+  "job": "Vagabond",
+  "kind": "trait",
+  "name": "Finesse",
+  "cost": "passive",
+  "summary": "You deal bonus damage to bloodied foes."
+ },
+ {
+  "job": "Mendicant",
+  "kind": "trait",
+  "name": "Diaga",
+  "cost": "1 action",
+  "summary": "Cure a character within 4: they gain vigor and roll saves to shake off their statuses."
+ },
+ {
+  "job": "Mendicant",
+  "kind": "trait",
+  "name": "Bless",
+  "cost": "1 action",
+  "summary": "Give a character within 4 a blessing token."
+ },
+ {
+  "job": "Mendicant",
+  "kind": "trait",
+  "name": "Succor",
+  "cost": "passive",
+  "summary": "You can rescue a defeated ally from 4 spaces away instead of next to them."
+ },
+ {
+  "job": "Wright",
+  "kind": "trait",
+  "name": "Slip",
+  "cost": "passive",
+  "summary": "Your movement can't be stopped or punished by interrupts, vigilance or rampart."
+ },
+ {
+  "job": "Wright",
+  "kind": "trait",
+  "name": "Aetherwall",
+  "cost": "passive",
+  "summary": "You resist abilities from anyone more than 2 spaces away."
+ },
+ {
+  "job": "Wright",
+  "kind": "trait",
+  "name": "Chain Reaction",
+  "cost": "passive",
+  "summary": "Once a round, damaging two or more foes with one ability gives you 1 Aether."
+ },
+ {
+  "job": "Bastion",
+  "kind": "trait",
+  "name": "Strive",
+  "cost": "passive",
+  "summary": "Trigger any ability's Heroic bonus and shove 1 further, but next turn you deal half damage and can't use Heroics."
+ },
+ {
+  "job": "Bastion",
+  "kind": "trait",
+  "name": "Press the Advantage",
+  "cost": "passive",
+  "summary": "Once a round when you shove someone, you and any ally can each rush 1."
+ },
+ {
+  "job": "Bastion",
+  "kind": "trait",
+  "name": "Bull’s Strength",
+  "cost": "passive",
+  "summary": "Anything you shove into an obstacle takes 2 damage, once a turn per character."
+ },
+ {
+  "job": "Bastion",
+  "kind": "trait",
+  "name": "Shieldmaster",
+  "cost": "passive",
+  "summary": "End your turn next to an ally to gain 1 Vigilance and become sturdy until your next turn."
+ },
+ {
+  "job": "Bastion",
+  "kind": "limit_break",
+  "name": "Helion",
+  "cost": "2 resolve, 1 action",
+  "summary": "Shove every character on the map 1 space in directions you pick; bloodied foes are weakened and badly hurt foes are stunned."
+ },
+ {
+  "job": "Bastion",
+  "kind": "ability",
+  "name": "Heracule",
+  "cost": "1 action, Attack, Range 3",
+  "summary": "Throw your shield: damage and weaken the target, knock it back, and knock a second nearby foe away from it."
+ },
+ {
+  "job": "Bastion",
+  "kind": "ability",
+  "name": "Battering Ram",
+  "cost": "1 action",
+  "summary": "Shove an adjacent character 2; if they hit something, they're slashed and you get the action back."
+ },
+ {
+  "job": "Bastion",
+  "kind": "ability",
+  "name": "Land Waster",
+  "cost": "2 actions, Attack, Burst 1 (target)",
+  "summary": "Slam the ground: heavy damage to the target, chip damage around it, and everything nearby is pushed away from it."
+ },
+ {
+  "job": "Bastion",
+  "kind": "ability",
+  "name": "Valiant",
+  "cost": "1 action",
+  "summary": "Rush forward twice, shoving everyone next to you after each step."
+ },
+ {
+  "job": "Bastion",
+  "kind": "ability",
+  "name": "Endless Battlement",
+  "cost": "1 action, Stance, Aura",
+  "summary": "Put a protective bubble on an ally; when a foe targets them, leap to their side and hurt foes nearby."
+ },
+ {
+  "job": "Bastion",
+  "kind": "ability",
+  "name": "Catapult",
+  "cost": "Interrupt 1",
+  "summary": "When an ally stops next to you, launch them 2 spaces in any direction."
+ },
+ {
+  "job": "Demon Slayer",
+  "kind": "trait",
+  "name": "Demon Edge",
+  "cost": "passive",
+  "summary": "Taking a slow turn or delay powers you up: gain Vigilance, and your abilities deal bonus damage with true strike until next turn."
+ },
+ {
+  "job": "Demon Slayer",
+  "kind": "trait",
+  "name": "Demon Strength",
+  "cost": "passive",
+  "summary": "Make any ability Heroic, but then you can't attack or use Heroics until the end of your following turn."
+ },
+ {
+  "job": "Demon Slayer",
+  "kind": "trait",
+  "name": "Hissatsu",
+  "cost": "passive",
+  "summary": "Skip attacking for a turn and your next attack gains a boon, true strike and a d10 damage die."
+ },
+ {
+  "job": "Demon Slayer",
+  "kind": "trait",
+  "name": "True Horn",
+  "cost": "passive",
+  "summary": "You're sturdy from the start of each round until your turn."
+ },
+ {
+  "job": "Demon Slayer",
+  "kind": "limit_break",
+  "name": "Split Heaven and Hell",
+  "cost": "3 resolve, 1 action, end turn",
+  "summary": "Charge a god-cutting blow over your next slow turn; the line deals a huge share of each target's max HP."
+ },
+ {
+  "job": "Demon Slayer",
+  "kind": "ability",
+  "name": "Demon Cutter",
+  "cost": "1 action, Attack, Line 3",
+  "summary": "Slash a line of shockwaves that damages everything in it and slashes your target."
+ },
+ {
+  "job": "Demon Slayer",
+  "kind": "ability",
+  "name": "Comet",
+  "cost": "1 action, Range 3, Medium Blast",
+  "summary": "Hurl your weapon into the ground for area damage; it stays there as an object that walls foes out until you grab it."
+ },
+ {
+  "job": "Demon Slayer",
+  "kind": "ability",
+  "name": "Draken Cross",
+  "cost": "2 actions, Attack, Range 3, Small Blast",
+  "summary": "Fill two areas with flying blades, hitting your target hard and everyone around for chip damage."
+ },
+ {
+  "job": "Demon Slayer",
+  "kind": "ability",
+  "name": "Righteous Disdain",
+  "cost": "Interrupt 1, Range 2",
+  "summary": "When a nearby ally is about to be hit, take the blow with them: you both take half damage and are sturdy against it."
+ },
+ {
+  "job": "Demon Slayer",
+  "kind": "ability",
+  "name": "Demon Claw",
+  "cost": "1 action",
+  "summary": "Rush twice, raking adjacent foes for 2 damage each time."
+ },
+ {
+  "job": "Demon Slayer",
+  "kind": "ability",
+  "name": "Gates of Hell",
+  "cost": "1 action",
+  "summary": "Rush 2 and gain Vigilance and counter, rushing again whenever you spend Vigilance."
+ },
+ {
+  "job": "Colossus",
+  "kind": "trait",
+  "name": "Furious Berserk",
+  "cost": "passive",
+  "summary": "Start fights with defiance and regeneration, and become sturdy and gain Vigilance while bloodied."
+ },
+ {
+  "job": "Colossus",
+  "kind": "trait",
+  "name": "Wolfheart",
+  "cost": "passive",
+  "summary": "Once a round, pay a quarter of your max HP to make an ability Heroic and move further with it."
+ },
+ {
+  "job": "Colossus",
+  "kind": "trait",
+  "name": "Pulverize",
+  "cost": "passive",
+  "summary": "Attacks from higher ground deal bonus damage, and from two levels up they also trigger exceed effects."
+ },
+ {
+  "job": "Colossus",
+  "kind": "trait",
+  "name": "Great Leap",
+  "cost": "passive",
+  "summary": "When you move to lower ground, you can fly for that move."
+ },
+ {
+  "job": "Colossus",
+  "kind": "limit_break",
+  "name": "Gigantas Crusher",
+  "cost": "3 resolve, 2 actions",
+  "summary": "Grab an adjacent character, leap off the map with them, and slam them down next turn for a huge share of their HP."
+ },
+ {
+  "job": "Colossus",
+  "kind": "ability",
+  "name": "Valkyrie",
+  "cost": "1 action, Attack",
+  "summary": "Leap 1 and crash into a foe, damaging and weakening them."
+ },
+ {
+  "job": "Colossus",
+  "kind": "ability",
+  "name": "Upheaval",
+  "cost": "1 action, Range 3",
+  "summary": "Rip up a boulder anywhere nearby, knocking adjacent characters away from it."
+ },
+ {
+  "job": "Colossus",
+  "kind": "ability",
+  "name": "Dropkick",
+  "cost": "1 action",
+  "summary": "Fly 1, pay 6 HP, and slam an adjacent foe for full damage."
+ },
+ {
+  "job": "Colossus",
+  "kind": "ability",
+  "name": "Massive Overhead",
+  "cost": "1 action, End turn",
+  "summary": "End your turn so your next attack deals bonus damage and drops the target into a pit."
+ },
+ {
+  "job": "Colossus",
+  "kind": "ability",
+  "name": "Takedown",
+  "cost": "2 actions, Attack",
+  "summary": "A wild blow that hits hard but stuns you both, unless you pay 4 HP to stay standing."
+ },
+ {
+  "job": "Colossus",
+  "kind": "ability",
+  "name": "Great Suplex",
+  "cost": "2 actions",
+  "summary": "Lift an adjacent foe, pay up to 6 HP to fly backwards, and slam them down slashed."
+ },
+ {
+  "job": "Knave",
+  "kind": "trait",
+  "name": "Martial Master",
+  "cost": "passive",
+  "summary": "You can hold two stances at once."
+ },
+ {
+  "job": "Knave",
+  "kind": "trait",
+  "name": "Blackheart",
+  "cost": "passive",
+  "summary": "Suffering statuses makes you stronger: gain Vigilance, and with two or more, bonus damage on everything."
+ },
+ {
+  "job": "Knave",
+  "kind": "trait",
+  "name": "Taunt",
+  "cost": "1 action",
+  "summary": "Make a foe within 3 hate you, so they deal half damage to everyone else."
+ },
+ {
+  "job": "Knave",
+  "kind": "trait",
+  "name": "Spite",
+  "cost": "passive",
+  "summary": "Use any ability's Heroic bonus, but the closest foe then locks onto you and you lose Heroics for a turn."
+ },
+ {
+  "job": "Knave",
+  "kind": "limit_break",
+  "name": "Mock",
+  "cost": "2 resolve, 1 action",
+  "summary": "A perfect insult: one foe is slashed, weakened, stripped of defences and fixated on you until their next turn ends."
+ },
+ {
+  "job": "Knave",
+  "kind": "ability",
+  "name": "Low Blow",
+  "cost": "1 action, Attack, Combo",
+  "summary": "A dirty hit that slashes the foe; the combo version pulls them in from range."
+ },
+ {
+  "job": "Knave",
+  "kind": "ability",
+  "name": "Provoke",
+  "cost": "1 action",
+  "summary": "Let adjacent foes land a free hit, then punish every one of them for each hit taken."
+ },
+ {
+  "job": "Knave",
+  "kind": "ability",
+  "name": "Revenge",
+  "cost": "2 actions, Attack, Combo",
+  "summary": "Strike and become unstoppable with counter until your next turn ends."
+ },
+ {
+  "job": "Knave",
+  "kind": "ability",
+  "name": "Riposte",
+  "cost": "1 action, Stance, Gamble",
+  "summary": "Gain an interrupt that punishes any foe attacking an ally near you with gambled damage."
+ },
+ {
+  "job": "Knave",
+  "kind": "ability",
+  "name": "Dark Knight",
+  "cost": "1 action, Stance",
+  "summary": "Lock onto the nearest foe while sturdy and gaining Vigilance each turn."
+ },
+ {
+  "job": "Knave",
+  "kind": "ability",
+  "name": "Strongarm",
+  "cost": "1 action",
+  "summary": "Swing an adjacent foe around you, smashing them through other characters."
+ },
+ {
+  "job": "Fool",
+  "kind": "trait",
+  "name": "Tumbling",
+  "cost": "passive",
+  "summary": "Move through characters, and entering their space never costs more than 1 movement."
+ },
+ {
+  "job": "Fool",
+  "kind": "trait",
+  "name": "Curse of Chaos",
+  "cost": "passive",
+  "summary": "You have evasion against anyone 3 or more spaces away."
+ },
+ {
+  "job": "Fool",
+  "kind": "trait",
+  "name": "Cheap Trick",
+  "cost": "passive",
+  "summary": "When an attack misses you, teleport 1 and leave a bomb behind."
+ },
+ {
+  "job": "Fool",
+  "kind": "trait",
+  "name": "Stack Dice",
+  "cost": "passive",
+  "summary": "Once a round, a finishing blow or slay gives you a die that turns any gamble into a 6."
+ },
+ {
+  "job": "Fool",
+  "kind": "limit_break",
+  "name": "Curtain Call",
+  "cost": "4 resolve, 2 actions",
+  "summary": "Gamble a line, leap to the first foe on it, and hit them several times over depending on the roll."
+ },
+ {
+  "job": "Fool",
+  "kind": "ability",
+  "name": "Cavaliere",
+  "cost": "1 action, Attack",
+  "summary": "A forced zigzag dash into an attack that dazes your foe."
+ },
+ {
+  "job": "Fool",
+  "kind": "ability",
+  "name": "Carnevale",
+  "cost": "1 action, Summon",
+  "summary": "Drop two bombs nearby, and blow them all up if you end your turn without attacking."
+ },
+ {
+  "job": "Fool",
+  "kind": "ability",
+  "name": "Spinning Top",
+  "cost": "1 action, Gamble",
+  "summary": "Gamble and spin that many spaces plus 2 in a straight line, gaining evasion if you go the full distance."
+ },
+ {
+  "job": "Fool",
+  "kind": "ability",
+  "name": "Death",
+  "cost": "2 actions, Attack, Line 6",
+  "summary": "Gamble which space along a line gets an automatic heavy hit; nearly dead targets are killed outright."
+ },
+ {
+  "job": "Fool",
+  "kind": "ability",
+  "name": "Gallows Humor",
+  "cost": "1 action, Stance, Power die",
+  "summary": "Every miss nearby builds a die; at maximum, cash it in for a big hit that triggers slay effects."
+ },
+ {
+  "job": "Fool",
+  "kind": "ability",
+  "name": "Party Favor",
+  "cost": "1 action, Terrain effect",
+  "summary": "Throw a mine that explodes when anyone steps on it, with gambled effects that hurt foes and help allies."
+ },
+ {
+  "job": "Freelancer",
+  "kind": "trait",
+  "name": "Bound Spirit",
+  "cost": "passive",
+  "summary": "Start each fight with a flying seraph summon that lashes foes exactly 3 spaces from it when you crit, exceed or finish."
+ },
+ {
+  "job": "Freelancer",
+  "kind": "trait",
+  "name": "Aether Shot",
+  "cost": "passive",
+  "summary": "On rounds 3 and 6, your attacks deal bonus damage and trigger exceed effects, hit or miss."
+ },
+ {
+  "job": "Freelancer",
+  "kind": "trait",
+  "name": "Trigrammaton",
+  "cost": "passive",
+  "summary": "Your abilities against foes exactly 3 spaces away gain a boon and ignore cover."
+ },
+ {
+  "job": "Freelancer",
+  "kind": "trait",
+  "name": "Astral Binding",
+  "cost": "passive",
+  "summary": "Stack two marks on a character, and teleport everyone you've marked 1 space for free."
+ },
+ {
+  "job": "Freelancer",
+  "kind": "limit_break",
+  "name": "Paradiso",
+  "cost": "3 resolve, 1 action, Aura",
+  "summary": "Allies standing in your aura trigger every bonus effect on their abilities against foes outside it."
+ },
+ {
+  "job": "Freelancer",
+  "kind": "ability",
+  "name": "Strafe Shot",
+  "cost": "1 action, Attack, Range 3",
+  "summary": "Dash, shoot and blind a foe, then dash again."
+ },
+ {
+  "job": "Freelancer",
+  "kind": "ability",
+  "name": "Exorcism",
+  "cost": "1 action, Range 3, Mark",
+  "summary": "Mark a foe and build up hovering shots that all strike at once when the die fills."
+ },
+ {
+  "job": "Freelancer",
+  "kind": "ability",
+  "name": "Trick Shot",
+  "cost": "1 action",
+  "summary": "Your next ranged ability ignores cover, gains a boon and can bounce off a character."
+ },
+ {
+  "job": "Freelancer",
+  "kind": "ability",
+  "name": "Astral Chain",
+  "cost": "2 actions, Attack, Range 3, Mark",
+  "summary": "A heavy hit that marks the foe, zapping them every turn they stay within 3 of you."
+ },
+ {
+  "job": "Freelancer",
+  "kind": "ability",
+  "name": "Deus Ex Machina",
+  "cost": "1 action, Range 3, Mark",
+  "summary": "Lasso a character and pull yourselves together by teleport at the end of any turn."
+ },
+ {
+  "job": "Freelancer",
+  "kind": "ability",
+  "name": "Ace",
+  "cost": "1 action, Stance, End turn",
+  "summary": "End your turn to ready a shot: next attack triggers exceed, dazes and ignores cover."
+ },
+ {
+  "job": "Shade",
+  "kind": "trait",
+  "name": "Shadow Arts",
+  "cost": "passive",
+  "summary": "You move through characters and can't be blinded."
+ },
+ {
+  "job": "Shade",
+  "kind": "trait",
+  "name": "Underworld",
+  "cost": "passive",
+  "summary": "Abilities against foes in pits or rough terrain ignore cover and deal bonus damage."
+ },
+ {
+  "job": "Shade",
+  "kind": "trait",
+  "name": "Darkside",
+  "cost": "passive",
+  "summary": "When you first leave a space on your turn, you can leave a shadow there."
+ },
+ {
+  "job": "Shade",
+  "kind": "trait",
+  "name": "Meld",
+  "cost": "passive",
+  "summary": "Once a round, swap places with any shadow within 3."
+ },
+ {
+  "job": "Shade",
+  "kind": "limit_break",
+  "name": "Abyssal Ecstasy",
+  "cost": "2 resolve, 1 action",
+  "summary": "You, your allies and your summons all gain stealth, and every foe is blinded."
+ },
+ {
+  "job": "Shade",
+  "kind": "ability",
+  "name": "Umbra",
+  "cost": "1 action, Attack, Range 3, Combo",
+  "summary": "Teleport 3, strike and blind a foe."
+ },
+ {
+  "job": "Shade",
+  "kind": "ability",
+  "name": "Harrow",
+  "cost": "1 action, Range 3, Mark",
+  "summary": "Mark a character so that when you teleport, you can drag them 1 space and hurt foes."
+ },
+ {
+  "job": "Shade",
+  "kind": "ability",
+  "name": "Death Blossom",
+  "cost": "2 actions, Attack, Range 2, Burst 1",
+  "summary": "A whirl of hidden blades that hits an area; the combo version sweeps an arc instead."
+ },
+ {
+  "job": "Shade",
+  "kind": "ability",
+  "name": "Nightmare",
+  "cost": "1 action, Range 2, Summon, Aura",
+  "summary": "Summon two shadows and use them to give nearby allies evasion against attacks."
+ },
+ {
+  "job": "Shade",
+  "kind": "ability",
+  "name": "Shadow Play",
+  "cost": "1 action, Range 2",
+  "summary": "Swap two characters' places, hiding allies and dazing foes."
+ },
+ {
+  "job": "Shade",
+  "kind": "ability",
+  "name": "Umbral Echo",
+  "cost": "1 action, Stance, Power die",
+  "summary": "Shadow clones let you trigger finishing blow effects early and teleport afterwards."
+ },
+ {
+  "job": "Warden",
+  "kind": "trait",
+  "name": "Beast Master",
+  "cost": "passive",
+  "summary": "Start each fight with a great beast companion that dashes, bites and shoves on your turn."
+ },
+ {
+  "job": "Warden",
+  "kind": "trait",
+  "name": "Path of the Aesi",
+  "cost": "passive",
+  "summary": "While you have stealth, dashing costs nothing."
+ },
+ {
+  "job": "Warden",
+  "kind": "trait",
+  "name": "Ambush master",
+  "cost": "passive",
+  "summary": "Abilities used from stealth ignore cover and deal bonus damage."
+ },
+ {
+  "job": "Warden",
+  "kind": "trait",
+  "name": "Green Kenning",
+  "cost": "passive",
+  "summary": "You and your summons ignore terrain movement penalties, and dashes you grant do too."
+ },
+ {
+  "job": "Warden",
+  "kind": "limit_break",
+  "name": "Lycanthropy",
+  "cost": "3 resolve, 1 action, Divine",
+  "summary": "Turn into a beast hybrid: free, longer dashes that pull your whole team along and hurt foes nearby."
+ },
+ {
+  "job": "Warden",
+  "kind": "ability",
+  "name": "Apex",
+  "cost": "1 action, Attack, Range 3",
+  "summary": "Strike and daze a foe, and summon a beast beside them."
+ },
+ {
+  "job": "Warden",
+  "kind": "ability",
+  "name": "Gwynt",
+  "cost": "1 action",
+  "summary": "Pounce 2 and hit a foe, and let an ally or summon pounce on them too."
+ },
+ {
+  "job": "Warden",
+  "kind": "ability",
+  "name": "Circle the Oak",
+  "cost": "2 actions, Attack",
+  "summary": "Dash in and circle your foe, hitting harder for every ally you pass through."
+ },
+ {
+  "job": "Warden",
+  "kind": "ability",
+  "name": "Mist Strider",
+  "cost": "1 action, Range 3, Terrain effect, Summon",
+  "summary": "Create a mist cloud that blinds foes and speeds allies, and can turn into a beast."
+ },
+ {
+  "job": "Warden",
+  "kind": "ability",
+  "name": "Stampede",
+  "cost": "1 action, Range 4, Mark, Summon",
+  "summary": "Mark a foe; a spirit beast charges them from the map edge every round and becomes a summon."
+ },
+ {
+  "job": "Warden",
+  "kind": "ability",
+  "name": "Strength of the Pack",
+  "cost": "2 actions, Stance, Aura",
+  "summary": "Summon beasts and let nearby allies dash; foes in your aura take more summon damage."
+ },
+ {
+  "job": "Chanter",
+  "kind": "trait",
+  "name": "Blessing of Faith",
+  "cost": "passive",
+  "summary": "Allies can spend blessings to fly 2 and gain true strike, or three blessings to trigger charge effects."
+ },
+ {
+  "job": "Chanter",
+  "kind": "trait",
+  "name": "Songweave",
+  "cost": "passive",
+  "summary": "Spend a combo token to trigger an ability's charge effects on a normal turn."
+ },
+ {
+  "job": "Chanter",
+  "kind": "trait",
+  "name": "Divine Grace",
+  "cost": "passive",
+  "summary": "Once a round, gaining or spending a combo token lets you fly 2 and bless someone nearby."
+ },
+ {
+  "job": "Chanter",
+  "kind": "trait",
+  "name": "Uplift",
+  "cost": "passive",
+  "summary": "The first time each round you fly, all allies can fly 1."
+ },
+ {
+  "job": "Chanter",
+  "kind": "limit_break",
+  "name": "March of the Saints",
+  "cost": "2 resolve, 1 action, Stance",
+  "summary": "Each turn, grant an ally a saint's power: flight and cover, dodge, sturdiness, or blessings and boons."
+ },
+ {
+  "job": "Chanter",
+  "kind": "ability",
+  "name": "Holy",
+  "cost": "1 action, Attack, Range 5, Combo",
+  "summary": "Pacify a foe and cure someone near them; the combo version blasts the area and opens a pit."
+ },
+ {
+  "job": "Chanter",
+  "kind": "ability",
+  "name": "Felicity",
+  "cost": "1 action, Range 5, Mark, Combo",
+  "summary": "Mark an ally to bless them and let them fly whenever you spend a combo token."
+ },
+ {
+  "job": "Chanter",
+  "kind": "ability",
+  "name": "Pandaemonium",
+  "cost": "2 actions, Attack, Range 5, Medium Blast, Combo",
+  "summary": "Hit an area and shuffle everyone in it to new spaces; the combo version makes pits explode."
+ },
+ {
+  "job": "Chanter",
+  "kind": "ability",
+  "name": "Aria",
+  "cost": "1 action, True strike, Delay",
+  "summary": "Perform on your next slow turn: damage and seal nearby foes and cure allies, bigger if you're hit first."
+ },
+ {
+  "job": "Chanter",
+  "kind": "ability",
+  "name": "Dervish",
+  "cost": "1 action, Range 4, Combo",
+  "summary": "Whisk an ally to your side; the combo version helps allies shake off statuses."
+ },
+ {
+  "job": "Chanter",
+  "kind": "ability",
+  "name": "Symphony",
+  "cost": "2 actions, True strike",
+  "summary": "Turn blessings into motes on the map that explode to hurt foes or help allies who step in."
+ },
+ {
+  "job": "Harvester",
+  "kind": "trait",
+  "name": "Blessing of Rebirth",
+  "cost": "passive",
+  "summary": "Allies can spend a blessing for pierce and bonus damage, or three to trigger slay effects."
+ },
+ {
+  "job": "Harvester",
+  "kind": "trait",
+  "name": "Mark of Tsumi",
+  "cost": "passive",
+  "summary": "At the end of your turn, foes you've marked take 2 piercing damage and you bless yourself or marked allies."
+ },
+ {
+  "job": "Harvester",
+  "kind": "trait",
+  "name": "Gardener of Kin",
+  "cost": "passive",
+  "summary": "Stack two marks on a character, and foes you've marked take extra damage from summons."
+ },
+ {
+  "job": "Harvester",
+  "kind": "trait",
+  "name": "Balance",
+  "cost": "passive",
+  "summary": "All your abilities gain slay: cure yourself or an ally."
+ },
+ {
+  "job": "Harvester",
+  "kind": "limit_break",
+  "name": "Death Sentence",
+  "cost": "3 resolve, Free action",
+  "summary": "Knock a foe's soul out of their body so anyone can hit the soul from anywhere, with divine damage."
+ },
+ {
+  "job": "Harvester",
+  "kind": "ability",
+  "name": "Sow",
+  "cost": "1 action, Attack, Range 4, Mark, Pierce, Combo",
+  "summary": "Seal and mark a foe so your attacks on them bless an ally; the combo version reaps them and summons a thrall."
+ },
+ {
+  "job": "Harvester",
+  "kind": "ability",
+  "name": "Growing Season",
+  "cost": "1 action, Range 4, Mark",
+  "summary": "Mark a character so plants grow beside them each round, pacifying bloodied foes."
+ },
+ {
+  "job": "Harvester",
+  "kind": "ability",
+  "name": "Gravebirth",
+  "cost": "1 action, Stance",
+  "summary": "Raise thralls around you and turn blessings into more thralls."
+ },
+ {
+  "job": "Harvester",
+  "kind": "ability",
+  "name": "Harvest",
+  "cost": "2 actions, Attack, Arc 6",
+  "summary": "Sweep an arc that hurts foes and blesses allies, raising a thrall for each foe killed."
+ },
+ {
+  "job": "Harvester",
+  "kind": "ability",
+  "name": "Blood Grove",
+  "cost": "2 actions, Range 2, Terrain effect, Summon",
+  "summary": "Grow undergrowth that hurts foes and spawns thralls when you kill, sacrifice or are bloodied."
+ },
+ {
+  "job": "Harvester",
+  "kind": "ability",
+  "name": "Rot",
+  "cost": "1 action, Range 4, Combo, Mark",
+  "summary": "Mark a foe so they can't heal or use vigor; the combo version gives an ally regeneration instead."
+ },
+ {
+  "job": "Sealer",
+  "kind": "trait",
+  "name": "Blessing of War",
+  "cost": "passive",
+  "summary": "Allies can spend a blessing for a boon and bonus damage, or three to trigger exceed effects."
+ },
+ {
+  "job": "Sealer",
+  "kind": "trait",
+  "name": "Mantra of Sealing",
+  "cost": "passive",
+  "summary": "Your attacks bless adjacent allies and give them 2 vigor."
+ },
+ {
+  "job": "Sealer",
+  "kind": "trait",
+  "name": "Godly Smite",
+  "cost": "Interrupt 1",
+  "summary": "A die that grows each round; add it to any ally's attack roll and as extra damage."
+ },
+ {
+  "job": "Sealer",
+  "kind": "trait",
+  "name": "Martial Arts",
+  "cost": "passive",
+  "summary": "You have dodge."
+ },
+ {
+  "job": "Sealer",
+  "kind": "limit_break",
+  "name": "Passage to the Afterlife",
+  "cost": "5 resolve, 2 actions, Attack",
+  "summary": "Teleport in with your allies and strike three times, plus extra divine damage for each ally beside the target."
+ },
+ {
+  "job": "Sealer",
+  "kind": "ability",
+  "name": "God Hand",
+  "cost": "1 action, Attack, Combo",
+  "summary": "Teleport 1, strike, seal the foe and bless an ally; the combo version makes them explode."
+ },
+ {
+  "job": "Sealer",
+  "kind": "ability",
+  "name": "Grand Seal",
+  "cost": "1 action, Range 4, Mark",
+  "summary": "Seal and mark a foe so they take divine damage whenever they hurt one of your allies."
+ },
+ {
+  "job": "Sealer",
+  "kind": "ability",
+  "name": "Matsuri",
+  "cost": "2 actions, Attack",
+  "summary": "Teleport in with nearby allies and strike in a fiery arc, with a big explosion on exceed."
+ },
+ {
+  "job": "Sealer",
+  "kind": "ability",
+  "name": "Spirit Shrine",
+  "cost": "1 action",
+  "summary": "Place a shrine that you can stack higher, granting allies nearby cover, boons, vigor and evasion."
+ },
+ {
+  "job": "Sealer",
+  "kind": "ability",
+  "name": "Sanctify",
+  "cost": "2 actions, Range 2",
+  "summary": "Scatter salt that pacifies and curses foes inside and boosts allies' saves."
+ },
+ {
+  "job": "Sealer",
+  "kind": "ability",
+  "name": "Grand Banishment",
+  "cost": "1 action, Range 4",
+  "summary": "End your turn and forbid a foe from approaching you on pain of divine damage."
+ },
+ {
+  "job": "Seer",
+  "kind": "trait",
+  "name": "The Wheel of Fate",
+  "cost": "passive",
+  "summary": "You hold a hand from a 13-card deck that persists between fights, used to tell fortunes."
+ },
+ {
+  "job": "Seer",
+  "kind": "trait",
+  "name": "Skein",
+  "cost": "passive",
+  "summary": "Draw a card each turn, and another if you didn't attack."
+ },
+ {
+  "job": "Seer",
+  "kind": "trait",
+  "name": "Foretell",
+  "cost": "passive",
+  "summary": "Spend a blessing to play a card on an ally's ability, adding that card's effect from the Great Wheel."
+ },
+ {
+  "job": "Seer",
+  "kind": "trait",
+  "name": "Bend Fate",
+  "cost": "passive",
+  "summary": "Discard cards after a gamble to roll extra dice and pick any result."
+ },
+ {
+  "job": "Seer",
+  "kind": "trait",
+  "name": "Karma",
+  "cost": "passive",
+  "summary": "Your area effects never hurt allies; they gain vigor and a blessing instead."
+ },
+ {
+  "job": "Seer",
+  "kind": "limit_break",
+  "name": "High Prophecy",
+  "cost": "3 resolve, Free action, Aura",
+  "summary": "Every d6 rolled for boons, curses or gambles in your aura becomes a 6 or a 1, your choice."
+ },
+ {
+  "job": "Seer",
+  "kind": "ability",
+  "name": "Sleight of Hand",
+  "cost": "1 action, Attack, Range 5, Small Blast, Summon",
+  "summary": "Flick an exploding card that pacifies a foe and leaves a wild card behind."
+ },
+ {
+  "job": "Seer",
+  "kind": "ability",
+  "name": "Chaos Tarot",
+  "cost": "1 action, Range 5, Small Blast, Summon",
+  "summary": "Gamble a random effect on an area, from damage to teleports to blessings, and leave a wild card."
+ },
+ {
+  "job": "Seer",
+  "kind": "ability",
+  "name": "Astra",
+  "cost": "2 actions, Attack, Line 5, Combo",
+  "summary": "Call down a line of starfall that explodes around your target with gambled damage."
+ },
+ {
+  "job": "Seer",
+  "kind": "ability",
+  "name": "Polaris",
+  "cost": "1 action, Range 5",
+  "summary": "Mark spaces for meteors that you can drop later with a gamble; more spaces mean bigger blasts."
+ },
+ {
+  "job": "Seer",
+  "kind": "ability",
+  "name": "Sisyphus",
+  "cost": "1 action, Range 5, Mark",
+  "summary": "Mark a character and snap them back to where they started their turn."
+ },
+ {
+  "job": "Seer",
+  "kind": "ability",
+  "name": "Gran Reversa",
+  "cost": "1 action, Stance, Aura, Interrupt, Power die",
+  "summary": "When a foe targets an ally in your aura, give them gambled vigor that fades at turn's end."
+ },
+ {
+  "job": "Enochian",
+  "kind": "trait",
+  "name": "Inner Furnace",
+  "cost": "passive",
+  "summary": "Once a round, pay a quarter of your max HP to cut an infusion's Aether cost by 2."
+ },
+ {
+  "job": "Enochian",
+  "kind": "trait",
+  "name": "Embersoul",
+  "cost": "passive",
+  "summary": "Start fights with regeneration and defiance, and regain regeneration when rescued."
+ },
+ {
+  "job": "Enochian",
+  "kind": "trait",
+  "name": "Phoenix Rage",
+  "cost": "passive",
+  "summary": "From round 5, gain defiance every turn and a chance to shrug off wounds."
+ },
+ {
+  "job": "Enochian",
+  "kind": "trait",
+  "name": "Soulfire",
+  "cost": "passive",
+  "summary": "While bloodied, you crit and exceed on lower rolls, and lower still at 1 HP."
+ },
+ {
+  "job": "Enochian",
+  "kind": "limit_break",
+  "name": "Gigaflare",
+  "cost": "4 resolve, 2 actions",
+  "summary": "Divine fire hits every character on the map except those within 2 of you."
+ },
+ {
+  "job": "Enochian",
+  "kind": "ability",
+  "name": "Pyre",
+  "cost": "2 actions, Attack, Range 6, Medium Blast",
+  "summary": "Hurl a fireball at long range; infuse it for a bigger blast and a pit."
+ },
+ {
+  "job": "Enochian",
+  "kind": "ability",
+  "name": "Elden Rune",
+  "cost": "1 action",
+  "summary": "Carve a rune under you that adds 3 range to your abilities while you stand on it."
+ },
+ {
+  "job": "Enochian",
+  "kind": "ability",
+  "name": "Lance",
+  "cost": "1 action, Attack, Line 8, Pierce",
+  "summary": "A long beam that ignores objects and cover and makes the target vulnerable."
+ },
+ {
+  "job": "Enochian",
+  "kind": "ability",
+  "name": "Soul Burn",
+  "cost": "1 action, Stance",
+  "summary": "Burn your own HP each turn to always trigger comeback effects and spark damage at foes."
+ },
+ {
+  "job": "Enochian",
+  "kind": "ability",
+  "name": "Blazing Bond",
+  "cost": "1 action, Range 4, Mark",
+  "summary": "Link with an ally so either of you can shift damage onto the other."
+ },
+ {
+  "job": "Enochian",
+  "kind": "ability",
+  "name": "Aethershard",
+  "cost": "1 action, Range 6",
+  "summary": "Pay HP to make a crystal that boosts area abilities that catch it and gives you Aether."
+ },
+ {
+  "job": "Geomancer",
+  "kind": "trait",
+  "name": "Aftershock",
+  "cost": "passive",
+  "summary": "Any attack can leave an aftershock that erupts at the start of your next slow turn."
+ },
+ {
+  "job": "Geomancer",
+  "kind": "trait",
+  "name": "Resonance",
+  "cost": "passive",
+  "summary": "Attacks at exactly range 3 deal bonus damage and give you Aether and vigor."
+ },
+ {
+  "job": "Geomancer",
+  "kind": "trait",
+  "name": "Orogenic Rage",
+  "cost": "passive",
+  "summary": "From round 5, you're unstoppable and aftershocks deal double damage."
+ },
+ {
+  "job": "Geomancer",
+  "kind": "trait",
+  "name": "Stone Double",
+  "cost": "passive",
+  "summary": "When you first leave a space on your turn, you can leave a stone statue there."
+ },
+ {
+  "job": "Geomancer",
+  "kind": "limit_break",
+  "name": "Cataclysm",
+  "cost": "3 resolve, 1 action, Divine",
+  "summary": "Dive into the earth and send a wave across the map that damages and shoves, then makes objects explode."
+ },
+ {
+  "job": "Geomancer",
+  "kind": "ability",
+  "name": "Bio",
+  "cost": "1 action, Attack, Range 8, Small Blast, Pierce",
+  "summary": "Poison a distant area, shattering the target."
+ },
+ {
+  "job": "Geomancer",
+  "kind": "ability",
+  "name": "Dragon Dive",
+  "cost": "1 action, Range 6, End turn, Delay",
+  "summary": "Sink into the earth and burst up next to a chosen character on your next slow turn."
+ },
+ {
+  "job": "Geomancer",
+  "kind": "ability",
+  "name": "Geo",
+  "cost": "2 actions, Attack, Arc 6",
+  "summary": "A rolling quake along an arc that leaves a boulder behind."
+ },
+ {
+  "job": "Geomancer",
+  "kind": "ability",
+  "name": "Helix Heel",
+  "cost": "1 action, Line 3",
+  "summary": "A shockwave that bounces between objects, making each one explode."
+ },
+ {
+  "job": "Geomancer",
+  "kind": "ability",
+  "name": "Terraforming",
+  "cost": "2 actions, Range 6",
+  "summary": "Reshape an area with boulders, pits or rough terrain, or clear it."
+ },
+ {
+  "job": "Geomancer",
+  "kind": "ability",
+  "name": "Obsidian Flesh",
+  "cost": "1 action, Stance, Power die",
+  "summary": "Harden as you're hit, gaining resistance, but you're stunned if you push it too far."
+ },
+ {
+  "job": "Spellblade",
+  "kind": "trait",
+  "name": "Aether Deflection",
+  "cost": "Interrupt 1",
+  "summary": "Once a fight, resist an ability from someone within 2; spend 2 Aether to use it again."
+ },
+ {
+  "job": "Spellblade",
+  "kind": "trait",
+  "name": "Conqueror’s Edge",
+  "cost": "passive",
+  "summary": "Infusions cost 1 less with a foe close by, and you can spend Aether to trigger slay effects."
+ },
+ {
+  "job": "Spellblade",
+  "kind": "trait",
+  "name": "Storm Hilt Rage",
+  "cost": "passive",
+  "summary": "From round 5, your teleports reach anywhere and you can teleport before any ability."
+ },
+ {
+  "job": "Spellblade",
+  "kind": "trait",
+  "name": "Klingenkunst",
+  "cost": "free action",
+  "summary": "Teleport 2, even in the middle of other abilities or movement."
+ },
+ {
+  "job": "Spellblade",
+  "kind": "limit_break",
+  "name": "Gran Levincross",
+  "cost": "4 resolve, 2 actions, Divine",
+  "summary": "Cut a cross across the map, damaging everyone in it and walling the sections apart with lightning."
+ },
+ {
+  "job": "Spellblade",
+  "kind": "ability",
+  "name": "Blitz",
+  "cost": "1 action, Attack, Range 3, Pierce",
+  "summary": "Blink around striking foes, then hit your target and make it vulnerable."
+ },
+ {
+  "job": "Spellblade",
+  "kind": "ability",
+  "name": "Odinforce",
+  "cost": "1 action, Power die, Stance",
+  "summary": "Store lightning bolts that strike nearby foes every time you teleport."
+ },
+ {
+  "job": "Spellblade",
+  "kind": "ability",
+  "name": "Nothung",
+  "cost": "2 actions, Attack, Range 2, Arc 4",
+  "summary": "Sweep a lightning blade in an arc, with extra damage for every character next to your target."
+ },
+ {
+  "job": "Spellblade",
+  "kind": "ability",
+  "name": "Ätherwand",
+  "cost": "1 action, Range 4",
+  "summary": "Raise a wall of wind that gives allies cover and shatters foes who end their turn in it."
+ },
+ {
+  "job": "Spellblade",
+  "kind": "ability",
+  "name": "Fulminate",
+  "cost": "1 action, Mark",
+  "summary": "Magnetise a character so everyone near them is pulled in or pushed out each turn."
+ },
+ {
+  "job": "Spellblade",
+  "kind": "ability",
+  "name": "Bifröst",
+  "cost": "1 action",
+  "summary": "Cut a lightning arch that damages characters, then lets you or an ally teleport along it."
+ },
+ {
+  "job": "Stormbender",
+  "kind": "trait",
+  "name": "Selkie",
+  "cost": "passive",
+  "summary": "Start each fight with a flying water spirit that carries characters along when it moves."
+ },
+ {
+  "job": "Stormbender",
+  "kind": "trait",
+  "name": "Dash on the Rocks",
+  "cost": "passive",
+  "summary": "Once a round, a collision you cause gives you Aether and splashes damage around."
+ },
+ {
+  "job": "Stormbender",
+  "kind": "trait",
+  "name": "Sea Legs",
+  "cost": "passive",
+  "summary": "Bonus damage against foes in pits or rough terrain, and you fly inside your own terrain."
+ },
+ {
+  "job": "Stormbender",
+  "kind": "trait",
+  "name": "Pelagic Rage",
+  "cost": "passive",
+  "summary": "From round 5, a swell surrounds you, giving allies flight and cover and slowing foes."
+ },
+ {
+  "job": "Stormbender",
+  "kind": "limit_break",
+  "name": "Elemental",
+  "cost": "3 resolve, Free action",
+  "summary": "Become a living storm for the fight: flying, phasing, and an aura that hurts foes and shields allies."
+ },
+ {
+  "job": "Stormbender",
+  "kind": "ability",
+  "name": "Rime",
+  "cost": "2 actions, Attack, Line 6, Summon",
+  "summary": "Hurl an ice spear down a line, shoving everyone aside and leaving a salt sprite."
+ },
+ {
+  "job": "Stormbender",
+  "kind": "ability",
+  "name": "Tsunami",
+  "cost": "2 actions, Terrain effect",
+  "summary": "Send a wave across the map that drags characters with it each turn."
+ },
+ {
+  "job": "Stormbender",
+  "kind": "ability",
+  "name": "Cryo",
+  "cost": "1 action, Attack, Line 8, Pierce",
+  "summary": "Shatter a foe and pull them towards you, gaining Aether."
+ },
+ {
+  "job": "Stormbender",
+  "kind": "ability",
+  "name": "Geyser",
+  "cost": "1 action",
+  "summary": "Place a geyser that throws whoever stands on it, then leaves a salt sprite."
+ },
+ {
+  "job": "Stormbender",
+  "kind": "ability",
+  "name": "Gust",
+  "cost": "1 action, Terrain effect",
+  "summary": "Create a wind tunnel that flings anyone who enters it out the other end."
+ },
+ {
+  "job": "Stormbender",
+  "kind": "ability",
+  "name": "Heave-Ho",
+  "cost": "Interrupt 1",
+  "summary": "When a foe hits you or an ally nearby, a wave shoves everyone 1 and makes foes vulnerable."
+ }
+]

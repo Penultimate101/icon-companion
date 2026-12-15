@@ -1,0 +1,1353 @@
+[
+ {
+  "term": "Armor X",
+  "definition": "Reduce every instance of damage you take by X. If you have more than one armor value, use the highest.",
+  "page": 102,
+  "used_by": [
+   "Bastion",
+   "Knave",
+   "Chanter",
+   "Harvester",
+   "Sealer",
+   "Enochian",
+   "Stalwart",
+   "Wright"
+  ]
+ },
+ {
+  "term": "Area effect",
+  "definition": "Hits every chosen character in a shape such as a line, arc, burst or blast. Cover and line of sight count from the shape's origin space.",
+  "page": 97,
+  "used_by": [
+   "Bastion",
+   "Demon Slayer",
+   "Colossus",
+   "Fool",
+   "Freelancer",
+   "Shade",
+   "Warden",
+   "Chanter",
+   "Harvester",
+   "Sealer",
+   "Seer",
+   "Enochian",
+   "Geomancer",
+   "Spellblade",
+   "Stormbender",
+   "Vagabond"
+  ]
+ },
+ {
+  "term": "Arc X",
+  "definition": "An area of X connected spaces drawn from range, twisting in straight steps with no diagonals. It can't loop over itself or you.",
+  "page": 97,
+  "used_by": [
+   "Shade",
+   "Harvester",
+   "Geomancer",
+   "Spellblade",
+   "Stormbender"
+  ]
+ },
+ {
+  "term": "Aura X",
+  "definition": "A lasting effect on everyone within X spaces of a point, usually you. It only works on characters while they stand inside.",
+  "page": 102,
+  "used_by": [
+   "Bastion",
+   "Knave",
+   "Freelancer",
+   "Shade",
+   "Warden",
+   "Chanter",
+   "Harvester",
+   "Sealer",
+   "Seer",
+   "Spellblade",
+   "Stormbender",
+   "Mendicant"
+  ],
+  "note": "The Mendicant page (p173) says the aura also covers the character it comes from; the glossary doesn't say."
+ },
+ {
+  "term": "Auto-hit",
+  "definition": "The attack always hits without rolling, but it can't critical hit or miss.",
+  "page": 102,
+  "used_by": [
+   "Fool",
+   "Chanter",
+   "Harvester",
+   "Seer",
+   "Stormbender"
+  ]
+ },
+ {
+  "term": "Blast",
+  "definition": "A large area placed in range, using the small, medium or large template. The centre space is the origin and the attack space.",
+  "page": 97,
+  "used_by": [
+   "Demon Slayer",
+   "Colossus",
+   "Fool",
+   "Freelancer",
+   "Warden",
+   "Chanter",
+   "Harvester",
+   "Sealer",
+   "Seer",
+   "Enochian",
+   "Geomancer",
+   "Spellblade",
+   "Stormbender"
+  ]
+ },
+ {
+  "term": "Blessing",
+  "definition": "A token you or an ally can spend for +1 boon on a save. Mendicant jobs add other ways to spend it. All blessings vanish after combat.",
+  "page": 102,
+  "used_by": [
+   "Chanter",
+   "Harvester",
+   "Sealer",
+   "Seer",
+   "Mendicant"
+  ]
+ },
+ {
+  "term": "Bloodied",
+  "definition": "At or below half your maximum HP. Many abilities hit harder against bloodied targets.",
+  "page": 104,
+  "used_by": [
+   "Bastion",
+   "Colossus",
+   "Knave",
+   "Fool",
+   "Freelancer",
+   "Shade",
+   "Harvester",
+   "Sealer",
+   "Seer",
+   "Enochian",
+   "Spellblade",
+   "Vagabond",
+   "Mendicant"
+  ]
+ },
+ {
+  "term": "Blinded",
+  "definition": "Status. The maximum range of all your abilities becomes 2.",
+  "page": 104,
+  "used_by": [
+   "Fool",
+   "Freelancer",
+   "Shade",
+   "Warden",
+   "Chanter",
+   "Spellblade",
+   "Stalwart",
+   "Vagabond"
+  ]
+ },
+ {
+  "term": "Bonus damage",
+  "definition": "Roll one extra damage die for each instance of bonus damage and keep the highest single die.",
+  "page": 102,
+  "used_by": [
+   "Demon Slayer",
+   "Colossus",
+   "Knave",
+   "Fool",
+   "Freelancer",
+   "Shade",
+   "Warden",
+   "Chanter",
+   "Harvester",
+   "Sealer",
+   "Seer",
+   "Enochian",
+   "Geomancer",
+   "Spellblade",
+   "Stormbender",
+   "Vagabond"
+  ]
+ },
+ {
+  "term": "Burst X",
+  "definition": "Hits a target space or character in range and everything within X spaces of it in line of sight. Doesn't hit you unless it says so.",
+  "page": 97,
+  "used_by": [
+   "Bastion",
+   "Shade",
+   "Geomancer",
+   "Spellblade",
+   "Stormbender"
+  ]
+ },
+ {
+  "term": "Chain Reaction",
+  "definition": "Wright only. Triggers when one ability damages two or more foes, and gives 1 Aether once a round.",
+  "page": 102,
+  "used_by": [
+   "Freelancer",
+   "Wright"
+  ]
+ },
+ {
+  "term": "Charge",
+  "definition": "Bonus effect that triggers when you use the ability on a slow turn.",
+  "page": 102,
+  "used_by": [
+   "Demon Slayer",
+   "Colossus",
+   "Knave",
+   "Fool",
+   "Freelancer",
+   "Warden",
+   "Chanter",
+   "Seer",
+   "Geomancer",
+   "Spellblade",
+   "Stalwart"
+  ]
+ },
+ {
+  "term": "Collide",
+  "definition": "Bonus effect that triggers when a character you shove hits a character, object or higher ground.",
+  "page": 102,
+  "used_by": [
+   "Bastion",
+   "Colossus",
+   "Knave",
+   "Freelancer",
+   "Warden",
+   "Enochian",
+   "Geomancer",
+   "Stormbender",
+   "Stalwart"
+  ]
+ },
+ {
+  "term": "Combo",
+  "definition": "Using the base version gives you a combo token. Your next combo ability then uses its stronger combo version and spends the token. One token at a time.",
+  "page": 102,
+  "used_by": [
+   "Knave",
+   "Shade",
+   "Chanter",
+   "Harvester",
+   "Sealer",
+   "Seer",
+   "Mendicant",
+   "Wright"
+  ]
+ },
+ {
+  "term": "Comeback",
+  "definition": "Bonus effect that triggers when you use the ability while you're bloodied.",
+  "page": 103,
+  "used_by": [
+   "Colossus",
+   "Knave",
+   "Freelancer",
+   "Harvester",
+   "Enochian",
+   "Spellblade"
+  ]
+ },
+ {
+  "term": "Counter",
+  "definition": "Positive effect. Each time an ability damages you, deal 2 damage back to its user.",
+  "page": 104,
+  "used_by": [
+   "Bastion",
+   "Demon Slayer",
+   "Knave",
+   "Chanter",
+   "Seer"
+  ]
+ },
+ {
+  "term": "Cover",
+  "definition": "If you have cover from an ability, you take half damage from it.",
+  "page": 103,
+  "used_by": [
+   "Bastion",
+   "Fool",
+   "Freelancer",
+   "Warden",
+   "Chanter",
+   "Sealer",
+   "Enochian",
+   "Spellblade",
+   "Stormbender",
+   "Vagabond",
+   "Wright"
+  ],
+  "note": "The GM kit's Book conflicts tab has a Proposed ruling on when cover applies."
+ },
+ {
+  "term": "Critical hit",
+  "definition": "An attack roll totalling 20 or more. Add one more damage die [D] to the attack's damage.",
+  "page": 103,
+  "used_by": [
+   "Freelancer",
+   "Chanter",
+   "Enochian",
+   "Spellblade",
+   "Stormbender",
+   "Vagabond"
+  ]
+ },
+ {
+  "term": "Cure",
+  "definition": "The character gains 4 vigor, or full vigor if bloodied, then rolls a save against every status on them.",
+  "page": 102,
+  "used_by": [
+   "Bastion",
+   "Knave",
+   "Chanter",
+   "Harvester",
+   "Seer",
+   "Mendicant"
+  ]
+ },
+ {
+  "term": "Damage die [D]",
+  "definition": "Your class's damage die. Roll it wherever an ability shows [D].",
+  "page": 103,
+  "used_by": [
+   "Bastion",
+   "Demon Slayer",
+   "Colossus",
+   "Knave",
+   "Fool",
+   "Freelancer",
+   "Shade",
+   "Warden",
+   "Chanter",
+   "Harvester",
+   "Sealer",
+   "Seer",
+   "Enochian",
+   "Geomancer",
+   "Spellblade",
+   "Stormbender"
+  ]
+ },
+ {
+  "term": "Dangerous terrain",
+  "definition": "Entering or leaving the space deals 2 piercing damage, at most once a turn.",
+  "page": 103,
+  "used_by": [
+   "Demon Slayer",
+   "Colossus",
+   "Shade",
+   "Warden",
+   "Harvester",
+   "Geomancer",
+   "Spellblade",
+   "Stormbender",
+   "Wright"
+  ]
+ },
+ {
+  "term": "Dash",
+  "definition": "Movement that ignores engagement, so you can slip away from adjacent foes freely.",
+  "page": 103,
+  "used_by": [
+   "Demon Slayer",
+   "Colossus",
+   "Fool",
+   "Freelancer",
+   "Warden",
+   "Harvester",
+   "Seer",
+   "Stormbender",
+   "Stalwart",
+   "Vagabond",
+   "Mendicant",
+   "Wright"
+  ]
+ },
+ {
+  "term": "Dazed",
+  "definition": "Status. +1 curse on attack rolls.",
+  "page": 104,
+  "used_by": [
+   "Bastion",
+   "Fool",
+   "Freelancer",
+   "Shade",
+   "Warden",
+   "Vagabond"
+  ]
+ },
+ {
+  "term": "Defiance",
+  "definition": "Positive effect. Stops your HP dropping below 1 once, then you're immune to damage for the rest of that turn.",
+  "page": 104,
+  "used_by": [
+   "Colossus",
+   "Shade",
+   "Chanter",
+   "Harvester",
+   "Sealer",
+   "Seer",
+   "Enochian"
+  ]
+ },
+ {
+  "term": "Delay",
+  "definition": "Your next turn must be a slow turn, and the ability's effect happens at the start of that turn before anything else.",
+  "page": 103,
+  "used_by": [
+   "Demon Slayer",
+   "Chanter",
+   "Enochian",
+   "Geomancer"
+  ]
+ },
+ {
+  "term": "Difficult terrain",
+  "definition": "Leaving the space costs 1 extra space of movement.",
+  "page": 103,
+  "used_by": [
+   "Colossus",
+   "Shade",
+   "Warden",
+   "Harvester",
+   "Seer",
+   "Geomancer",
+   "Spellblade",
+   "Stormbender",
+   "Wright"
+  ]
+ },
+ {
+  "term": "Divine",
+  "definition": "Damage that can't be reduced or blocked by anything except immunity. It ignores armor, weakened, resistance, defiance and vigor.",
+  "page": 104,
+  "used_by": [
+   "Demon Slayer",
+   "Colossus",
+   "Knave",
+   "Fool",
+   "Freelancer",
+   "Warden",
+   "Chanter",
+   "Harvester",
+   "Sealer",
+   "Seer",
+   "Enochian",
+   "Geomancer",
+   "Spellblade"
+  ]
+ },
+ {
+  "term": "Dodge",
+  "definition": "Positive effect. Immune to damage from missed attacks, successful saves and area effects.",
+  "page": 104,
+  "used_by": [
+   "Knave",
+   "Chanter",
+   "Sealer",
+   "Stalwart",
+   "Vagabond"
+  ]
+ },
+ {
+  "term": "End turn",
+  "definition": "Using this ability ends your turn.",
+  "page": 103,
+  "used_by": [
+   "Bastion",
+   "Demon Slayer",
+   "Colossus",
+   "Fool",
+   "Freelancer",
+   "Shade",
+   "Warden",
+   "Chanter",
+   "Harvester",
+   "Sealer",
+   "Seer",
+   "Enochian",
+   "Geomancer"
+  ]
+ },
+ {
+  "term": "Engagement",
+  "definition": "Leaving a space next to a foe costs 1 extra space of movement.",
+  "page": 103,
+  "used_by": [
+   "Colossus",
+   "Knave",
+   "Fool",
+   "Freelancer",
+   "Chanter",
+   "Harvester",
+   "Geomancer",
+   "Stormbender",
+   "Stalwart",
+   "Vagabond",
+   "Wright"
+  ]
+ },
+ {
+  "term": "Evasion",
+  "definition": "Positive effect. Roll a d6 when attacked, before the attack roll. On a 4 or more the attack misses.",
+  "page": 104,
+  "used_by": [
+   "Knave",
+   "Fool",
+   "Freelancer",
+   "Shade",
+   "Warden",
+   "Chanter",
+   "Sealer",
+   "Seer",
+   "Stalwart",
+   "Vagabond"
+  ]
+ },
+ {
+  "term": "Exceed",
+  "definition": "Bonus effect that triggers when your attack roll totals 15 or more.",
+  "page": 103,
+  "used_by": [
+   "Demon Slayer",
+   "Colossus",
+   "Freelancer",
+   "Sealer",
+   "Enochian",
+   "Vagabond"
+  ]
+ },
+ {
+  "term": "Finishing Blow",
+  "definition": "Vagabond only. Bonus effect that triggers when the ability targets at least one bloodied foe.",
+  "page": 103,
+  "used_by": [
+   "Fool",
+   "Freelancer",
+   "Shade",
+   "Warden",
+   "Vagabond"
+  ]
+ },
+ {
+  "term": "Flying",
+  "definition": "Ignores terrain damage and movement penalties, height, obstruction and engagement while moving.",
+  "page": 104,
+  "used_by": [
+   "Bastion",
+   "Demon Slayer",
+   "Colossus",
+   "Fool",
+   "Freelancer",
+   "Shade",
+   "Chanter",
+   "Geomancer",
+   "Stormbender",
+   "Stalwart",
+   "Wright"
+  ],
+  "note": "The Wright page (p205) words it as ignoring all terrain except impassable terrain."
+ },
+ {
+  "term": "Fray damage",
+  "definition": "A fixed amount of damage set by your job, usually dealt whether an attack hits or misses.",
+  "page": 103,
+  "used_by": [
+   "Bastion",
+   "Demon Slayer",
+   "Colossus",
+   "Knave",
+   "Fool",
+   "Freelancer",
+   "Shade",
+   "Warden",
+   "Chanter",
+   "Harvester",
+   "Sealer",
+   "Seer",
+   "Enochian",
+   "Geomancer",
+   "Spellblade",
+   "Stormbender",
+   "Stalwart",
+   "Vagabond",
+   "Mendicant",
+   "Wright"
+  ]
+ },
+ {
+  "term": "Gamble",
+  "definition": "Roll a d6, and the result decides the effect.",
+  "page": 103,
+  "used_by": [
+   "Knave",
+   "Fool",
+   "Chanter",
+   "Seer",
+   "Enochian"
+  ]
+ },
+ {
+  "term": "Hatred of X",
+  "definition": "Status. You deal half damage to everyone except foe X. Ends at the end of your turn.",
+  "page": 104,
+  "used_by": [
+   "Bastion",
+   "Knave"
+  ]
+ },
+ {
+  "term": "Heroic",
+  "definition": "Stalwart only. Bonus effect that triggers on a condition set by your job, such as shoving or sacrificing HP.",
+  "page": 103,
+  "used_by": [
+   "Bastion",
+   "Demon Slayer",
+   "Colossus",
+   "Knave",
+   "Stalwart"
+  ]
+ },
+ {
+  "term": "Immobile",
+  "definition": "Can't move, be moved or be removed from the battlefield in any way.",
+  "page": 104,
+  "used_by": [
+   "Harvester",
+   "Enochian",
+   "Stormbender"
+  ]
+ },
+ {
+  "term": "Impassable terrain",
+  "definition": "Blocks all movement except phasing, and blocks line of sight.",
+  "page": 205,
+  "used_by": [
+   "Spellblade",
+   "Wright"
+  ]
+ },
+ {
+  "term": "Infuse X",
+  "definition": "Wright only. Spend X Aether as you use an ability to get its upgraded version. Only one infusion at a time.",
+  "page": 204,
+  "used_by": [
+   "Freelancer",
+   "Sealer",
+   "Seer",
+   "Enochian",
+   "Geomancer",
+   "Spellblade",
+   "Stormbender",
+   "Wright"
+  ]
+ },
+ {
+  "term": "Aether",
+  "definition": "Wright only. A power die that gains 1 at the start of each of your turns, spent to infuse abilities. Gone after combat.",
+  "page": 204,
+  "used_by": [
+   "Freelancer",
+   "Seer",
+   "Enochian",
+   "Geomancer",
+   "Spellblade",
+   "Stormbender",
+   "Wright"
+  ]
+ },
+ {
+  "term": "Intangible",
+  "definition": "Immune to damage and effects from foes, and doesn't block movement or cause engagement.",
+  "page": 104,
+  "used_by": [
+   "Fool",
+   "Freelancer",
+   "Shade",
+   "Warden",
+   "Harvester",
+   "Seer",
+   "Stormbender",
+   "Vagabond"
+  ]
+ },
+ {
+  "term": "Interrupt X",
+  "definition": "A reaction you can use off your turn, X times between your turns, but only one interrupt in any single turn.",
+  "page": 96,
+  "used_by": [
+   "Bastion",
+   "Demon Slayer",
+   "Knave",
+   "Fool",
+   "Freelancer",
+   "Shade",
+   "Sealer",
+   "Seer",
+   "Enochian",
+   "Spellblade",
+   "Stormbender",
+   "Stalwart",
+   "Wright"
+  ]
+ },
+ {
+  "term": "Line X",
+  "definition": "A straight line X spaces long, with no diagonals, drawn away from its origin. One space wide unless it says otherwise.",
+  "page": 97,
+  "used_by": [
+   "Demon Slayer",
+   "Colossus",
+   "Fool",
+   "Warden",
+   "Harvester",
+   "Seer",
+   "Enochian",
+   "Geomancer",
+   "Spellblade",
+   "Stormbender"
+  ]
+ },
+ {
+  "term": "Mark",
+  "definition": "A lasting effect you place on one character. Each mark ability marks one character at a time, and it ends if you're defeated.",
+  "page": 103,
+  "used_by": [
+   "Bastion",
+   "Fool",
+   "Freelancer",
+   "Shade",
+   "Warden",
+   "Chanter",
+   "Harvester",
+   "Sealer",
+   "Seer",
+   "Enochian",
+   "Spellblade",
+   "Stormbender",
+   "Vagabond",
+   "Mendicant"
+  ]
+ },
+ {
+  "term": "Object",
+  "definition": "A thing on the map with height 1 to 3. It blocks movement and gives cover to characters of the same height. You can climb on it.",
+  "page": 205,
+  "used_by": [
+   "Bastion",
+   "Demon Slayer",
+   "Colossus",
+   "Knave",
+   "Fool",
+   "Freelancer",
+   "Shade",
+   "Warden",
+   "Harvester",
+   "Sealer",
+   "Seer",
+   "Enochian",
+   "Geomancer",
+   "Spellblade",
+   "Stormbender",
+   "Stalwart",
+   "Wright"
+  ]
+ },
+ {
+  "term": "Ongoing (+)",
+  "definition": "An effect marked + can't be saved against or removed until whatever causes it ends.",
+  "page": 94,
+  "used_by": [
+   "Knave",
+   "Shade",
+   "Warden",
+   "Harvester",
+   "Sealer",
+   "Geomancer"
+  ]
+ },
+ {
+  "term": "Pacified",
+  "definition": "Status. Deals half damage. Ends when a foe's ability damages it.",
+  "page": 104,
+  "used_by": [
+   "Chanter",
+   "Harvester",
+   "Sealer",
+   "Seer",
+   "Mendicant"
+  ]
+ },
+ {
+  "term": "Phasing",
+  "definition": "Can move through terrain, objects and characters, but can't end a turn inside them.",
+  "page": 104,
+  "used_by": [
+   "Knave",
+   "Fool",
+   "Shade",
+   "Warden",
+   "Enochian",
+   "Geomancer",
+   "Stormbender",
+   "Wright"
+  ]
+ },
+ {
+  "term": "Pierce",
+  "definition": "Damage that can't be reduced by armor or weakened.",
+  "page": 104,
+  "used_by": [
+   "Knave",
+   "Shade",
+   "Warden",
+   "Harvester",
+   "Seer",
+   "Enochian",
+   "Geomancer",
+   "Spellblade",
+   "Stormbender",
+   "Wright"
+  ],
+  "note": "The Wright page (p205) adds that pierce also ignores vigor."
+ },
+ {
+  "term": "Pit",
+  "definition": "A space one level lower than the ground around it.",
+  "page": 205,
+  "used_by": [
+   "Demon Slayer",
+   "Colossus",
+   "Fool",
+   "Shade",
+   "Chanter",
+   "Harvester",
+   "Seer",
+   "Enochian",
+   "Geomancer",
+   "Stormbender",
+   "Stalwart",
+   "Wright"
+  ]
+ },
+ {
+  "term": "Power die",
+  "definition": "A die you set out and tick up or down as the ability says. It usually starts at 1, and it's discarded if it reaches 0.",
+  "page": 103,
+  "used_by": [
+   "Demon Slayer",
+   "Fool",
+   "Freelancer",
+   "Shade",
+   "Sealer",
+   "Seer",
+   "Geomancer",
+   "Spellblade",
+   "Wright"
+  ]
+ },
+ {
+  "term": "Rampart",
+  "definition": "Foes can't enter or leave the affected spaces by dashing, flying or teleporting.",
+  "page": 104,
+  "used_by": [
+   "Demon Slayer",
+   "Knave",
+   "Chanter",
+   "Harvester",
+   "Geomancer",
+   "Stalwart",
+   "Wright"
+  ]
+ },
+ {
+  "term": "Rebound",
+  "definition": "The ability can bounce off a character in range and take effect as if used from their space.",
+  "page": 103,
+  "used_by": [
+   "Bastion",
+   "Freelancer",
+   "Shade"
+  ]
+ },
+ {
+  "term": "Regeneration",
+  "definition": "Positive effect. While bloodied, gain 4 vigor at the end of your turn.",
+  "page": 104,
+  "used_by": [
+   "Colossus",
+   "Knave",
+   "Harvester",
+   "Enochian",
+   "Geomancer"
+  ]
+ },
+ {
+  "term": "Resistance",
+  "definition": "Take half damage, rounded up.",
+  "page": 103,
+  "used_by": [
+   "Demon Slayer",
+   "Colossus",
+   "Knave",
+   "Shade",
+   "Chanter",
+   "Harvester",
+   "Sealer",
+   "Enochian",
+   "Geomancer",
+   "Spellblade",
+   "Stormbender",
+   "Stalwart",
+   "Wright"
+  ]
+ },
+ {
+  "term": "Rush X",
+  "definition": "Move X spaces. You're unstoppable and immune to all damage while you move.",
+  "page": 103,
+  "used_by": [
+   "Bastion",
+   "Demon Slayer",
+   "Colossus",
+   "Knave",
+   "Stalwart"
+  ]
+ },
+ {
+  "term": "Sacrifice X",
+  "definition": "Pay X HP as a cost. It can't be reduced or avoided, and it can't take you below 1 HP.",
+  "page": 103,
+  "used_by": [
+   "Bastion",
+   "Colossus",
+   "Knave",
+   "Freelancer",
+   "Shade",
+   "Harvester",
+   "Enochian"
+  ]
+ },
+ {
+  "term": "Save",
+  "definition": "Roll a d20 and succeed on 10 or more. At the end of your own turn you can save against each status to end it.",
+  "page": 94,
+  "used_by": [
+   "Colossus",
+   "Knave",
+   "Freelancer",
+   "Shade",
+   "Chanter",
+   "Harvester",
+   "Sealer",
+   "Seer",
+   "Enochian",
+   "Spellblade",
+   "Stormbender",
+   "Stalwart",
+   "Vagabond",
+   "Mendicant"
+  ]
+ },
+ {
+  "term": "Sealed",
+  "definition": "Status. Can't inflict statuses.",
+  "page": 104,
+  "used_by": [
+   "Shade",
+   "Chanter",
+   "Harvester",
+   "Sealer",
+   "Seer",
+   "Mendicant"
+  ]
+ },
+ {
+  "term": "Shattered",
+  "definition": "Status. Can't gain or benefit from vigor.",
+  "page": 104,
+  "used_by": [
+   "Bastion",
+   "Warden",
+   "Chanter",
+   "Sealer",
+   "Enochian",
+   "Geomancer",
+   "Spellblade",
+   "Stormbender",
+   "Wright"
+  ]
+ },
+ {
+  "term": "Shove X",
+  "definition": "Push a character X spaces in a straight line away from you. If they hit something, they collide and stop.",
+  "page": 103,
+  "used_by": [
+   "Bastion",
+   "Demon Slayer",
+   "Colossus",
+   "Knave",
+   "Fool",
+   "Warden",
+   "Chanter",
+   "Enochian",
+   "Geomancer",
+   "Spellblade",
+   "Stormbender",
+   "Stalwart"
+  ]
+ },
+ {
+  "term": "Skirmisher",
+  "definition": "Can move diagonally, and dash covers full speed.",
+  "page": 104,
+  "used_by": [
+   "Freelancer",
+   "Vagabond"
+  ]
+ },
+ {
+  "term": "Slashed",
+  "definition": "Status. Take 4 damage after any ability moves you, at most once a turn.",
+  "page": 104,
+  "used_by": [
+   "Bastion",
+   "Demon Slayer",
+   "Colossus",
+   "Knave",
+   "Harvester",
+   "Spellblade",
+   "Stalwart"
+  ]
+ },
+ {
+  "term": "Slay",
+  "definition": "Bonus effect that triggers when the ability takes a character to 0 HP.",
+  "page": 103,
+  "used_by": [
+   "Knave",
+   "Fool",
+   "Freelancer",
+   "Shade",
+   "Harvester",
+   "Sealer",
+   "Spellblade"
+  ]
+ },
+ {
+  "term": "Slow turn",
+  "definition": "Wait and act after everyone who took a normal turn this round.",
+  "page": 103,
+  "used_by": [
+   "Demon Slayer",
+   "Colossus",
+   "Fool",
+   "Warden",
+   "Chanter",
+   "Enochian",
+   "Geomancer",
+   "Stormbender",
+   "Stalwart",
+   "Vagabond"
+  ]
+ },
+ {
+  "term": "Stance",
+  "definition": "A lasting positive effect. You can hold one stance at a time and drop it at the start of your turn.",
+  "page": 103,
+  "used_by": [
+   "Bastion",
+   "Demon Slayer",
+   "Knave",
+   "Fool",
+   "Freelancer",
+   "Shade",
+   "Warden",
+   "Chanter",
+   "Harvester",
+   "Seer",
+   "Enochian",
+   "Geomancer",
+   "Spellblade"
+  ]
+ },
+ {
+  "term": "Stealth",
+  "definition": "Can't be targeted directly except from an adjacent space. Ends when you use anything but a dash or standard move.",
+  "page": 104,
+  "used_by": [
+   "Knave",
+   "Fool",
+   "Freelancer",
+   "Shade",
+   "Warden",
+   "Chanter",
+   "Seer",
+   "Stalwart",
+   "Vagabond"
+  ]
+ },
+ {
+  "term": "Stunned",
+  "definition": "Status. Can't use interrupts, and the next ability used ends the turn. Then the status ends.",
+  "page": 104,
+  "used_by": [
+   "Bastion",
+   "Colossus",
+   "Fool",
+   "Chanter",
+   "Sealer",
+   "Seer",
+   "Geomancer",
+   "Stalwart"
+  ]
+ },
+ {
+  "term": "Sturdy",
+  "definition": "Foes can move you at most 1 space a turn.",
+  "page": 104,
+  "used_by": [
+   "Bastion",
+   "Demon Slayer",
+   "Colossus",
+   "Knave",
+   "Chanter",
+   "Seer",
+   "Stalwart"
+  ]
+ },
+ {
+  "term": "Summon",
+  "definition": "A character you control. It doesn't take turns, acts through its summon action or effect on your turn, and vanishes if you're defeated.",
+  "page": 104,
+  "used_by": [
+   "Fool",
+   "Freelancer",
+   "Shade",
+   "Warden",
+   "Harvester",
+   "Seer",
+   "Enochian",
+   "Geomancer",
+   "Spellblade",
+   "Stormbender",
+   "Vagabond"
+  ]
+ },
+ {
+  "term": "Teleport X",
+  "definition": "Jump instantly to a free space within X spaces. You don't need to see it.",
+  "page": 104,
+  "used_by": [
+   "Demon Slayer",
+   "Fool",
+   "Freelancer",
+   "Shade",
+   "Sealer",
+   "Seer",
+   "Enochian",
+   "Geomancer",
+   "Spellblade",
+   "Stormbender",
+   "Stalwart",
+   "Vagabond",
+   "Wright"
+  ]
+ },
+ {
+  "term": "Terrain effect",
+  "definition": "Something that creates or changes terrain spaces on the battlefield.",
+  "page": 104,
+  "used_by": [
+   "Bastion",
+   "Demon Slayer",
+   "Colossus",
+   "Fool",
+   "Shade",
+   "Warden",
+   "Chanter",
+   "Harvester",
+   "Sealer",
+   "Seer",
+   "Enochian",
+   "Geomancer",
+   "Spellblade",
+   "Stormbender",
+   "Stalwart",
+   "Wright"
+  ]
+ },
+ {
+  "term": "True strike",
+  "definition": "Ignores dodge, evasion, blinded and stealth.",
+  "page": 104,
+  "used_by": [
+   "Bastion",
+   "Demon Slayer",
+   "Colossus",
+   "Knave",
+   "Fool",
+   "Chanter",
+   "Enochian",
+   "Stalwart"
+  ]
+ },
+ {
+  "term": "Unerring",
+  "definition": "Ignores cover and the Wright's aetherwall.",
+  "page": 105,
+  "used_by": [
+   "Fool",
+   "Freelancer",
+   "Shade",
+   "Warden",
+   "Harvester",
+   "Enochian"
+  ]
+ },
+ {
+  "term": "Unstoppable",
+  "definition": "Immune to all statuses. Foes can't move you, and your movement ignores engagement and rampart.",
+  "page": 105,
+  "used_by": [
+   "Bastion",
+   "Colossus",
+   "Knave",
+   "Chanter",
+   "Harvester",
+   "Seer",
+   "Geomancer",
+   "Spellblade",
+   "Stalwart"
+  ]
+ },
+ {
+  "term": "Vigilance X",
+  "definition": "Up to 6 stored d6 charges. Spend them to block damage to an ally within 2, or to hit a foe that steps away from you.",
+  "page": 105,
+  "used_by": [
+   "Bastion",
+   "Demon Slayer",
+   "Colossus",
+   "Knave",
+   "Chanter",
+   "Stalwart",
+   "Wright"
+  ],
+  "note": "The glossary says charges stack. The Stalwart page (p117) caps them at 6."
+ },
+ {
+  "term": "Vigor",
+  "definition": "A shield over your HP that takes damage first, capped at a quarter of your HP. A vigor surge fills it. Gone after combat.",
+  "page": 105,
+  "used_by": [
+   "Bastion",
+   "Demon Slayer",
+   "Colossus",
+   "Knave",
+   "Chanter",
+   "Harvester",
+   "Sealer",
+   "Seer",
+   "Geomancer",
+   "Mendicant",
+   "Wright"
+  ]
+ },
+ {
+  "term": "Vulnerable",
+  "definition": "Status. Takes 1 extra damage from every instance of damage.",
+  "page": 104,
+  "used_by": [
+   "Bastion",
+   "Colossus",
+   "Harvester",
+   "Enochian",
+   "Geomancer",
+   "Spellblade",
+   "Stormbender",
+   "Wright"
+  ]
+ },
+ {
+  "term": "Weakened",
+  "definition": "Status. Deals 2 less damage.",
+  "page": 104,
+  "used_by": [
+   "Bastion",
+   "Demon Slayer",
+   "Colossus",
+   "Knave",
+   "Fool",
+   "Spellblade",
+   "Stalwart",
+   "Vagabond",
+   "Mendicant",
+   "Wright"
+  ]
+ },
+ {
+  "term": "Bomb",
+  "definition": "Fool summon. Anyone can carry one. Once a round the Fool can gamble to blow up every bomb in a small blast.",
+  "page": 148,
+  "used_by": [
+   "Fool"
+  ]
+ },
+ {
+  "term": "Shadow",
+  "definition": "Shade summon. An ally stepping on it gains stealth. A foe stepping on it takes 2 damage, and it becomes a shadow cloud.",
+  "page": 160,
+  "used_by": [
+   "Shade",
+   "Warden"
+  ]
+ },
+ {
+  "term": "Shadow cloud",
+  "definition": "Shade terrain. Difficult terrain that blinds anyone inside except the Shade.",
+  "page": 160,
+  "used_by": [
+   "Shade"
+  ]
+ },
+ {
+  "term": "Beast",
+  "definition": "Warden summon. When you or an ally ends a move next to it, it pounces on a foe within 3 for damage equal to the distance.",
+  "page": 167,
+  "used_by": [
+   "Warden"
+  ]
+ },
+ {
+  "term": "Thrall",
+  "definition": "Harvester summon. Dashes 2 and deals 1 piercing damage at the start of your turn, then turns into a plant.",
+  "page": 184,
+  "used_by": [
+   "Harvester"
+  ]
+ },
+ {
+  "term": "Plant",
+  "definition": "Harvester terrain. Dangerous terrain for foes that holds a blessing token you or an ally can pick up.",
+  "page": 184,
+  "used_by": [
+   "Harvester"
+  ]
+ },
+ {
+  "term": "Wild card",
+  "definition": "Seer summon. When your or an ally's area ability touches its small blast, it explodes and the area grows to include it.",
+  "page": 199,
+  "used_by": [
+   "Freelancer",
+   "Seer"
+  ]
+ }
+]

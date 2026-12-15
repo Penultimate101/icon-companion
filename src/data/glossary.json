@@ -1,0 +1,470 @@
+[
+ {
+  "term": "Armor X",
+  "text": "Reduce all damage taken by X. Always reduce by the highest value.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Area Ability",
+  "text": "An ability that applies area effects in a large, fixed pattern.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Aura X",
+  "text": "This ability is a continuous, ongoing (+) effect that affects all characters specified within range X of an origin point, usually a character. Characters are only affected by an aura while inside",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Auto-hit",
+  "text": "This attack doesn’t make an attack roll but always scores a hit (not critical hit or miss).",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Blessing",
+  "text": "Certain abilities give yourself or allies a Blessing token, and ways to spend those tokens for powerful effects. By default a character can use a blessing token to gain +1 boon when they make a save. All blessings are discarded at the end of combat.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Bonus damage",
+  "text": "When an ability gains bonus damage, roll one more [D] for each instance of bonus damage and pick the highest result.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Chain Reaction",
+  "text": "Wright-only triggered effect. Triggers when a character damages two or more foes with this ability",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Charge",
+  "text": "A triggered effect that activates when the ability is used on a slow turn.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Cure",
+  "text": "A character that’s cured gains 4 vigor, or a vigor surge if they’re bloodied. Then, they may save agains all statuses.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Collide",
+  "text": "A triggered effect that occurs on any character shoved into an obstruction by this ability.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Combo",
+  "text": "Actions with Combo have two versions, a base version and combo version. When you use the base ability, gain a combo token. Any time you use a combo ability and have a token, you use the combo version instead, discarding the token . You can only have one combo token at once, and discard all tokens at the end of combat.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Comeback",
+  "text": "A triggered effect that turns on if the character using this ability is bloodied",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Cover",
+  "text": "If a character has cover from an ability, it halves all damage from that ability.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Critical Hit",
+  "text": "Increase total attack damage by + [D]. Can only apply to an attack, can only apply once, and can trigger normally on a total attack roll of 20+.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Dangerous Terrain",
+  "text": "Entering or exiting a dangerous terrain space causes a character to take 2 piercing damage. Characters can only take this damage once a turn.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Difficult Terrain",
+  "text": "Costs +1 space of movement to exit.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "[D]",
+  "text": "Your class damage die. Roll that die when you see this symbol.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Dash",
+  "text": "Special movement that ignores engagement.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Delay",
+  "text": "Slow but powerful effect that typically ends your turn. When you use a delay effect, your next turn must be slow. The effect occurs at the start of that turn, before anything else happens.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "End turn",
+  "text": "This ability ends your turn. If multiple abilities or effects would end your turn at the same time, you can only choose one.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Effect",
+  "text": "A part of an ability that simply happens and is applied to all targets, no roll or save required.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Engagement",
+  "text": "A character must spend +1 space of movement to exit a space adjacent to a foe.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Exceed",
+  "text": "A triggered effect that takes place on a total attack roll of 15+.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Finishing Blow",
+  "text": "Vagabond only. Vagabond only. Triggered effect that triggers if this ability targets a bloodied foe.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Fray damage",
+  "text": "Fixed damage. Usually added to all attacks on hit or miss.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Gamble",
+  "text": "Roll 1d6, then trigger an effect on a certain result or higher",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Heroic",
+  "text": "Stalwart only triggered effect. Triggers when its special condition is fulfilled, depending on job (shove a character, sacrifice health, etc).",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Immune to X",
+  "text": "Not affected by X in any way. A character that’s immune to damage or effects doesn’t even count as taking them.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Mark",
+  "text": "Places a mark, an ongoing effect, on a specific character. Each ability can only place one mark at a time, and a character can mark another character with one mark at a time. If you place a new mark on a character with a mark from you, you can choose which to keep or which to discard. Marks end when the character that placed the mark is defeated, or under other listed conditions.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Obstruction",
+  "text": "A character can’t normally enter a space occupied by an obstruction. By default this means foes, terrain, and objects.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Ongoing (+)",
+  "text": "A status or effect that is ongoing can’t be ended until the thing causing it (a mark, a stance) is ended. Indicated by a + symbol.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Power Die",
+  "text": "A die set out and and ticked up or down depending on certain conditions. You can use a physical die to represent it, or just a tracker. Each power die is unique to the ability that granted it. You typically gain power dice at 1 tick, and if a power die ticks to 0, discard it.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Rebound",
+  "text": "An ability that is rebounded can be bounced off a character in range. The ability has no effect, but is instead redirected from that character’s space as the origin space, taking into account cover, line of sight, and other similar effects from their space. Any effects that apply to the original user of the ability still apply to them (such as sacrificing hp, or moving). Rebound does not stack.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Resistance",
+  "text": "Take half damage, rounded up.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Rush X",
+  "text": "Move X spaces. You are unstoppable and immune to all damage while moving.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Sacrifice X",
+  "text": "Reduce your hp by X, usually as a cost for an ability. Sacrifice costs are paid at the start of an ability, cannot be reduced, ignored, transferred, or resisted, cannot bring your hp below 1, and you can pay them even if you don’t have enough hp left.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Shove X",
+  "text": "Move a character involuntarily X spaces in a straight line away from you. If they would move into another character’s space, an object, or into a higher elevation space, they Collide and stop moving.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Slay",
+  "text": "A triggered effect that activates when this ability reduces a character to 0 hp.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Slow Turn",
+  "text": "Go after all other characters. If multiple characters take slow turns, it takes the same order as regular turns (ally/enemy/ally)",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Stance",
+  "text": "An ongoing, positive effect. A character can only have one stance active at a time and can drop a stance by taking a new stance or as a free action at the start of their turn. When a stance refreshes, regain its effects.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Standard move",
+  "text": "An ability all characters can take as a free action to move their speed",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Status",
+  "text": "A negative effect.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Summon",
+  "text": "A character controlled by its Summoner. Summons are intangible, and cannot be marked, and do not count as allies or foes for the purposes of abilities. Summons do not take turns. Instead, they have a summon action that they use on their summoner’s turn, or a summon effect that is always active, and otherwise don’t take actions or move on their own. Summons are removed from the battlefield when their summoner is defeated.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Teleport",
+  "text": "Special movement that allows you to instantly move to unoccupied space within range X.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Terrain effect",
+  "text": "Something that creates or modifies the terrain spaces on the battlefield.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Triggered effect",
+  "text": "An effect that actives under a certain condition. Common effects are critical hit, slay, collide, finishing blow, and charge. Each unique effect can only trigger once per ability, and once per trigger.",
+  "section": "Glossary",
+  "page": null
+ },
+ {
+  "term": "Slashed",
+  "text": "Take 4 damage after you or an ally uses an ability that moves you, but no more than once a turn.",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Blind",
+  "text": "Max range of all abilities is 2",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Dazed",
+  "text": "+1 curse on attacks",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Hatred of X",
+  "text": "Deal half damage to all foes other than foe X. End this status at the end of your turn, or if foe X becomes immune to damage or un-targetable.",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Pacified",
+  "text": "Character deals half damage. Breaks when damaged by a foe’s ability.",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Sealed",
+  "text": "Character cannot inflict statuses.",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Shattered",
+  "text": "Character cannot gain or benefit from vigor.",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Stunned",
+  "text": "Can’t take interrupts. Your next ability used ends your turn, then end this status.",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Weakened",
+  "text": "All damage dealt reduced by 2.",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Vulnerable",
+  "text": "All damage taken increased by 1 Special states",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Bloodied",
+  "text": "At or under 50% hp",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Immobile",
+  "text": "Can’t move, be moved, or be removed from the battlefield in any way.",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Incapacitated",
+  "text": "An incapacitated character doesn’t take turns, doesn’t provide obstruction or engagement, can’t move, take actions, or use abilities or traits. All effects on that character end. All effects, marks and summons created by that character are removed. Objects and terrain effects remain. Ongoing Statuses (+) Ongoing statuses cannot be purged, removed, or avoided (for example, by becoming sturdy or unstoppable). Positive effects",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Counter",
+  "text": "When damaged by an ability, deal 2 damage back, each time damage is applied.",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Defiance",
+  "text": "Prevents hit points from being reduced past 1 hp. When this triggers, remove this effect and character becomes immune to all damage for the rest of the current turn.",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Divine",
+  "text": "Damage from this ability cannot be reduced, mitigated, or negated in any way except immunity (ignores armor, weak, resistance, defiance, and bypasses vigor).",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Dodge",
+  "text": "Immune to all damage from misses, successful saves, and area effects.",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Evasion",
+  "text": "Roll a d6 when attacked. On a 4+, the attack automatically misses. Check before the attack roll.",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Flying",
+  "text": "A flying character ignores terrain damage and movement penalties, height movement penalties, obstruction, and engagement.",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Intangible",
+  "text": "Immune to damage and effects from foes. Does not provide obstruction or engagement.",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Phasing",
+  "text": "Can ignore obstruction and pass through, but not end your turn in, terrain, objects, or characters.",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Pierce",
+  "text": "Damage cannot be reduced by armor or weakened.",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Rampart",
+  "text": "Foes cannot enter or exit a space affected by a rampart effect by dashing, flying, or teleporting.",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Regeneration",
+  "text": "If bloodied, gain 4 vigor at the end of your turn.",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Skirmisher",
+  "text": "Can move diagonally, and dash is full speed",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Stealth",
+  "text": "Cannot be directly targeted except from an adjacent space. Breaks on using any ability other than dash or standard move.",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Sturdy",
+  "text": "When moved or removed and placed by a foe, can only be moved max 1 space a turn.",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "True strike",
+  "text": "Ignores dodge, blind, evasion, and stealth",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Unerring",
+  "text": "Ignores cover and aetherwall",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Unstoppable",
+  "text": "Immune to all statuses. Cannot be moved by foes, and movement ignores engagement and rampart.",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Vigilance X",
+  "text": "A special effect with X charges, each represented by a d6. Like triggered effects, vigilance can only be used once per trigger. Vigilance charges stack if a character gains more than one. A character can spend any number of charges of Vigilance for one of the following effects, rolling 1d6 per charge spent and picking the highest result:\n- When an ally in range 2 is damaged by a foe’s ability, reduce the damage by the amount rolled as if with armor\n- When a foe breaks adjacency with you, deal that much damage to them.",
+  "section": "Statuses",
+  "page": null
+ },
+ {
+  "term": "Vigor",
+  "text": "Gain a shield that goes over your hit points, equal to your VIT value. Damage goes to Vigor before Hit Points, and it benefits from armor and resistance. Vigor stacks, but cannot go past 25% of your hp. If you gain a vigor surge, gain maximum vigor. Lose all vigor at the end of combat.",
+  "section": "Statuses",
+  "page": null
+ }
+]

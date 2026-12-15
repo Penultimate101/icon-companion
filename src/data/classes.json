@@ -1,0 +1,43 @@
+[
+ {"name":"Stalwart","color":"#d64533","tagline":"Weapon master and unparalleled soldier","page":116,
+  "strengths":"Tough, good at punishing foes, protecting allies, and controlling the battlefield.",
+  "weaknesses":"Lower mobility and weak to ranged attackers","complexity":"Low",
+  "stats":{"vit":10,"hp":40,"defense":6,"speed":"4 (Dash 2)","fray":4,"die":"D6","basic":"Range 3"},
+  "traits":[
+   {"name":"Armor 2","text":"Reduce all damage taken by 2."},
+   {"name":"Fortify","text":"Spaces adjacent to you have Rampart. Gain Vigilance +1 at the end of your turn."},
+   {"name":"Rush X","text":"Stalwarts can rush as part of their abilities. When you rush, you move X spaces and are unstoppable and immune to all damage during that move."}],
+  "special":{"name":"Heroics","text":"Stalwarts can push themselves beyond their normal limits, performing heroics and activating any heroic triggered effects of an ability. Each job has different ways of performing heroics."},
+  "gambit":"If you take a Stalwart ability as a non-Stalwart class, you get Heroics, and the ability to trigger a Heroic ability for free once a combat."},
+ {"name":"Vagabond","color":"#e0a100","tagline":"Rogue, Scoundrel, and Blade for Hire","page":145,
+  "strengths":"High mobility and damage, strong summons and marks, strong against isolated foes",
+  "weaknesses":"Relatively low durability, relies on support","complexity":"Medium",
+  "stats":{"vit":7,"hp":28,"defense":10,"speed":"4 (Dash 4)","fray":2,"die":"D10","basic":"Range 4"},
+  "traits":[
+   {"name":"Skirmisher","text":"A character with this trait can move diagonally and dash at full speed."},
+   {"name":"Dodge","text":"Immune to all damage from missed attacks, successful saves, and area effects."},
+   {"name":"Prowl (1 action)","text":"Gain stealth. Becomes a free action if no foes are in range 2."},
+   {"name":"Finesse","text":"You deal bonus damage to bloodied foes."}],
+  "special":{"name":"Finishing Blow","text":"Abilities with Finishing Blow triggered effects gain additional, more powerful effects if they target at least one bloodied foe. Effects depend on the action."},
+  "gambit":"If you take a Vagabond ability as a non-Vagabond class, your vagabond abilities benefit from Finesse."},
+ {"name":"Mendicant","color":"#3fae49","tagline":"Wandering Healer and Storyteller","page":172,
+  "strengths":"Strong all-rounders, with many potent effects and the ability to heal allies and lift statuses",
+  "weaknesses":"Low damage and reliant on allies","complexity":"High",
+  "stats":{"vit":10,"hp":40,"defense":8,"speed":"4 (Dash 2)","fray":3,"die":"D6","basic":"Range 5"},
+  "traits":[
+   {"name":"Diaga (1 action)","text":"Cure a character in range 4. (A character that's cured gains 4 vigor, or a vigor surge if they are bloodied. Then, they can immediately save against all statuses, ending them on a success.)"},
+   {"name":"Bless (1 action)","text":"Grant a blessing token to a character in range 4."},
+   {"name":"Succor","text":"Mendicants may use Rescue to bring up a defeated ally at range 4 instead of adjacent."}],
+  "special":{"name":"Blessing","text":"Certain actions give characters a Blessing token. A character can spend a blessing when making a save to gain +1 boon on that save. All Mendicant jobs also have different, alternative ways to spend blessing tokens. All blessings are discarded at the end of combat. Blessings don't belong to a character: as long as a character has blessings from anyone, they can use them for any effects that require blessing tokens, though only one type of blessing at once."},
+  "gambit":"If you take a Mendicant ability as a non-Mendicant job, you gain this class' Bless action."},
+ {"name":"Wright","color":"#3f7fd6","tagline":"Mage, thaumaturge, and master of the arcane arts","page":204,
+  "strengths":"High damage and excellent range, strong area of effect, and become more powerful the longer fights go on",
+  "weaknesses":"Low durability and weak to foes that can engage them up close","complexity":"Medium",
+  "stats":{"vit":8,"hp":32,"defense":7,"speed":"4 (Dash 2)","fray":3,"die":"D8","basic":"Range 6"},
+  "traits":[
+   {"name":"Slip","text":"Wright's movement does not trigger and ignores interrupts, vigilance and rampart."},
+   {"name":"Aetherwall","text":"Wrights gain resistance against all abilities from characters that are outside of range 2 from them."},
+   {"name":"Chain Reaction","text":"1/round, if a wright damages two or more foes with an ability, they gain 1 Aether after the ability resolves."}],
+  "special":{"name":"Aether","text":"All Wrights gather Aether during combat, represented by a d6 power die. They passively gain 1 at the start of their turn, starting with 0. Other abilities and Chain Reaction will generate Aether when used. All Aether disperses at the end of combat. Infuse X: many wright abilities have upgraded versions that can only be cast by spending X Aether as part of the ability. Aether is consumed at the start of the action. Only one infusion can be chosen at once, and only one infuse effect can trigger at a time. Infused abilities count as the same ability as the base ability and also benefit from all talents."},
+  "gambit":"If you take a Wright ability as a non-wright class, you get Aether and Chain Reaction."}
+]
