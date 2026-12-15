@@ -330,7 +330,7 @@ const peekAbility = computed(() => (peek.value ? abilityByName(peek.value) : nul
               <select v-model="r.name" class="grow" :aria-label="'Relic ' + (i + 1)" @change="peekRelic = r.name; r.rank = 1; r.dust = 0">
                 <option value="">Choose a relic</option>
                 <option v-if="r.name && !relicByName(r.name)" :value="r.name">{{ r.name }} (your own)</option>
-                <optgroup v-for="g in relicsByColour" :key="g.key" :label="g.label">
+                <optgroup v-for="g in relicsByColour" :key="g.key" :label="g.label + ' (' + g.colour + ')'">
                   <option v-for="x in g.relics" :key="x.name" :value="x.name" :disabled="takenRelics.includes(x.name) && x.name !== r.name">{{ x.name }}</option>
                 </optgroup>
               </select>

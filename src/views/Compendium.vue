@@ -191,16 +191,16 @@ function open(t, item) {
     <div class="row gap wrap filters">
       <input v-model="q" placeholder="Search relics, e.g. shove, stealth, cure" class="grow" />
       <select v-model="colourFilter">
-        <option value="">All colours</option>
-        <option v-for="c in RELIC_COLOURS" :key="c.key" :value="c.key">{{ c.label }}</option>
+        <option value="">All classes</option>
+        <option v-for="c in RELIC_COLOURS" :key="c.key" :value="c.key">{{ c.label }} ({{ c.colour }})</option>
       </select>
     </div>
-    <p class="small muted">{{ relicList.length }} relics</p>
+    <p class="small muted">{{ relicList.length }} relics. Each is coloured to match a class and its style of play, but any job can take any relic (p245).</p>
     <div class="relic-grid">
       <article v-for="r in relicList" :id="'relic-' + r.name" :key="r.name" class="card relic" :style="{ '--cc': colourOf(r.colour) }">
         <header class="relic-head">
           <h3 data-cc>{{ r.name }}</h3>
-          <span class="small muted">{{ RELIC_COLOURS.find((c) => c.key === r.colour).label }} · p{{ r.page }}</span>
+          <span class="small muted">{{ RELIC_COLOURS.find((c) => c.key === r.colour).label }} ({{ r.colour }}) · p{{ r.page }}</span>
         </header>
         <p class="small muted relic-look">{{ r.look }}</p>
         <div v-for="(t, i) in r.tiers" :key="i" class="relic-tier"><span class="relic-rank">{{ ['I', 'II', 'III'][i] }}</span><RichText :text="t" /></div>

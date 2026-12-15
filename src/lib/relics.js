@@ -8,12 +8,14 @@ export const FIXTURE_INTRO = FIXTURE_DATA.intro
 export const FIXTURES = FIXTURE_DATA.fixtures
 export const TROPHIES = TROPHY_DATA.trophies
 
-// Relic colours are thematic; any job can take any colour (p245).
+// The book colours relics with the four class colours (red Stalwart, yellow Vagabond,
+// green Mendicant, blue Wright), and their effects follow those classes' themes. The
+// colour is thematic only: any job can take any relic (p245).
 export const RELIC_COLOURS = [
-  { key: 'red', label: 'Red', color: '#c8321e' },
-  { key: 'yellow', label: 'Yellow', color: '#c99400' },
-  { key: 'green', label: 'Green', color: '#4a9a2c' },
-  { key: 'blue', label: 'Blue', color: '#2f6fc0' },
+  { key: 'red', label: 'Stalwart', colour: 'red', color: '#d64533' },
+  { key: 'yellow', label: 'Vagabond', colour: 'yellow', color: '#e0a100' },
+  { key: 'green', label: 'Mendicant', colour: 'green', color: '#3fae49' },
+  { key: 'blue', label: 'Wright', colour: 'blue', color: '#3f7fd6' },
 ]
 export const colourOf = (key) => RELIC_COLOURS.find((c) => c.key === key)?.color
 export const relicByName = (name) => RELICS.find((r) => r.name.toLowerCase() === (name || '').trim().toLowerCase())
