@@ -1,0 +1,926 @@
+{
+ "intro": [
+  {
+   "t": "p",
+   "x": "Here at the various camp fixtures and their upgrades. When you make your characters, start with one. Additional upgrades and fixtures can be bought during an interlude and take effect at the end of an interlude. Anyone can spend dust on them.",
+   "p": 254
+  },
+  {
+   "t": "p",
+   "x": "If camp upgrades are nested (bulleted below each other), you need to take the previous upgrade to get the one under it.",
+   "p": 254
+  },
+  {
+   "t": "li",
+   "x": "**Upgrade 1:** Characters need to take this upgrade…",
+   "p": 254
+  },
+  {
+   "t": "li",
+   "x": "**Upgrade 2:** … before they can take this one!",
+   "p": 254
+  }
+ ],
+ "fixtures": [
+  {
+   "name": "Aetherpearls",
+   "page": 254,
+   "purchase": "6 Dust",
+   "upgrade": "3 Dust",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "This small set of pearls are etherically linked together, and can be inset into armor or worn as jewelry. There are always just enough for all player characters and no more.",
+     "p": 254
+    },
+    {
+     "t": "p",
+     "x": "Every character can add +1 to their charm or command rating, up to a max of 3.",
+     "p": 254
+    },
+    {
+     "t": "p",
+     "x": "Characters can add aetherpearls to their adventurer’s kit. While wearing a pearl, characters can talk to any other character wearing a linked pearl within a mile. They must talk out loud and hear the other person’s voice in their ear.",
+     "p": 254
+    },
+    {
+     "t": "h5",
+     "x": "Upgrades",
+     "p": 254
+    },
+    {
+     "t": "li",
+     "x": "**Extended pearls:** Up to 6 additional pearls can also be given to NPC allies. Pearls can also be linked to any other pearl network within their range, connecting them together.",
+     "p": 254
+    },
+    {
+     "t": "li",
+     "x": "**Resonant pearls:** When in a populous location with an etheric field (like a city) the pearls don’t have a maximum distance",
+     "p": 254
+    },
+    {
+     "t": "li",
+     "x": "**Silent pearls:** Within the same room (or a very short distance) anyone wearing a linked pearl can communicate telepathically, without speaking out loud",
+     "p": 254
+    }
+   ]
+  },
+  {
+   "name": "Aethervault",
+   "page": 254,
+   "purchase": "3 Dust",
+   "upgrade": "3 Dust",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "You can keep up to 6 Dust inside this crystalline prism, where it is safely stored. Characters can deposit or withdraw Dust from it by touching it. Only characters attuned to the prism (your group, and any NPCs you choose) can withdraw or deposit dust, and it is practically indestructible unless you hurl it into an high powered Aetherforge.",
+     "p": 254
+    },
+    {
+     "t": "p",
+     "x": "The vault has a clever but slow acting condenser inside. At the end of each interlude, if there is at least 1 Dust inside the Vault, it attracts more Aether, adding 1 Dust to the vault. If there’s no room in the vault, not more Dust is generated.",
+     "p": 254
+    },
+    {
+     "t": "h5",
+     "x": "Upgrades",
+     "p": 254
+    },
+    {
+     "t": "li",
+     "x": "**Empowered attunement:** Dust can be withdrawn or deposited into the Vault from anywhere, ending up in a specially attuned vial on each character’s waist.",
+     "p": 254
+    },
+    {
+     "t": "li",
+     "x": "**Aether Sapphire:** Increase the vault’s capacity to 12",
+     "p": 254
+    },
+    {
+     "t": "li",
+     "x": "**Aether Ruby:** Increase the vault’s capacity to 16",
+     "p": 254
+    },
+    {
+     "t": "li",
+     "x": "**Upgrade condenser:** If it’s at least half full, the vault condenses 2 dust instead of 1.",
+     "p": 254
+    }
+   ]
+  },
+  {
+   "name": "Cabinet",
+   "page": 254,
+   "purchase": "3 Dust",
+   "upgrade": "3 Dust",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "This dusty cabinet or traveling trunk allows you to keep additional gear with you.",
+     "p": 254
+    },
+    {
+     "t": "p",
+     "x": "During camp, you can swap out your **abilities** and **gear** at will.",
+     "p": 254
+    },
+    {
+     "t": "h5",
+     "x": "Upgrades",
+     "p": 254
+    },
+    {
+     "t": "li",
+     "x": "**Soulstone:** Characters can also change jobs at camp",
+     "p": 254
+    },
+    {
+     "t": "li",
+     "x": "**Great Soulstone (6 dust)**: Characters can take 7 abilities instead of 6 on an expedition.",
+     "p": 254
+    }
+   ]
+  },
+  {
+   "name": "Cauldron",
+   "page": 254,
+   "purchase": "6 dust",
+   "upgrade": "3 dust",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A heavy iron cauldron and apothecary where characters can brew flasks. Characters can brew one of the following **flasks** during an interlude by spending **2 dust**. Flasks can be drunk as part of making an action roll (in narrative play) or as a _free action_ ability in combat. Characters can only hold on to three flasks, and up to one major flask.",
+     "p": 254
+    },
+    {
+     "t": "li",
+     "x": "**Flask of Action:** Gain +1 boon on their next narrative action",
+     "p": 255
+    },
+    {
+     "t": "li",
+     "x": "**Flask of Resolve:** Regain 2 effort",
+     "p": 255
+    },
+    {
+     "t": "li",
+     "x": "**Flask of Alacrity:** Dash 4",
+     "p": 255
+    },
+    {
+     "t": "li",
+     "x": "**Power Flask:** Gain bonus damage on your next action",
+     "p": 255
+    },
+    {
+     "t": "li",
+     "x": "**Major Phoenix flask:** An incapacitated character can drink a Phoenix Flask at the end of a round to Rescue themselves. They can do this even while incapacitated.",
+     "p": 255
+    },
+    {
+     "t": "li",
+     "x": "**Major Healing flask:** C _ure_ yourself",
+     "p": 255
+    },
+    {
+     "t": "li",
+     "x": "**Major Power flask:** Gain bonus damage on all actions until the end of your next turn.",
+     "p": 255
+    },
+    {
+     "t": "p",
+     "x": "GMs can offer flask ingredients as rewards for treasure collected during an expedition, or side tasks. If that's the case, forgo the dust cost for brewing a flask if you have the ingredients. Ingredients are usually for a specific flask.",
+     "p": 255
+    },
+    {
+     "t": "h5",
+     "x": "Upgrades",
+     "p": 255
+    },
+    {
+     "t": "li",
+     "x": "**Flask belt:** Characters can hold on to four flasks",
+     "p": 255
+    },
+    {
+     "t": "li",
+     "x": "**Improved flask belt:** Characters can hold on to up to two major flasks Add the following to your flask brewing by taking an upgrade for each. They cost increased dust to brew and take rarer ingredients. You can ignore the dust requirement if you have ingredients as normal.",
+     "p": 255
+    },
+    {
+     "t": "li",
+     "x": "**Major Flask of Divine Speed:** 5 dust. Until the end of your next turn, increase all move, rush, dash, fly, and teleport amounts by +2",
+     "p": 255
+    },
+    {
+     "t": "li",
+     "x": "**Major Flask of Divine Strength:** 5 dust. Your next action deals bonus damage and is a critical hit on hit if it is an attack.",
+     "p": 255
+    },
+    {
+     "t": "li",
+     "x": "**Major Flask of Divine Luck:** 5 dust. Until the end of your next turn, all attacks miss you and you cannot miss attacks (a miss becomes a hit instead).",
+     "p": 255
+    },
+    {
+     "t": "li",
+     "x": "**Major Flask of Divine Health:** 5 dust. Clear all statues and gain a _vigor surge_.",
+     "p": 255
+    },
+    {
+     "t": "li",
+     "x": "**Major Flask of Divine Grace:** 3 dust. Increase the effect of your next narrative action to superpowered.",
+     "p": 255
+    }
+   ]
+  },
+  {
+   "name": "Cooking Pot",
+   "page": 255,
+   "purchase": "6 dust",
+   "upgrade": "3 dust",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "When you embark on an expedition, or when you camp, one character can cook a meal for everyone.",
+     "p": 255
+    },
+    {
+     "t": "p",
+     "x": "A character’s **cooking skill** is a unique action, starting at 1d6. A character can improve their cooking by investing 2 xp to improve their cooking skill by 1, up to a maximum of 4. Xp invested in cooking has to be spent when you gain xp and not from your bar.",
+     "p": 255
+    },
+    {
+     "t": "p",
+     "x": "Roll 1d6 per level of cooking skill and choose any die as the final result.",
+     "p": 255
+    },
+    {
+     "t": "p",
+     "x": "Meal effects apply to the **very next combat only** you get into.",
+     "p": 255
+    },
+    {
+     "t": "table",
+     "x": "",
+     "p": 255,
+     "rows": [
+      [
+       "D6",
+       "Result"
+      ],
+      [
+       "1",
+       "Burnt meal - No effect!"
+      ],
+      [
+       "2",
+       "Nutritious meal - Ignore difficult terrain"
+      ],
+      [
+       "3",
+       "Refreshing meal - Saves are successful on an 9+ instead of a 10+"
+      ],
+      [
+       "4",
+       "Invigorating meal - Deal bonus damage in the first round of combat"
+      ],
+      [
+       "5",
+       "Healthy Meal - Start that combat with 2 vigor, or +2 vigor if you already start with Vigor."
+      ],
+      [
+       "6",
+       "Hearty Meal - Gain resistance to all damage in the first round of combat"
+      ]
+     ]
+    },
+    {
+     "t": "h5",
+     "x": "Upgrades",
+     "p": 255
+    },
+    {
+     "t": "li",
+     "x": "**Foraging:** Your group can forage or shop for ingredients during an interlude. Roll 1d6. You can hold on to that number until used during cooking. If you roll and save a 1, you can use it as insurance. Discard it when you roll a 1 cooking result to re-roll, taking the second result as final.",
+     "p": 255
+    },
+    {
+     "t": "li",
+     "x": "**Improved ingredients (5 dust):** When you cook, you can keep any 2 dice and combine their effects.",
+     "p": 255
+    },
+    {
+     "t": "li",
+     "x": "**Variety:** If a different character from the last one cooks each time you camp or go into an interlude, roll +1d6 when cooking.",
+     "p": 255
+    },
+    {
+     "t": "li",
+     "x": "**Masterclass:** If you get a critical hit on a cooking roll, the effects apply to _every combat_ until you camp or go into an interlude.",
+     "p": 256
+    }
+   ]
+  },
+  {
+   "name": "Campfire",
+   "page": 256,
+   "purchase": "6 dust",
+   "upgrade": "6 dust",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Your camp has a bright and well fed fire. It’s easy to take a load off and talk around the fire, and it burns brightly even in dark moments.",
+     "p": 256
+    },
+    {
+     "t": "p",
+     "x": "During Heal Burdens, characters can tick a free segment on a burden of their choice.",
+     "p": 256
+    },
+    {
+     "t": "h5",
+     "x": "Upgrades",
+     "p": 256
+    },
+    {
+     "t": "li",
+     "x": "**Commonality (3 dust):** Characters that help others heal their burdens instead of healing their own allow that character to tick 2 segments instead of 1",
+     "p": 256
+    },
+    {
+     "t": "li",
+     "x": "**Momentum:** When you finish camp, gain 1 personal resolve.",
+     "p": 256
+    },
+    {
+     "t": "li",
+     "x": "**Memories of purpose:** Once a session, all characters can heal 1 strain merely by taking a moment to breathe.",
+     "p": 256
+    },
+    {
+     "t": "li",
+     "x": "**Memories of hope:** When using memories of purpose, characters also regain 1 effort",
+     "p": 256
+    },
+    {
+     "t": "li",
+     "x": "**Memories of home:** All characters gain +1 effort box and +1 max strain.",
+     "p": 256
+    }
+   ]
+  },
+  {
+   "name": "Elixir Stone",
+   "page": 256,
+   "purchase": "6 dust",
+   "upgrade": "3 dust",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "This unsettling and extremely valuable blood red stone, found in the very deepest depths of the arkenruins, is condensed Dust and life essence in its purest form. When exposed to Aether, it bleeds a substance that can be condensed into elixirs that can heal wounds.",
+     "p": 256
+    },
+    {
+     "t": "p",
+     "x": "A party embarks with one elixir. A character can drink an elixir any time outside of tactical combat to heal a wound. Healing a wound also replenishes 25% hp.",
+     "p": 256
+    },
+    {
+     "t": "h5",
+     "x": "Upgrades",
+     "p": 256
+    },
+    {
+     "t": "li",
+     "x": "**Elixir Brewing:** When they camp, or during an interlude, characters can brew a new 1 elixir by spending 4 dust. A GM might offer elixir ingredients as a reward, allowing you to waive this cost.",
+     "p": 256
+    },
+    {
+     "t": "li",
+     "x": "**Deep Elixir Stone:** When you brew elixirs, brew two elixirs instead.",
+     "p": 256
+    },
+    {
+     "t": "li",
+     "x": "**Clarity:** Characters can drink an elixir to heal all strain",
+     "p": 256
+    }
+   ]
+  },
+  {
+   "name": "Fishing Pole",
+   "page": 256,
+   "purchase": "6 Dust",
+   "upgrade": "3 Dust",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Once an expedition, if there’s a water source nearby, one character can fish. A character’s **fishing skill** is a unique action, starting at 1d6. A character can improve their fishing by investing 2 xp to improve their fishing skill by 1, up to a maximum of 4. Xp invested in fishing has to be spent when you gain xp and not from your bar.",
+     "p": 256
+    },
+    {
+     "t": "p",
+     "x": "Roll 1d6 per level of fishing skill and choose the highest result as the final result.",
+     "p": 256
+    },
+    {
+     "t": "table",
+     "x": "",
+     "p": 256,
+     "rows": [
+      [
+       "DD66",
+       "Result"
+      ],
+      [
+       "1",
+       "Line Snapped - No result"
+      ],
+      [
+       "2",
+       "Got away - No result. Next time you fish, add +1d to your roll."
+      ],
+      [
+       "3-5",
+       "Common Fish: Collect 2 of these fish and they can be sold at market for 1 dust. Dungeon guppies, cave carp, and Arkentrout are all pretty common examples."
+      ],
+      [
+       "6",
+       "Rare Fish! - Roll 1d6. Can be sold at market for 1 dust. 1: Glibfish - Eat to gain +1D and improve effect on all command and charm rolls for a scene 2: Musclefish - Eat to gain +1D and increased effect on Endure and Smash actions for a scene 3: Wrightfish - Ask the fish for advice. If you follow it, gain +1D and improved effect on your next narrative action. 4: Elixir Fish - Can be drunk to gain a vigor surge. 5: Panaflounder - Eat as free action to end all statuses and foe’s marks. 6: Golden Gizzet: Can be sold at market for 3 dust"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "x": "",
+     "p": 257,
+     "rows": [
+      [
+       "D6",
+       "Result"
+      ],
+      [
+       "6,6",
+       "Super rare fish! This super hard to catch fist can be sold for 3 dust at market. Roll 1d6. 1-3: Wishfish - The fish is infused with reality warping Aether. You can use the fish to perform one action roll as superpowered, expending it. 4-6: Godfish- This magnificent specimen sells for 5 dust at market. Alternately, its scales are so tough it can be used as a shield. At the start of combat, expend the fish to give a character 10 vigor, which could put them over their maximum"
+      ]
+     ]
+    },
+    {
+     "t": "h5",
+     "x": "Upgrades",
+     "p": 257
+    },
+    {
+     "t": "li",
+     "x": "**Bait:** You can spend 1 dust to add 1d6 to a fishing roll any number of times.",
+     "p": 257
+    },
+    {
+     "t": "li",
+     "x": "**Improved tackle box:** Gain 1 free use of bait an expedition",
+     "p": 257
+    },
+    {
+     "t": "li",
+     "x": "**Beginner’s luck:** If a character fishes that was different from the previous time, they fish with +1d",
+     "p": 257
+    },
+    {
+     "t": "li",
+     "x": "**Trophy board:** If you catch a super rare fish, everyone gains 1 xp.",
+     "p": 257
+    },
+    {
+     "t": "li",
+     "x": "**Catch and release:** If you release a fish you caught without gaining its effects, all characters can tick 1 segment on a burden.",
+     "p": 257
+    }
+   ]
+  },
+  {
+   "name": "Forge",
+   "page": 257,
+   "purchase": "6 dust",
+   "upgrade": "3 dust",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A workshop for building weapons or armor, and keeping them in tip top shape.",
+     "p": 257
+    },
+    {
+     "t": "p",
+     "x": "Every character can add +1 to their endure or smash ratings, up to a maximum of 4.",
+     "p": 257
+    },
+    {
+     "t": "h5",
+     "x": "Upgrades",
+     "p": 257
+    },
+    {
+     "t": "li",
+     "x": "**Forge kit**: Characters can add armor repair kit, whetstone, oil, tongs, hammer, nails to their _loose gear._",
+     "p": 257
+    },
+    {
+     "t": "li",
+     "x": "**Tool Rack:** Any project clock or ambition clock involving crafting starts with 1 segment filled in.",
+     "p": 257
+    },
+    {
+     "t": "li",
+     "x": "**Improved Workshop:** Gain +1d to fill in _any_ clock involving crafting",
+     "p": 257
+    },
+    {
+     "t": "li",
+     "x": "**Relic Forge:** At the end of each session, infuse 1 dust into a relic of your choice. Aspect infusions cost only 10 dust.",
+     "p": 257
+    },
+    {
+     "t": "li",
+     "x": "**Ancient Relic Forge (6 dust):** Characters can take an extra relic. They can still only take 3 with them on an expedition.",
+     "p": 257
+    }
+   ]
+  },
+  {
+   "name": "Liftstone",
+   "page": 257,
+   "purchase": "6 dust",
+   "upgrade": "3 dust",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "This stone is etherically linked to a set of similar stones, all of which are clones from a great shard theorized to be buried deep in the heart of Arden Eld. Most of them have been recovered and are inset into major cities, but others still resonate in ruins, lost libraries, or deep locations in the world. You can tune a stone by tapping it to a mother stone. A liftstone can only be tuned to one stone at a time.",
+     "p": 257
+    },
+    {
+     "t": "p",
+     "x": "Once attuned, you may raise this stone aloft and charge it with Aether to instantly lift everyone within about a ten foot radius into the world’s aetheric network, transporting them instantly back to a clear space near the mother stone. This carries all player characters, one or two NPC allies, and their equipment, but anything bigger than a pack animal will have to get left behind.",
+     "p": 257
+    },
+    {
+     "t": "p",
+     "x": "Once a lift stone is used, it must be recharged by either not using it for the duration of 1 expedition, or re-infusing it with 3 dust.",
+     "p": 257
+    },
+    {
+     "t": "h5",
+     "x": "Upgrades",
+     "p": 257
+    },
+    {
+     "t": "li",
+     "x": "**Wakeful Stone:** The stone can be used twice before it needs to recharge",
+     "p": 257
+    },
+    {
+     "t": "li",
+     "x": "**Resonant Stone:** The stone affects a larger area when used, and can transport anything smaller than a wagon in about a thirty foot radius.",
+     "p": 257
+    },
+    {
+     "t": "li",
+     "x": "**Grandmother stone:** This stone is a chip off the great shard. It can be tuned to any mother stone in a ten mile radius or so without physically being present.",
+     "p": 257
+    }
+   ]
+  },
+  {
+   "name": "Portable Library",
+   "page": 257,
+   "purchase": "6 dust",
+   "upgrade": "3 dust",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A collection of well-worn tomes, manuals, and scrolls. Every character can add +1 to their tinker or study rating, up to a max of 4.",
+     "p": 257
+    },
+    {
+     "t": "h5",
+     "x": "Upgrades",
+     "p": 258
+    },
+    {
+     "t": "li",
+     "x": "**Library kit:** Characters can add _almanac_, _monster guide, local maps_, _simple ritual tome_, _tome of legend lore_ to their loose gear.",
+     "p": 258
+    },
+    {
+     "t": "li",
+     "x": "**Training Manuals:** At the end of each interlude, each character gets +1 xp.",
+     "p": 258
+    },
+    {
+     "t": "li",
+     "x": "**Focused Training:** Instead of healing burdens, characters can train to gain + 1 xp. Stacks with training manuals.",
+     "p": 258
+    },
+    {
+     "t": "li",
+     "x": "**Arkentomes:** Characters can make rolls to recall or gather information about dungeon or monster lore at +1D",
+     "p": 258
+    },
+    {
+     "t": "li",
+     "x": "**Productive research:** Instead of healing burdens, characters can turn xp into dust, at a 2 to 1 rate.",
+     "p": 258
+    }
+   ]
+  },
+  {
+   "name": "Kapkat Table",
+   "page": 258,
+   "purchase": "3 dust",
+   "upgrade": "3 dust",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "This table is for playing kapkat, a competitive and collectible card game that simulates a battle between demons and brave warriors called bearers of the flame. The colorful character and card art is very popular with certain circles.",
+     "p": 258
+    },
+    {
+     "t": "p",
+     "x": "Though a basic deck isn’t hard to come by, quality decks of cards are usually beautifully printed and kept by wealthy individuals as a luxury item, with rare cards going for a lot of dust, but they end up making their way down to enthusiast collectors, where there is a healthy secondary market.",
+     "p": 258
+    },
+    {
+     "t": "p",
+     "x": "Your Kapkat deck quality is a number from 0-5. If you're a new player, your deck starts at 0. NPCs can also have kapkat decks, and their deck quality is always obvious to you if you play.",
+     "p": 258
+    },
+    {
+     "t": "p",
+     "x": "When you play Kapkat with someone else, both players roll their deck quality as a fortune roll. The higher number wins, and in case of ties, go to the second highest number (so 6,6,4 would beat 6,5,2).",
+     "p": 258
+    },
+    {
+     "t": "p",
+     "x": "**Once a session**, someone can play a wagered game of kapkat, which must be done at camp or during an interlude. If you win a game of kapkat, you take **1 dust** from the loser. However, the reverse is also true, even with NPCs. When you enter a populated location where someone might sell cards, you can buy **rare cards** to upgrade your deck for 2 dust a rare card. Every 2 rare cards upgrades your deck 1 quality.",
+     "p": 258
+    },
+    {
+     "t": "p",
+     "x": "A **competitive** game of kapkat is played in 3 rounds, with best of 3, and requires at least 1 rare card. The loser gives **a rare card** to the winner.",
+     "p": 258
+    },
+    {
+     "t": "h5",
+     "x": "Upgrades",
+     "p": 258
+    },
+    {
+     "t": "li",
+     "x": "**White Demon Card:** You can burn a rare card to re-roll your Kapkat roll. The card is gone forever unless you win the match. You can’t burn it if it’s your last rare card.",
+     "p": 258
+    },
+    {
+     "t": "li",
+     "x": "**Ruby Princess Card (1 dust):** Gain +1d and increased effect on social rolls against anyone else with this card (anyone playing kapkat has about a 50% chance of having one, check with a d6).",
+     "p": 258
+    },
+    {
+     "t": "li",
+     "x": "**Vessel of Avarice card:** It’s uncertain what this rare card actually does, but having it does make rare cards cheaper by 1 dust.",
+     "p": 258
+    },
+    {
+     "t": "li",
+     "x": "**Sapphire Warrior Card (1 dust):** You can wager up to 3 rare cards on competitive matches if your opponent agrees.",
+     "p": 258
+    },
+    {
+     "t": "li",
+     "x": "**Verdant King Card (1 dust):** You can sell rare cards for 1 dust.",
+     "p": 258
+    },
+    {
+     "t": "li",
+     "x": "**Golden Maiden card:** You have a special, repeatable ambition clock you can attempt to fill out for free each downtime (6 segments). When you fill it up, get a rare card instead of gaining xp.",
+     "p": 258
+    }
+   ]
+  },
+  {
+   "name": "Shrine",
+   "page": 258,
+   "purchase": "3 dust",
+   "upgrade": "3 dust",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Shrine to the Titans, the slain precursors. Grants Divine Mercy. When characters would take their last wound and die, roll a d6. On a 2+, they ignore the wound instead and miraculously heal all wounds and hit points. Divine Mercy can only occur once for a character ever in their life time.",
+     "p": 258
+    },
+    {
+     "t": "h5",
+     "x": "Upgrades",
+     "p": 258
+    },
+    {
+     "t": "li",
+     "x": "**Commune:** Once a session, a single character can pray at the shrine and ask a yes/no question about a person, place, or object. The GM will answer with one of the following: Wheel (yes, positive), Stone (no, negative), or Chaos (mixed outcome).",
+     "p": 258
+    },
+    {
+     "t": "li",
+     "x": "**Absolution:** A broken character with 3 burdens can pray at the shrine during camp to recover from being broken. They must still take a break from the next expedition.",
+     "p": 258
+    },
+    {
+     "t": "li",
+     "x": "**Grace:** A fallen character (someone who took 4 wounds) can be granted grace during an interlude by burning **10 dust,** as long as they fell in the next year, even if they are dead, retired, corrupted, or gone in some way. They return from being fallen, recovering all wounds, effort, strain, and hp. However, the character is living on borrowed time as the dust is fortifying their body and cleansing their soul and must undergo a journey or expedition to make things permanent. The GM can set up an expedition or an ambition for this.",
+     "p": 258
+    }
+   ]
+  },
+  {
+   "name": "Spirit Idol",
+   "page": 259,
+   "purchase": "6 dust",
+   "upgrade": "3 dust",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "You can pray at this shrine to summon its etheric spirit - usually in the form of an animal, small creature, or fairy. The spirit is friendly to your group, and can be played two ways: either as **an NPC**, or as **a character** (for a player to control).",
+     "p": 259
+    },
+    {
+     "t": "p",
+     "x": "The spirit can only be summoned as a character if it’s controlled by someone who is not already playing a character, including the GM. Playing a spirit for a group is a good way for someone not familiar with role playing games, guesting for a session, or calling in remotely for a session to participate, since it is relatively simple.",
+     "p": 259
+    },
+    {
+     "t": "p",
+     "x": "As an NPC, the spirit has the following powers:",
+     "p": 259
+    },
+    {
+     "t": "li",
+     "x": "**Narrative:** The spirit has 2 effort, regains all of it when you camp, and can burn it to give someone **aid**. It doesn’t take strain and doesn’t take actions otherwise.",
+     "p": 259
+    },
+    {
+     "t": "li",
+     "x": "**Combat:** The spirit is not a unit in battle, but can be invoked any time by a character as an interrupt to aid someone, letting them roll twice on any d20 roll and choose either result. This ability works once per battle.",
+     "p": 259
+    },
+    {
+     "t": "p",
+     "x": "As a character, the spirit has the following powers:",
+     "p": 259
+    },
+    {
+     "t": "li",
+     "x": "**Narrative:** The spirit has 3 effort, 3 strain, and rolls 1 dice for all actions. It heals all effort and strain at camp. If the spirit takes maximum strain, it must disperse for a scene and can take no more action, then re-enters the next scene with 0 strain.",
+     "p": 259
+    },
+    {
+     "t": "li",
+     "x": "**Combat:** The spirit is a size 1 allied _summon_ lacking the _intangible_ trait with 10 hp, 10 defense, 0 armor, and 4 speed. It heals to full HP after each combat. It can take a standard move and the following actions:",
+     "p": 259
+    },
+    {
+     "t": "li",
+     "x": "**Spirit slash (1 action, attack, range 3)** _On hit:_ 1d6+1 damage. Miss: 1 damage",
+     "p": 259
+    },
+    {
+     "t": "li",
+     "x": "**Push (1 action):** An adjacent character is shoved 1 space",
+     "p": 259
+    },
+    {
+     "t": "li",
+     "x": "**Spirit blast (1 action):** A character in range 3 is _sealed_ or _weakened_ (spirit’s choice).",
+     "p": 259
+    },
+    {
+     "t": "li",
+     "x": "**Dash (1 action):** The spirit dashes 3 spaces",
+     "p": 259
+    },
+    {
+     "t": "p",
+     "x": "**If defeated in combat**, the spirit disperses and reappears in a space in range 3 from an ally at the start of the next round with half hp.",
+     "p": 259
+    },
+    {
+     "t": "h5",
+     "x": "Upgrades",
+     "p": 259
+    },
+    {
+     "t": "li",
+     "x": "**Empowered spirit:** The spirit gains +1 effort and its combat ability as an NPC can be used twice a battle instead",
+     "p": 259
+    },
+    {
+     "t": "li",
+     "x": "**Great spirit:** As character the spirit can choose to become Size 2 when it starts battle. If so, its speed is reduced to 2, but it also gains +6 hp, becomes Sturdy, and deals 1d8 damage with its attack instead of 1d6. It can also reduce or enlarge itself as a 1 action ability during combat.",
+     "p": 259
+    },
+    {
+     "t": "li",
+     "x": "**Spirit vengeance:** As a character, the spirit can do each of the following once a session: take a superpowered action, or deal 2d damage with its spirit slash attack instead of 1d",
+     "p": 259
+    }
+   ]
+  },
+  {
+   "name": "Survival Gear",
+   "page": 259,
+   "purchase": "6 dust",
+   "upgrade": "6 dust",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Knives, tanning racks, cooking spits, climbing gear, and supplies for wilderness survival.",
+     "p": 259
+    },
+    {
+     "t": "p",
+     "x": "Every character can add +1 to their traverse or sense ratings, up to a maximum of 4.",
+     "p": 259
+    },
+    {
+     "t": "h5",
+     "x": "Upgrades",
+     "p": 259
+    },
+    {
+     "t": "li",
+     "x": "**Survival Kit (3 dust)**: Add good cloak, waterproof clothing, extra rations, sturdy tent, tanning racks, quality tools to _loose gear_.",
+     "p": 259
+    },
+    {
+     "t": "li",
+     "x": "**Rangers:** Start the first combat of any expedition with 4 vigor",
+     "p": 259
+    },
+    {
+     "t": "li",
+     "x": "**Toughened:** Also gain this benefit after you camp.",
+     "p": 259
+    },
+    {
+     "t": "li",
+     "x": "**Footwork:** On the first turn of combat only, all characters can move diagonally",
+     "p": 259
+    },
+    {
+     "t": "li",
+     "x": "**Advanced Footwork:** On the first turn of combat only, characters can dash as a free action",
+     "p": 260
+    }
+   ]
+  },
+  {
+   "name": "Thieves’ Gear",
+   "page": 260,
+   "purchase": "6 dust",
+   "upgrade": "3 dust",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Lockpicks, cloaks, keys, sacks for carrying loot, and magitech devices for spying or listening.",
+     "p": 260
+    },
+    {
+     "t": "p",
+     "x": "Every character can add +1 to their sneak or excel ratings, up to a maximum of 4",
+     "p": 260
+    },
+    {
+     "t": "h5",
+     "x": "Upgrades",
+     "p": 260
+    },
+    {
+     "t": "li",
+     "x": "**Thief kit:** Add pouch of chalk, lock pick, crowbar, extra rope, ball bearings to _loose gear_ for all characters.",
+     "p": 260
+    },
+    {
+     "t": "li",
+     "x": "**Skeleton Key:** 1/session you can make any action roll to open, unlock, or activate a device or door _superpowered_ in effect.",
+     "p": 260
+    },
+    {
+     "t": "li",
+     "x": "**Shadow cloaks:** For the first combat after you embark on an expedition, start with _stealth_.",
+     "p": 260
+    },
+    {
+     "t": "li",
+     "x": "**Whisper cloaks:** Also gain this benefit after you camp.",
+     "p": 260
+    }
+   ]
+  }
+ ]
+}

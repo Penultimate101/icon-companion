@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { state, party, partyMembers, campNow, startExpedition, startInterlude, endSession, bondOf, jobOf, classOf, maxEffort, maxStrain, maxHp } from '../lib/store.js'
 import { XP_TRIGGERS } from '../data/rules.js'
+import { FIXTURES, fixtureByName } from '../lib/relics.js'
 
 const members = computed(() => partyMembers())
 const others = computed(() => state.characters.filter((c) => !party.members.includes(c.id)))
@@ -161,15 +162,18 @@ const time = (t) => new Date(t).toLocaleString([], { weekday: 'short', hour: '2-
       <div class="card section-card">
         <h2>Camp fixtures</h2>
         <div v-for="(f, i) in party.fixtures" :key="i" class="row gap small trait">
-          <b>{{ f.name }}</b><span class="grow muted">{{ f.notes }}</span>
+          <b>{{ f.name }}</b>
+          <router-link v-if="fixtureByName(f.name)" :to="'/compendium/fixtures'" class="small">book text</router-link>
+          <span class="grow muted">{{ f.notes }}</span>
           <button class="tiny ghost danger" @click="party.fixtures.splice(i, 1)">Remove</button>
         </div>
         <div class="row gap wrap small">
-          <input v-model="newFixture.name" placeholder="Fixture" />
-          <input v-model="newFixture.notes" class="grow" placeholder="What it does, upgrades" @keyup.enter="addFixture" />
+          <input v-model="newFixture.name" list="fixture-names" placeholder="Fixture" />
+          <datalist id="fixture-names"><option v-for="x in FIXTURES" :key="x.name" :value="x.name">{{ x.purchase }}</option></datalist>
+          <input v-model="newFixture.notes" class="grow" placeholder="Upgrades taken, notes" @keyup.enter="addFixture" />
           <button class="small" @click="addFixture">Add</button>
         </div>
-        <p class="small muted">Start with one; buy more with dust during an interlude (p254). The book's fixtures are written for Arden Eld, so your GM may use their own list.</p>
+        <p class="small muted">Start with one; buy more with dust during an interlude (p254). Pick from the book's list or write your own. Every fixture is in the <router-link to="/compendium/fixtures">Compendium</router-link>.</p>
       </div>
 
       <div v-if="party.log.length" class="card section-card">

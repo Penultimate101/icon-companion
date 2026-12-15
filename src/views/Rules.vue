@@ -2,10 +2,8 @@
 import { computed, nextTick, ref, watch, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import RULEBOOK from '../data/rulebook.json'
-import RichText from '../components/RichText.vue'
-import { LEVELS } from '../lib/advance.js'
+import RuleBlocks from '../components/RuleBlocks.vue'
 import { norm } from '../lib/data.js'
-import { richParts, firstMentions } from '../lib/rich.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -14,15 +12,7 @@ const chapter = computed(() => RULEBOOK.find((c) => c.id === chapterId.value))
 const index = computed(() => RULEBOOK.findIndex((c) => c.id === chapterId.value))
 const prevCh = computed(() => RULEBOOK[index.value - 1])
 const nextCh = computed(() => RULEBOOK[index.value + 1])
-const ROMAN = ['', 'I', 'II', 'III']
 
-// Highlight each keyword once per section (Heinrich, 15 Dec 2026): allow[si][bi]
-// is the set of keywords whose first mention in section si falls in block bi.
-const allow = computed(() =>
-  chapter.value.sections.map((s) =>
-    firstMentions(s.blocks.map((b) => (b.t === 'p' || b.t === 'li' ? richParts(b.x).map((p) => p.t) : []))),
-  ),
-)
 
 // Search across the whole rulebook.
 const q = ref('')
@@ -89,24 +79,7 @@ onMounted(scrollToQuery)
         <h1>{{ chapter.title }}</h1>
         <section v-for="(s, si) in chapter.sections" :id="'rs-' + s.id" :key="s.id" class="rb-section">
           <h2 v-if="si > 0 || s.title !== chapter.title">{{ s.title }}</h2>
-          <template v-for="(b, bi) in s.blocks" :key="bi">
-            <h3 v-if="b.t === 'h3'">{{ b.x }}</h3>
-            <h4 v-else-if="b.t === 'h4'">{{ b.x }}</h4>
-            <h5 v-else-if="b.t === 'h5'">{{ b.x }}</h5>
-            <div v-else-if="b.t === 'li'" class="rb-li" :class="{ num: /^\d+\./.test(b.x) }"><RichText :text="b.x" :allow="allow[si][bi]" /></div>
-            <table v-else-if="b.t === 'table'" class="tbl rb-table">
-              <tr v-for="(r, ri) in b.rows" :key="ri">
-                <component :is="ri === 0 ? 'th' : 'td'" v-for="(cell, ci) in r" :key="ci">{{ cell }}</component>
-              </tr>
-            </table>
-            <table v-else-if="b.t === 'levels'" class="tbl rb-table">
-              <tr><th>Level</th><th>Chapter</th><th>Tactical</th><th>Narrative</th><th>Total ap</th></tr>
-              <tr v-for="l in LEVELS" :key="l.level">
-                <td>{{ l.level }}</td><td>{{ ROMAN[l.chapter] }}</td><td>{{ l.combat }}</td><td>{{ l.narrativeText }}</td><td>{{ l.ap }}</td>
-              </tr>
-            </table>
-            <p v-else><RichText :text="b.x" :allow="allow[si][bi]" /></p>
-          </template>
+          <RuleBlocks :blocks="s.blocks" />
         </section>
         <div v-if="chapterId === 'creation'" class="note small">
           The twelve bonds, with their powers and kits, are in the

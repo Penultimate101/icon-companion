@@ -15,12 +15,18 @@ CHAPTERS = [
     ('tactical', 'Tactical combat', 'Book of Battle', range(81, 110)),
     ('jobs', 'Jobs, relics and advancement', 'Book of Battle', range(112, 116)),
     ('adventure', 'Game flow, advancement and rewards', 'Book of Adventure', range(238, 245)),
-    ('relics', 'Relics', 'Book of Adventure', range(245, 253)),
     ('camp', 'The camp', 'Book of Adventure', range(253, 261)),
     ('custom', 'Custom expedition rules', 'Book of Adventure (mostly for the GM)', range(261, 287)),
 ]
 # Pages whose tables do not survive extraction: (page, first block text to keep up to) -> replace rest with the level table.
 LEVEL_TABLE_PAGES = {47, 115, 241}
+
+# Collections live in the Compendium, not on the Rules page (Heinrich, 15 Dec 2026).
+COLLECTIONS = {
+    'Camp Fixtures': ('Every camp fixture, with its cost and upgrades, is in the Compendium.', '/compendium/fixtures', 'Camp fixtures'),
+    'General Dungeon Trophies': ('The general dungeon trophies are in the Compendium.', '/compendium/trophies', 'Trophies'),
+}
+KEEP_COLLECTIONS = False
 
 ADV_LIST = [
     'Characters level from level 0 to level 1 after the first session.',
@@ -107,6 +113,7 @@ def build(pdf_path):
             blocks.extend(split_lists(b))
         # Level tables
         if cid == 'jobs':
+            blocks.append({'type': 'see', 'text': 'The full list of relics is in the Compendium.', 'to': '/compendium/relics', 'label': 'Relics', 'page': 114})
             blocks.append({'type': 'h4', 'text': 'Tactical combat advancement', 'page': 115})
             blocks.append({'type': 'levels', 'text': '', 'page': 115})
         if cid == 'creation':
@@ -132,9 +139,19 @@ def build(pdf_path):
             if b['type'] in ('h3', 'h4') and b['text'].isupper():
                 b['text'] = b['text'].title()
             nb = {'t': b['type'], 'x': b['text'], 'p': b['page']}
+            if b.get('to'): nb['to'], nb['label'] = b['to'], b['label']
             if b.get('rows'): nb['rows'] = b['rows']
             cur['blocks'].append(nb)
         sections.append(cur)
+        if not KEEP_COLLECTIONS:
+            kept = []
+            for s in sections:
+                if s['title'] in COLLECTIONS:
+                    text, to, label = COLLECTIONS[s['title']]
+                    (kept[-1] if kept else s)['blocks'].append({'t': 'see', 'x': text, 'to': to, 'label': label, 'p': s['blocks'][0]['p'] if s['blocks'] else 0})
+                    continue
+                kept.append(s)
+            sections = kept
         for i, s in enumerate(sections):
             s['id'] = f'{cid}-{i}'
         chapters.append({'id': cid, 'title': title, 'book': book, 'pages': [pages.start, pages.stop - 1], 'sections': sections})

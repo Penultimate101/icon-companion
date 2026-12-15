@@ -5,6 +5,8 @@ import AbilityCard from '../components/AbilityCard.vue'
 import { BONDS, JOBS, CLASSES, powerSummary, firstSentence } from '../lib/data.js'
 import { getCharacter, actionRatings, bondOf, touch } from '../lib/store.js'
 import { ACTIONS } from '../data/rules.js'
+import RichText from '../components/RichText.vue'
+import { RELICS, RELIC_COLOURS, RANKS, DUST_FOR_NEXT, relicByName, colourOf } from '../lib/relics.js'
 import {
   LEVELS, ADVANCE_RULES, chapterOf, ownedJobs, activeJobName, apTotal, apSpent, masteryTotal, masterySpent,
   jobSlots, powersAllowed, powersHeld, actionImprovesAllowed, actionImprovesSpent, learnable, loadoutCheck,
@@ -116,9 +118,19 @@ function toggleLoadout(name) {
 }
 const relicSlots = computed(() => {
   const n = LEVELS.filter((l) => l.relic && l.level <= c.value.level).length
-  while (c.value.relics.length < n) c.value.relics.push({ name: '', notes: '' })
+  while (c.value.relics.length < n) c.value.relics.push({ name: '', notes: '', rank: 1, dust: 0 })
   return c.value.relics.slice(0, n)
 })
+const peekRelic = ref(null) // relic name shown in the panel
+const relicsByColour = RELIC_COLOURS.map((c) => ({ ...c, relics: RELICS.filter((r) => r.colour === c.key) }))
+const takenRelics = computed(() => c.value.relics.map((r) => r.name).filter(Boolean))
+function infuse(r) {
+  const need = DUST_FOR_NEXT[r.rank]
+  if (!need) return
+  r.dust = (r.dust || 0) + 1
+  if (r.dust >= need) { r.rank += 1; r.dust = 0 }
+}
+const shownRelic = computed(() => relicByName(peekRelic.value))
 const peekAbility = computed(() => (peek.value ? abilityByName(peek.value) : null))
 </script>
 
@@ -313,15 +325,40 @@ const peekAbility = computed(() => (peek.value ? abilityByName(peek.value) : nul
         <!-- RELICS -->
         <div v-if="c.level >= 2" class="card section-card" @mouseenter="peekTopic = 'relics'; peek = null">
           <h2>Relics</h2>
-          <div v-for="(r, i) in relicSlots" :key="i" class="row gap" style="margin-bottom: 0.3rem">
-            <input v-model="r.name" placeholder="Relic name" />
-            <input v-model="r.notes" class="grow" placeholder="Rank, dust infused, notes" />
+          <div v-for="(r, i) in relicSlots" :key="i" class="relic-slot" :style="{ '--cc': colourOf(relicByName(r.name)?.colour) }" @mouseenter="peekRelic = r.name || null">
+            <div class="row gap wrap">
+              <select v-model="r.name" class="grow" :aria-label="'Relic ' + (i + 1)" @change="peekRelic = r.name; r.rank = 1; r.dust = 0">
+                <option value="">Choose a relic</option>
+                <option v-if="r.name && !relicByName(r.name)" :value="r.name">{{ r.name }} (your own)</option>
+                <optgroup v-for="g in relicsByColour" :key="g.key" :label="g.label">
+                  <option v-for="x in g.relics" :key="x.name" :value="x.name" :disabled="takenRelics.includes(x.name) && x.name !== r.name">{{ x.name }}</option>
+                </optgroup>
+              </select>
+              <label class="inline small">Level
+                <select v-model.number="r.rank"><option v-for="k in RANKS" :key="k.value" :value="k.value">{{ k.label }}</option></select>
+              </label>
+              <label v-if="r.rank < 4" class="inline small">Dust
+                <input v-model.number="r.dust" type="number" min="0" :max="DUST_FOR_NEXT[r.rank]" class="num tiny-num" />
+                <span class="muted">/ {{ DUST_FOR_NEXT[r.rank] }}</span>
+              </label>
+              <button v-if="r.name && r.rank < 4" class="small ghost" title="Infuse 1 dust; the relic levels up when it reaches the cost" @click="infuse(r)">+1 dust</button>
+            </div>
+            <input v-model="r.notes" class="full small" placeholder="What it is: the gear it lives in, how it looks" />
           </div>
+          <p class="small muted">Read every relic in the <router-link to="/compendium/relics">Compendium</router-link>.</p>
         </div>
       </section>
 
-      <aside v-sticky-fit="peekAbility?.ability.name" class="panel">
-        <template v-if="peekAbility">
+      <aside v-sticky-fit="(peekTopic === 'relics' && shownRelic?.name) || peekAbility?.ability.name" class="panel">
+        <template v-if="peekTopic === 'relics' && shownRelic">
+          <h3 :style="{ '--cc': colourOf(shownRelic.colour) }" data-cc>{{ shownRelic.name }}</h3>
+          <p class="small muted"><i>{{ shownRelic.look }}</i> · p{{ shownRelic.page }}</p>
+          <div v-for="(t, i) in shownRelic.tiers" :key="i" class="relic-tier"><span class="relic-rank">{{ ['I', 'II', 'III'][i] }}</span><RichText :text="t" /></div>
+          <div class="relic-tier aspected"><span class="relic-rank">Aspected</span><RichText :text="shownRelic.aspected" /></div>
+          <p class="small muted"><b>Aspect quest:</b> <RichText :text="shownRelic.quest" /></p>
+          <p class="small">{{ ADVANCE_RULES.relics }}</p>
+        </template>
+        <template v-else-if="peekAbility">
           <h3>{{ peekAbility.ability.name }}</h3>
           <p class="small muted">{{ peekAbility.job.name }} · chapter {{ ['', 'I', 'II', 'III'][peekAbility.ability.chapter] }}</p>
           <AbilityCard :ability="peekAbility.ability" :job="peekAbility.job" :color="classColor(peekAbility.job.class)" :open="true" :key="peekAbility.ability.name" />

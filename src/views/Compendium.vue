@@ -7,6 +7,9 @@ import AbilityCard from '../components/AbilityCard.vue'
 import { BONDS, JOBS, CLASSES, powerSummary, firstSentence, jobItemSummary } from '../lib/data.js'
 import { allKeywords } from '../lib/keywords.js'
 import { BOND_MODERN } from '../data/rules.js'
+import RichText from '../components/RichText.vue'
+import RuleBlocks from '../components/RuleBlocks.vue'
+import { RELICS, RELIC_RULES, RELIC_COLOURS, colourOf, FIXTURES, FIXTURE_INTRO, TROPHIES } from '../lib/relics.js'
 
 const props = defineProps({ tab: String, item: String })
 const router = useRouter()
@@ -14,6 +17,9 @@ const TABS = [
   { key: 'bonds', label: 'Bonds' },
   { key: 'jobs', label: 'Classes and jobs' },
   { key: 'abilities', label: 'All abilities' },
+  { key: 'relics', label: 'Relics' },
+  { key: 'fixtures', label: 'Camp fixtures' },
+  { key: 'trophies', label: 'Trophies' },
   { key: 'keywords', label: 'Keywords' },
 ]
 const tab = computed(() => (TABS.some((t) => t.key === props.tab) ? props.tab : 'bonds'))
@@ -42,6 +48,18 @@ const abilityList = computed(() => {
 const keywordList = computed(() =>
   allKeywords().filter((k) => !q.value || norm(k.term + ' ' + (k.plain || '') + ' ' + (k.book || '')).includes(norm(q.value))),
 )
+const colourFilter = ref('')
+const relicList = computed(() =>
+  RELICS.filter(
+    (r) =>
+      (!colourFilter.value || r.colour === colourFilter.value) &&
+      (!q.value || norm([r.name, r.look, ...r.tiers, r.aspected, r.quest].join(' ')).includes(norm(q.value))),
+  ),
+)
+const fixtureList = computed(() =>
+  FIXTURES.filter((f) => !q.value || norm(f.name + ' ' + f.blocks.map((b) => b.x || '').join(' ')).includes(norm(q.value))),
+)
+const trophyList = computed(() => TROPHIES.filter((t) => !q.value || norm(t.name + ' ' + t.text).includes(norm(q.value))))
 function open(t, item) {
   router.push(`/compendium/${t}/${encodeURIComponent(item || '')}`)
 }
@@ -162,6 +180,65 @@ function open(t, item) {
       <div class="small muted">{{ j.name }}</div>
       <AbilityCard :ability="a" :job="j" :color="colorOf(j.class)" />
     </div>
+  </template>
+
+  <!-- RELICS -->
+  <template v-if="tab === 'relics'">
+    <details class="card rules-intro">
+      <summary>How relics work <span class="small muted">p113-114, p242, p245</span></summary>
+      <RuleBlocks :blocks="RELIC_RULES" />
+    </details>
+    <div class="row gap wrap filters">
+      <input v-model="q" placeholder="Search relics, e.g. shove, stealth, cure" class="grow" />
+      <select v-model="colourFilter">
+        <option value="">All colours</option>
+        <option v-for="c in RELIC_COLOURS" :key="c.key" :value="c.key">{{ c.label }}</option>
+      </select>
+    </div>
+    <p class="small muted">{{ relicList.length }} relics</p>
+    <div class="relic-grid">
+      <article v-for="r in relicList" :id="'relic-' + r.name" :key="r.name" class="card relic" :style="{ '--cc': colourOf(r.colour) }">
+        <header class="relic-head">
+          <h3 data-cc>{{ r.name }}</h3>
+          <span class="small muted">{{ RELIC_COLOURS.find((c) => c.key === r.colour).label }} · p{{ r.page }}</span>
+        </header>
+        <p class="small muted relic-look">{{ r.look }}</p>
+        <div v-for="(t, i) in r.tiers" :key="i" class="relic-tier"><span class="relic-rank">{{ ['I', 'II', 'III'][i] }}</span><RichText :text="t" /></div>
+        <div v-if="r.aspected" class="relic-tier aspected"><span class="relic-rank">Aspected</span><RichText :text="r.aspected" /></div>
+        <p v-if="r.quest" class="small relic-quest"><b>Aspect quest:</b> <RichText :text="r.quest" /></p>
+      </article>
+    </div>
+  </template>
+
+  <!-- CAMP FIXTURES -->
+  <template v-if="tab === 'fixtures'">
+    <details class="card rules-intro">
+      <summary>How fixtures work <span class="small muted">p253-254</span></summary>
+      <RuleBlocks :blocks="FIXTURE_INTRO" />
+    </details>
+    <input v-model="q" placeholder="Search fixtures, e.g. flask, cooking, dust" class="full" />
+    <article v-for="f in fixtureList" :key="f.name" class="card fixture">
+      <header class="relic-head">
+        <h3>{{ f.name }}</h3>
+        <span class="small muted">Purchase {{ f.purchase }} · upgrade {{ f.upgrade }} · p{{ f.page }}</span>
+      </header>
+      <RuleBlocks :blocks="f.blocks" />
+    </article>
+  </template>
+
+  <!-- TROPHIES -->
+  <template v-if="tab === 'trophies'">
+    <p class="small muted">
+      General dungeon trophies (p243-244). A character can hold three trophies at once; each lasts for its listed uses.
+      The trophy rules are on the <router-link to="/rules/adventure">Rules page</router-link>.
+    </p>
+    <input v-model="q" placeholder="Search trophies" class="full" />
+    <table class="tbl rb-table stack">
+      <thead><tr><th>d20</th><th>Trophy</th><th>Effect</th><th>Uses</th></tr></thead>
+      <tbody>
+        <tr v-for="t in trophyList" :key="t.roll"><td>{{ t.roll }}</td><td><b>{{ t.name }}</b></td><td>{{ t.text }}</td><td>{{ t.uses }}</td></tr>
+      </tbody>
+    </table>
   </template>
 
   <!-- KEYWORDS -->

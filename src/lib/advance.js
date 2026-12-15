@@ -26,7 +26,7 @@ export const ADVANCE_RULES = {
   chapter: 'New abilities must come from your current chapter or lower: chapter I is levels 0 to 4, chapter II is 5 to 8, chapter III is 9 to 12 (p113).',
   loadout: 'You take at most 6 abilities on an expedition, and at least half must match your primary job’s class. Only your primary job’s class and job traits and limit break apply (p112-113).',
   jobs: 'At levels 4 and 8 you either take another job (+2 ap) or stay focused (+1 mastery point). Any job from any class is allowed (p113).',
-  relics: 'Relics come at levels 2, 6 and 9 and grow as you infuse dust into them. The relic list is not in this app yet; note yours on the sheet.',
+  relics: 'Relics come at levels 2, 6 and 9. They start at level I; infusing 6 dust unlocks each of II and III, and 12 dust or an aspect quest aspects a level III relic. Finishing a tactical combat infuses 1 dust into a relic of your choice (p113-114, p245).',
   actions: 'Action ratings run from 0 to 4. None can go above 3 at level 0, and only one action can ever reach 4 (p47).',
   refocus: 'At level 1 or higher, during an interlude, you can refocus: refund all ap and masteries, re-pick jobs, then spend again. It costs 8 dust, or 4 if your jobs stay the same (p113).',
 }
@@ -50,6 +50,10 @@ export function migrate(c) {
   if (!c.loadout) c.loadout = []
   if (!c.activeJob) c.activeJob = null
   if (!c.relics) c.relics = []
+  for (const r of c.relics) {
+    if (r.rank == null) r.rank = 1
+    if (r.dust == null) r.dust = 0
+  }
   if (c.dust == null) c.dust = 0
   c.track = Object.assign(
     { effort: 0, strain: 0, burdens: [], hp: null, vigor: 0, wounds: 0, resolve: 0, statuses: [], effects: [], stance: null, vigilance: 0, blessings: 0, combo: false, powerDice: [], marks: '' },

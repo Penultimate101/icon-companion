@@ -1,0 +1,124 @@
+{
+ "trophies": [
+  {
+   "roll": 1,
+   "name": "Frost enchantment",
+   "text": "Use this enchantment at the start of combat to wreathe your weapon in shimmering frost. Any time you attack a character this combat, you create difficult terrain under them.",
+   "uses": "3 combats"
+  },
+  {
+   "roll": 2,
+   "name": "Flame enchantment",
+   "text": "Your attacks this combat gain exceed: release a burst 1 (target) explosion, dealing 3 damage to all characters inside",
+   "uses": "3 combats"
+  },
+  {
+   "roll": 3,
+   "name": "Lightning enchantment",
+   "text": "Your attacks this combat deal 1 piercing damage to any foe damaged after they resolve",
+   "uses": "3 combats"
+  },
+  {
+   "roll": 4,
+   "name": "Poison enchantment",
+   "text": "Your attacks this combat gain pierce",
+   "uses": "3 combat"
+  },
+  {
+   "roll": 5,
+   "name": "Gnarled horn",
+   "text": "You can blow this horn as a free action ability to allow all allies to rush 3",
+   "uses": "5"
+  },
+  {
+   "roll": 6,
+   "name": "Displacement Cloak",
+   "text": "Wrap this cloak around you and blink in and out of existence. This expedition, you may make your standard move as a 4 space teleport",
+   "uses": "2 expeditions"
+  },
+  {
+   "roll": 7,
+   "name": "Boots of Speed",
+   "text": "Use these sleek boots to take the dash action as a free action",
+   "uses": "6"
+  },
+  {
+   "roll": 8,
+   "name": "Valkyrie’s Mantle",
+   "text": "This expedition, you may fly with any of your movement",
+   "uses": "1 expedition"
+  },
+  {
+   "roll": 9,
+   "name": "Crystal Skull",
+   "text": "Crush the skull as 1 action ability. A foe in range 6 must save or sacrifice 50% of its max hp, or 25% of its max hp on a successful save. If this reduces it to 1 hp, it is also stunned. Has no effect on legends.",
+   "uses": "1"
+  },
+  {
+   "roll": 10,
+   "name": "Whisper Cloak",
+   "text": "Pull this cloak over you at the start of combat to gain dodge, evasion, and stealth+ for the first round.",
+   "uses": "5"
+  },
+  {
+   "roll": 11,
+   "name": "Stave of Flame",
+   "text": "Point this stave at a space on the ground in range 6 as an action to release a spark of flame as a medium blast area effect, inflicting 4 damage to characters within.",
+   "uses": "5"
+  },
+  {
+   "roll": 12,
+   "name": "Helm of the Ram",
+   "text": "Use this heavy, horned helm as a free action to shove an adjacent character 2 spaces, then rush 2",
+   "uses": "3"
+  },
+  {
+   "roll": 13,
+   "name": "Phase Shard",
+   "text": "As a 1 action ability, remove yourself from the battlefield, then return in any free space",
+   "uses": "3"
+  },
+  {
+   "roll": 14,
+   "name": "Gangariant’s Stave",
+   "text": "As a 2 action ability, force a foe in range 3 to save. On a failed save, they take 10 damage and are stunned and have a pit created under them. On a successful save, they are shoved 5.",
+   "uses": "6"
+  },
+  {
+   "roll": 15,
+   "name": "Broken Key to Numenea",
+   "text": "Use this key as a free action ability to travel briefly to the Titan City of Numenea, removing yourself from the battlefield and ending your turn. You return at the start of your next turn, in free space in range 3 from your original location.",
+   "uses": "1"
+  },
+  {
+   "roll": 16,
+   "name": "Jotunn Mead",
+   "text": "Drink this potent mead as a 1 action ability to gain 15 vigor. This vigor could put you over the maximum. However, at the start of your next turn, you are stunned.",
+   "uses": "2"
+  },
+  {
+   "roll": 17,
+   "name": "Axe of Mork",
+   "text": "Swing this axe at an adjacent foe at 8 hp or lower as a 1 action ability to instant defeat them.",
+   "uses": "2"
+  },
+  {
+   "roll": 18,
+   "name": "Warding Armor",
+   "text": "Start every combat this expedition with defiance and 5 vigor.",
+   "uses": "1 expedition"
+  },
+  {
+   "roll": 19,
+   "name": "Tears of the Weeper",
+   "text": "Feed this silky black liquid to any character at 4 wounds and fallen. During combat, this is a 1 action ability, after combat this can take place in narrative play. That character can return from being defeated if in combat, and recovers 2 wounds. They are no longer fallen. However, their soul aether begins to slowly drain away from them over the coming weeks, to a dark temple below the earth. Without intervention, they will become a soulless husk.",
+   "uses": "1"
+  },
+  {
+   "roll": 20,
+   "name": "Fragment of the Ur- Spell",
+   "text": "Spend 2 actions to read this fragment of terrifying Ur-magic and inflict 999 divine damage to a foe anywhere on the battlefield. Legends must save or take 25% of their maximum hp as divine damage instead, or 13 divine on a successful save.",
+   "uses": "1"
+  }
+ ]
+}

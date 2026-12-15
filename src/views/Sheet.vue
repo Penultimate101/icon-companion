@@ -2,6 +2,8 @@
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import KText from '../components/KText.vue'
+import RichText from '../components/RichText.vue'
+import { RANKS, DUST_FOR_NEXT, relicByName, colourOf, unlocked } from '../lib/relics.js'
 import KwDef from '../components/KwDef.vue'
 import AbilityCard from '../components/AbilityCard.vue'
 import { powerSummary, firstSentence, jobItemSummary } from '../lib/data.js'
@@ -382,7 +384,14 @@ function printSheet() {
           </template>
           <template v-if="c.relics?.some((r) => r.name)">
             <h4>Relics</h4>
-            <ul class="small"><li v-for="r in c.relics.filter((x) => x.name)" :key="r.name"><b>{{ r.name }}</b> {{ r.notes }}</li></ul>
+            <div v-for="r in c.relics.filter((x) => x.name)" :key="r.name" class="relic-on-sheet" :style="{ '--cc': colourOf(relicByName(r.name)?.colour) }">
+              <div class="small">
+                <b data-cc>{{ r.name }}</b>
+                <span class="muted"> · {{ RANKS.find((k) => k.value === (r.rank || 1)).label }}<template v-if="(r.rank || 1) < 4 && r.dust"> · {{ r.dust }}/{{ DUST_FOR_NEXT[r.rank || 1] }} dust</template></span>
+                <span v-if="r.notes" class="muted"> · {{ r.notes }}</span>
+              </div>
+              <div v-for="t in unlocked(relicByName(r.name), r.rank || 1)" :key="t.label" class="relic-tier"><span class="relic-rank">{{ t.label }}</span><RichText :text="t.text" /></div>
+            </div>
           </template>
         </section>
       </div>

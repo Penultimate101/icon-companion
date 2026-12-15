@@ -413,3 +413,24 @@ button.bad { background: var(--hard); color: var(--on-accent); border-color: var
 .rb-pager { margin: 2rem 0 1rem; }
 @media (max-width: 860px) { .rulebook { grid-template-columns: 1fr; } .rb-toc { position: static; max-height: none; } }
 .rb-li.num { padding-left: 0.4em; } .rb-li.num::before { content: none; }
+.rb-see {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+  margin: 0.8rem 0; padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: var(--radius); background: var(--card); color: var(--text); text-decoration: none;
+}
+.rb-see:hover { border-color: var(--accent); }
+.rb-see-go { font-weight: 700; color: var(--accent); white-space: nowrap; }
+.rules-intro { margin-bottom: 0.8rem; }
+.rules-intro > summary { cursor: pointer; font-weight: 700; }
+.relic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0.8rem; }
+.relic { border-top: 4px solid var(--cc); margin: 0; }
+.relic-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+.relic-head h3 { margin: 0; }
+.relic-look { font-style: italic; margin: 0.2rem 0 0.5rem; }
+.relic-tier { display: grid; grid-template-columns: 4.6rem 1fr; gap: 0.5rem; padding: 0.3rem 0; border-top: 1px solid var(--border); font-size: 0.92rem; }
+.relic-rank { font-weight: 700; color: color-mix(in srgb, var(--cc, var(--accent)) 70%, var(--text)); }
+.relic-tier.aspected .relic-rank { font-style: italic; }
+.relic-quest { margin: 0.4rem 0 0; color: var(--muted); }
+.fixture { margin-bottom: 0.8rem; }
+.relic-slot { padding: 0.5rem 0 0.5rem 0.6rem; border-left: 4px solid var(--cc, var(--border)); margin-bottom: 0.5rem; display: grid; gap: 0.35rem; }
+.relic-on-sheet { border-left: 3px solid var(--cc, var(--border)); padding-left: 0.6rem; margin-bottom: 0.6rem; }

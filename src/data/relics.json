@@ -1,0 +1,574 @@
+{
+ "rules": [
+  {
+   "t": "p",
+   "x": "Relics are objects of power that slowly take on aspects of legendary heroes, becoming magical or famous weapons simply by being around you. A relic could be something you retrieved on your adventures or something you have always had that slowly awakens to power."
+  },
+  {
+   "t": "li",
+   "x": "Relics start with 1 level and take 6 dust each to unlock levels II and III."
+  },
+  {
+   "t": "li",
+   "x": "Infuse 1 dust into a relic of your choice when you complete a tactical combat."
+  },
+  {
+   "t": "li",
+   "x": "Characters gain a relic at level 2, 6, and 9."
+  },
+  {
+   "t": "li",
+   "x": "Once a Relic is level 3, it can be Aspected by either infusing 12 dust or completing a legendary task. These tasks are suggestions and can be adjusted by the GM to fit your game."
+  },
+  {
+   "t": "li",
+   "x": "Once at least one character has completed an aspect quest for a relic, other characters can aspect a relic for 4 dust."
+  },
+  {
+   "t": "p",
+   "x": "**Relic colors** are thematic and any job can take any color of relic."
+  },
+  {
+   "t": "h4",
+   "x": "Invoking relics"
+  },
+  {
+   "t": "p",
+   "x": "In combat, some relics have abilities that can be **invoked** for a powerful effect. Invokes have three types:"
+  },
+  {
+   "t": "li",
+   "x": "**Attack Invoke:** When you make an attack, if the die used for the attack roll is a certain number or higher, you can invoke the relic’s power against your attack target. This only counts the d20, and not the total attack roll. For example, in an **(Attack, 15+)** invoke, you could invoke the relic’s power when you make any attack roll and the die is 15 or higher. This Invoke happens after the attack roll, but before damage and effects are applied. With attacks that don’t have a roll, such as an auto-hit attack, roll 1d20 anyway to check."
+  },
+  {
+   "t": "li",
+   "x": "**Gambit Invoke:** An invoke that can be triggered under the listed conditions, but only once per combat. For example, an invoke that says ‘gambit: your next attack is a critical hit on hit’ works automatically, but can’t be used again even if that attack misses. Gambits are usually always _effects_ or _free actions_"
+  },
+  {
+   "t": "li",
+   "x": "**Round Invoke:** Automatically, at a certain round of combat or later. These effects are always active. For example **(Round 5+)** relics have effects that are always active at round 5 or later."
+  }
+ ],
+ "relics": [
+  {
+   "name": "Ape God",
+   "page": 245,
+   "colour": "red",
+   "look": "This gauntlet or weapon is oversized, studded with metal, and incredibly heavy.",
+   "tiers": [
+    "**Invoke (Attack, 17+) -** _Stun_ your attack target.",
+    "Become _immune_ to stun",
+    "When you _stun_ a foe, you can also stun another foe within 2 spaces of that character."
+   ],
+   "aspected": "If your Invoke goes off, your attack also deals bonus damage, shoves all foes adjacent to your target 1, and you may shove yourself 2 in any direction after it resolves.",
+   "quest": "Climb the highest peak in Arden Eld"
+  },
+  {
+   "name": "Crimson King",
+   "page": 245,
+   "colour": "red",
+   "look": "A blood red gem, similar to an Elixir Stone, is set into this weapon or armor.",
+   "tiers": [
+    "When you’re at 25% hp or lower, you may reduce _all sacrifice_ costs to _sacrifice 2_ if higher _,_ even those based on % of your hp.",
+    "When you’d take any wound, roll a d6. On a 6, ignore the wound. If you’d already roll a d6 to ignore a wound, instead improve that roll by 1, to a minimum of 2+.",
+    "**Gambit:** _Free Action: Sacrifice 4,_ then deal 4 damage to a foe in range 4"
+   ],
+   "aspected": "Crimson King I reduces costs to _sacrifice 1_",
+   "quest": "Quench your relic in the abyssal blood of a powerful demon"
+  },
+  {
+   "name": "Erys",
+   "page": 245,
+   "colour": "red",
+   "look": "This helm, mantle, or pauldron is crowned with horns, spines, or a mantle of thick goat-like fur.",
+   "tiers": [
+    "**Invoke (Attack, 11+):** You may shove your target 1.",
+    "When you are shoved, you can choose to reduce the shove distance by 1",
+    "While you’re bloodied, you may increase the distance of any your shoves by +1"
+   ],
+   "aspected": "You can shove characters diagonally, as long as they move further away from the origin with each move.",
+   "quest": "Take the horns of a legendary beast as your trophy"
+  },
+  {
+   "name": "Maiden",
+   "page": 246,
+   "colour": "red",
+   "look": "Your relic bears a statuette or image of the Weeping Titan, impaled by spears.",
+   "tiers": [
+    "While you’re bloodied, gain counter.",
+    "While you have counter, you also grant all adjacent allies counter",
+    "**Invoke (Attack, 11+):** You may deal 1 piercing damage to all adjacent foes."
+   ],
+   "aspected": "Your counter effect becomes _piercing_ damage.",
+   "quest": "Gather and reforge true iron nails from the sarcophagus of a Relict Emperor"
+  },
+  {
+   "name": "Orpheo",
+   "page": 246,
+   "colour": "red",
+   "look": "This relic has a cracked mirror, set on a pendant or into a shield or weapon hilt",
+   "tiers": [
+    "**Invoke (Attack, 17+):** Gain _defiance_. If you already have _defiance_, gain 4 vigor.",
+    "When defiance triggers, you may deal fray damage to all adjacent foes",
+    "**Invoke (Gambit):** When an ally in range 3 would be reduced below 1 hp, you can trigger your own _defiance_ to grant its effects to that ally."
+   ],
+   "aspected": "When _rescued_, gain _defiance._",
+   "quest": "Bathe in the water of the river that leads to the underworld"
+  },
+  {
+   "name": "Ungoliant",
+   "page": 246,
+   "colour": "red",
+   "look": "Your relic is a massive weapon carved from the fang of an ur-spider or beast of the deep caverns.",
+   "tiers": [
+    "Charged attacks gain +1 boon",
+    "Charged attacks also deal 2 damage to all foes adjacent to your attack target after the ability resolves.",
+    "When you choose to take a slow turn, you and all allies in range 3 can _rush_ 1"
+   ],
+   "aspected": "**Invoke (Gambit) -** _Free action:_ This turn only, all your actions trigger all _charge_ effects.",
+   "quest": "Weave the aethersilk of an ancient Ur-spider into your relic"
+  },
+  {
+   "name": "Wyrmtooth",
+   "page": 246,
+   "colour": "red",
+   "look": "This weapon or armor has carvings made from pure wyrmbone. It is hot to the touch.",
+   "tiers": [
+    "While afflicted by a status, you no longer take bonus damage and cannot be critically hit.",
+    "While afflicted by three or more statuses, gain +1 boon on saves and deal bonus damage with all abilities.",
+    "**Invoke (Attack, 13+)**: Inflict a status on your attack target that you are afflicted by."
+   ],
+   "aspected": "At the start of combat, you can choose to inflict one or two statuses of your choice on yourself.",
+   "quest": "Carve the skull or horns of a wyrm and incorporate it into your relic."
+  },
+  {
+   "name": "Trollhide",
+   "page": 246,
+   "colour": "red",
+   "look": "A cape, shield, or mantle of scaly leather, a hardy relic that knits itself back together like a living thing.",
+   "tiers": [
+    "If you don’t attack on your turn, gain 4 vigor",
+    "If you don’t attack on your turn, gain +1 boon on saves until the start of your next turn.",
+    "Whenever any ability resolves that grants you vigor, you may _rush 1_."
+   ],
+   "aspected": "Whenever you gain vigor, increase the _total_ amount by +2",
+   "quest": "Seek the wisdom of the keepers of the Deep Bog and do their bidding for three days."
+  },
+  {
+   "name": "Titansbane",
+   "page": 246,
+   "colour": "red",
+   "look": "A weapon or armor made of Arken black metal. Seethes with a fell energy. You can feel a killing intent from within.",
+   "tiers": [
+    "When you use a _delay_ effect, you can _rush 1_ before activating it. If you’re _bloodied_, you can rush 3 instead.",
+    "Your _delay_ effects deal _divine_ damage to characters at 25% health or lower.",
+    "You are _sturdy_ while holding a _delay_ effect."
+   ],
+   "aspected": "**Invoke (Attack, 19+)**: You may activate the next _delay_ effect you use this turn immediately, including as part of this attack.",
+   "quest": "Pull and reforge a god-killing weapon from the corpse of a titan."
+  },
+  {
+   "name": "Ironsoul",
+   "page": 247,
+   "colour": "red",
+   "look": "A relic made of sturdy and thick star-iron, cool and comforting to the touch.",
+   "tiers": [
+    "Gain +1 boon on attacks while adjacent to an ally.",
+    "**Invoke (Gambit):** Reduce all damage from an incoming ability targeting you or an adjacent ally by 2 per adjacent ally, as if from armor.",
+    "Regain your Gambit when used if you or your ally are bloodied. However, it can’t be used more than twice a combat."
+   ],
+   "aspected": "At the start of your turn, shove one ally in range 2 one space towards you, even diagonally.",
+   "quest": "Find and smith the Primal Iron Soul, a legendary meteorite that fell deep in the blight lands."
+  },
+  {
+   "name": "Gladesong",
+   "page": 247,
+   "colour": "yellow",
+   "look": "Your weapon is carved from supple but durable gaia wood, sharper than any metal",
+   "tiers": [
+    "Your attacks against foes standing next to an allied summon gain +1 boon",
+    "**Invoke (Attack, 11+):** Move all allied summons in range 2 of you 1 space, ignoring all movement penalties. All foes adjacent to at least one allied summon that was moved this way then take 2 damage.",
+    "It always costs at most 1 movement for you to enter the spaces of allied summons."
+   ],
+   "aspected": "**Invoke (Gambit):** _Free action:_ This turn only, entering the spaces of your allied summons costs at most 0 movement for you and allies.",
+   "quest": "Drink from the primeval Gaia pool"
+  },
+  {
+   "name": "Gloam",
+   "page": 247,
+   "colour": "yellow",
+   "look": "This cloak or clothing appears to be made out of woven shadow. The cloth is richly textured.",
+   "tiers": [
+    "**Invoke (Attack, 14+):** _Blind_ your foe. If your foe is already blinded, they take 2 damage.",
+    "+1 boon on attacks against blind targets",
+    "_Blind_ characters gain +1 curse on attacks against you, and you may dash 1 after they any ability they target with you resolves."
+   ],
+   "aspected": "Any foe that starts or ends their turn adjacent to you and no other characters is _blinded._ Blinded foes take 2 damage.",
+   "quest": "Find a source of True Darkness, deep underground, and capture it with needle and thread"
+  },
+  {
+   "name": "Hermes",
+   "page": 247,
+   "colour": "yellow",
+   "look": "Intricate, curling silver wings are carved into this artifact, weapon, or armor",
+   "tiers": [
+    "**Invoke (Gambit):** _Free action:_ Teleport 2",
+    "When you use this relic’s invoke, all other allies in range 2 of you can teleport 2 as well.",
+    "Increase range of all teleports granted by your abilities and as part of this relic by 1."
+   ],
+   "aspected": "This relic’s invoke becomes: _Free Action_: Teleport 1 space, then teleport 1 space. This teleport can be interrupted with other abilities.",
+   "quest": "Weave a strand taken from the cloak of the Titan of trickery, the Laughing God, into your relic"
+  },
+  {
+   "name": "Mistborn",
+   "page": 247,
+   "colour": "yellow",
+   "look": "Your weapon is made from seeping mist, and doesn’t seem to be entirely present",
+   "tiers": [
+    "**Invoke (Gambit) -** _Free action:_ Gain stealth",
+    "Attacks from _stealth_ deal bonus damage",
+    "If you end your turn with no other foes or allies in range 2, gain _stealth._ If you already would gain stealth, _dash 2._"
+   ],
+   "aspected": "Stealth now only breaks if you or an effect or summon you own deals damage to a foe.",
+   "quest": "Sail to the edge of the world and bathe your relic in the mists there"
+  },
+  {
+   "name": "Ruin",
+   "page": 247,
+   "colour": "yellow",
+   "look": "A weapon, bow, or stave carved from ancient stone, a heavy slab of a thing.",
+   "tiers": [
+    "You may trade in 1 boon, once per attack, for bonus damage.",
+    "Become immune to _pacified_.",
+    "Your first attack in any combat cannot miss (change any miss into a hit)."
+   ],
+   "aspected": "Your first attack also gains _+1 boon_, and its listed ranges are increased by +2",
+   "quest": "Gather rubble from the pillars of the oldest Arkenruin"
+  },
+  {
+   "name": "Sleipnir",
+   "page": 248,
+   "colour": "yellow",
+   "look": "Odd wooden armor or a necklace of bones carved with the image of an eight legged horse.",
+   "tiers": [
+    "**Invoke (Gambit):** _Free action:_ Fly 2. This free action can interrupt abilities.",
+    "Once a turn, after you end any flying movement on a lower elevation than you started, you can fly 1 again.",
+    "Increase all your flight effects by +1, including as part of this relic."
+   ],
+   "aspected": "Your invoke gambit can be taken twice a combat.",
+   "quest": "Tame a titansteed, one of the enormous legendary wild horses"
+  },
+  {
+   "name": "Rigoletto",
+   "page": 248,
+   "colour": "yellow",
+   "look": "A colorful token, built to look like a spinning wheel. When sewn into armor, weapons, or accessories, it allows its wielder to move with preternatural speed.",
+   "tiers": [
+    "Evasion triggers for you on a 3+",
+    "When you or an ally in range 2 successfully evades an attack, deal 2 damage to the attacker.",
+    "If you have evasion, you can also roll evasion for allies in range 2, but it only triggers on a 6."
+   ],
+   "aspected": "**Invoke (Gambit):** Activate at the start of any turn. _Effect:_ This turn only, your evasion is always successful.",
+   "quest": "Beat the shadow of the Laughing God in a foot race. He cheats."
+  },
+  {
+   "name": "Huntress",
+   "page": 248,
+   "colour": "yellow",
+   "look": "This supple leather relic has been crafted with images of Gaia, the Hunter Titan",
+   "tiers": [
+    "Gain _dodge_ against characters you marked.",
+    "Attacks against characters you marked deal bonus damage.",
+    "When you hit a character you marked with an attack, dash 2 after the ability resolves."
+   ],
+   "aspected": "Effects apply to any marked character, not just those you marked.",
+   "quest": "Take the pelt of a legendary beast and incorporate it into your relic"
+  },
+  {
+   "name": "Fragment of Iz",
+   "page": 248,
+   "colour": "yellow",
+   "look": "A shifting, crackling relic that seems out of sync with reality. Its color and shape seems to writhe and warp.",
+   "tiers": [
+    "**Invoke (Gambit):** _Free action:_ Gain phasing until the start of your next turn",
+    "When you phase through a character, you may deal 2 damage to them. This effect can only trigger once a round for the same character.",
+    "While you have phasing, entering the space of other characters or objects costs a maximum of 1 movement for you."
+   ],
+   "aspected": "You always have phasing when you _dash._",
+   "quest": "Stand before the gates of the buried and ancient necropolis of Iz, and behold the horror."
+  },
+  {
+   "name": "Dominus",
+   "page": 248,
+   "colour": "yellow",
+   "look": "A relic that most often takes the form of a crimson gauntlet. The surface is oddly slick.",
+   "tiers": [
+    "All your attacks gain a new effect: _Slay:_ Dash 2 after the ability resolves.",
+    "**Invoke (Attack, 17+):** Trigger any slay effects of your attack",
+    "Increase Dominus I to dash 4"
+   ],
+   "aspected": "Your slay effects also trigger if they reduce a character to at or below 25% hp.",
+   "quest": "Beat another wielder of a Dominus relic in single combat."
+  },
+  {
+   "name": "Byrax",
+   "page": 248,
+   "colour": "green",
+   "look": "Goat horn engravings adorn this armor, weapon, or cloak, curling into intricate runes",
+   "tiers": [
+    "When you refresh a stance, dash 1",
+    "**Invoke (Gambit):** _Effect:_ Refresh all your stances.",
+    "On the first turn of combat, you may take any single stance that costs 1 action or less as a free action."
+   ],
+   "aspected": "You can hold +1 more stance than normal",
+   "quest": "Find the resting place of the Wanderer Titan, take a splinter of one of their weapons, and reforge it."
+  },
+  {
+   "name": "Erenbrass",
+   "page": 249,
+   "colour": "green",
+   "look": "A burnished metal helm, gauntlet, or mantle, bright in the sun.",
+   "tiers": [
+    "At the start of your turn, you may shove an ally 1 space in any direction.",
+    "Erenbrass I can be taken at the start and end of your turn, and can choose different characters each time.",
+    "Erenbrass I can also be a dash, teleport or a fly effect (your choice), and is increased by +1 if your chosen character is _bloodied_."
+   ],
+   "aspected": "_Erenbrass_ can affected foes, as long as they are in range 3.",
+   "quest": "Take command of an army, militia, or regiment in battle and fight to victory."
+  },
+  {
+   "name": "Esper",
+   "page": 249,
+   "colour": "green",
+   "look": "This gem is a void of space within. If you stare long enough, you can see stars.",
+   "tiers": [
+    "**Invoke (Attack, 16+):** _Cure_ a character in range 2 of your attack target.",
+    "Increase range of all cure effects by 2.",
+    "Cures can target foes and deal _fray_ damage to them instead of any of its other effects."
+   ],
+   "aspected": "Cures against foes gain true strike and pierce.",
+   "quest": "Find a shrine of the Titan of death and darkness, the Weeper, and survive the trials there"
+  },
+  {
+   "name": "Mercy",
+   "page": 249,
+   "colour": "green",
+   "look": "This gold-filagreed choker or torc is surprisingly light, and includes imagery of grasping hands",
+   "tiers": [
+    "Your _cures_ can target defeated characters. If you do, they are _rescued_ before being cured.",
+    "When you _cure_ a character at 25% hp or lower, they automatically clear one status they are affected by.",
+    "Characters cured by you can also save against any marks they are affected by, ending them on a success."
+   ],
+   "aspected": "When you _cure_ a character at 25% hp or lower, they also gain _defiance_.",
+   "quest": "Find and incorporate a twig of the eternal world tree into this relic"
+  },
+  {
+   "name": "Scheherezade",
+   "page": 249,
+   "colour": "green",
+   "look": "This weapon emits a faint singing tone that can only be heard in a quiet room",
+   "tiers": [
+    "At the start of combat, gain 2 blessing tokens on yourself.",
+    "When you spend blessing tokens to gain a boon on a save against a status, it automatically clears the status, but no more than once a turn.",
+    "**Invoke (Attack, 14+):** _Bless_ yourself after this attack resolves."
+   ],
+   "aspected": "The III effect also _blesses_ an ally in range 3 when it triggers.",
+   "quest": "Recover a genuine page fragment of the legendary Tale of Ages"
+  },
+  {
+   "name": "Storm Lord",
+   "page": 249,
+   "colour": "green",
+   "look": "This armor is wrapped in knotted holy cords and imagery of the sea during a storm.",
+   "tiers": [
+    "At the end of any turn you didn’t attack, you may gain a combo token, or spend one to dash 1.",
+    "When you spend a combo token on an ability, you may deal 2 damage again to one of its targets, but only once per ability.",
+    "You can expend combo tokens from any allies in range 2. Allies can also spend your combo tokens as long as they are in range 2."
+   ],
+   "aspected": "You can keep two combo tokens.",
+   "quest": "Ride the lightning to the palace of clouds and learn from the teachings of the longdead Storm Lord"
+  },
+  {
+   "name": "Vessel",
+   "page": 249,
+   "colour": "green",
+   "look": "This weapon or armor seems surprisingly hollow, despite how durable it is. It’s cold and heavy.",
+   "tiers": [
+    "Deal bonus damage when at or under 25% hp",
+    "When a foe breaks your vigor, deal 2 damage to them",
+    "If you’re at or under 25% hp, when any ally in range 2 of you gains vigor, you gain 2 vigor."
+   ],
+   "aspected": "Allied abilities that _mark_ you become a _free action_ if they’re 1 action or less, or 1 action if they are 2 actions.",
+   "quest": "Split a part of your soul into your relic at a deep shrine of the Black Blood Titan, the Holy Body"
+  },
+  {
+   "name": "Chime",
+   "page": 250,
+   "colour": "green",
+   "look": "This symbol of a bell shines with gentle power. A soft ringing can be heard in its presence, but only when it’s very quiet.",
+   "tiers": [
+    "**Invoke (Gambit):** _Pacify_ a foe in range 5.",
+    "You are immune to statuses caused by _pacified_ foes.",
+    "Damage from your non-attack abilities does not break _pacified_."
+   ],
+   "aspected": "**Invoke (Gambit):** When you _pacify_ a foe, you or an ally in range 2 gains 3 _vigor._",
+   "quest": "Ring the old temple bell of the hidden thirteenth chamber of the chroniclers"
+  },
+  {
+   "name": "Gilded Finger",
+   "page": 250,
+   "colour": "green",
+   "look": "A golden finger of a saint or holy icon - real or carved - set into armor or weaponry.",
+   "tiers": [
+    "**Invoke (Gambit):** _Free action:_ You gain aura 1 until the end of your next turn. Foes inside the aura gain +1 curse on attacks, and allies gain +1 boon on attacks.",
+    "Your gambit aura also gives foes _+1 curse_ on saves, and grants allies +1 boon on saves.",
+    "**Invoke (Attack, 14+):** You may immediately activate your gambit aura."
+   ],
+   "aspected": "The effects of your auras may also extend to characters adjacent to the auras, even if they are not inside.",
+   "quest": "Retrieve one of the thirteen forbidden Arks - holy reliquaries from before the Doom thought to be lost to time."
+  },
+  {
+   "name": "Silver Rabbit",
+   "page": 250,
+   "colour": "green",
+   "look": "A beautiful relic inlaid with a shining silver coin, embalmed with the image of the smiling Moon Titan, Tsumi.",
+   "tiers": [
+    "**Invoke (Gambit):** Free action: _Gamble_, then dash exactly that far in a straight line.",
+    "After using this relic’s gambit, you may also deal that much damage to a foe in range 3.",
+    "**Invoke (Attack, 16+):** The next gamble you make can be any number from from 1 to 6."
+   ],
+   "aspected": "Silver Rabbit III can also be used on any single boon or curse die as part of your abilities, or any ability used against you.",
+   "quest": "Travel to Arden Eld’s moon."
+  },
+  {
+   "name": "Apophis",
+   "page": 250,
+   "colour": "blue",
+   "look": "Coiling serpents cradle the hilt of this weapon or curl around the base of this necklace",
+   "tiers": [
+    "At the start of your turn, create a poison pool _dangerous_ terrain space in free space adjacent to you.",
+    "You are immune to dangerous terrain. If you start your turn in a dangerous terrain space, you may deal 1 piercing damage to all adjacent characters.",
+    "**Invoke (Attack, 12+):** Create a poison pool _dangerous terrain_ space under your attack target after the ability resolves."
+   ],
+   "aspected": "When you damage foes standing in dangerous terrain, it gains _piercing_.",
+   "quest": "Infuse your relic with three scales of the ancient Wyrm Nidhogg"
+  },
+  {
+   "name": "Domain",
+   "page": 250,
+   "colour": "blue",
+   "look": "A sceptre, weapon, or helm embedded with a deeply inset gem._ **Gain trait** _: Domain:_ When you create a terrain effect or object, you can place your _Domain_ over one of its spaces, a small blast terrain effect. Using this trait again moves the Domain instead of creating a new one.",
+   "tiers": [
+    "Gain +1 boon on attacks against foes in your Domain",
+    "Foes that end their turn in your Domain take 1 piercing damage.",
+    "_Dangerous_ terrain deals +1 more damage to foes inside your Domain. _Difficult_ terrain costs 2 spaces for foes to exit instead of 1."
+   ],
+   "aspected": "**Invoke (Round 4+):** Your Domain becomes _difficult_ and _dangerous_ terrain for foes.",
+   "quest": "Gain a gemstone for your Domain relic from a ruler (dead or living)."
+  },
+  {
+   "name": "Cloudpiercer",
+   "page": 251,
+   "colour": "blue",
+   "look": "This bright metal weapon crackles with latent power.",
+   "tiers": [
+    "Gain +1 boon on attacks against foes at exactly range 3.",
+    "When you attack a foe at exactly range 3, deal 1 piercing damage to them again after the ability resolves.",
+    "When you attack a foe at exactly range 3, you may deal 1 piercing damage to all _other_ foes at exactly range 3."
+   ],
+   "aspected": "At the start of your turn, you can set your ‘exact’ range effects, including as part of this relic, to range 2, 3, or 4, lasting until the start of your next turn.",
+   "quest": "Survive a day in the Hundred Year storm"
+  },
+  {
+   "name": "Pleiades",
+   "page": 251,
+   "colour": "blue",
+   "look": "A set of six star-diamonds, flickering with a distance light, set into earrings or a neck piece.",
+   "tiers": [
+    "**Invoke (Attack, 11+):** Create an icy patch of difficult terrain under your attack target.",
+    "You are immune to difficult terrain. If you start your turn in a difficult terrain space, you can create an icy patch of difficult terrain in a free adjacent space, including under characters.",
+    "Once a round, when you enter a difficult terrain space, you can slide and shove yourself 2 in the direction of your movement."
+   ],
+   "aspected": "During Pleaides III’s slide, If you _collide_ with a character, deal 2 damage to them and create an icy _difficult_ terrain space under them.",
+   "quest": "Find and learn from the observatory of the Stargazer Titan."
+  },
+  {
+   "name": "Skipjack",
+   "page": 251,
+   "colour": "blue",
+   "look": "This gem-incrusted gauntlet is intricately made and seems heavy, but is oddly light to wear.",
+   "tiers": [
+    "Increase the listed range of all your abilities by +1.",
+    "Your attacks with a range gain _rebound_. The rebounded ability has a maximum range of 3.",
+    "When you bounce an attack, the attack explodes on its new target, creating a small blast area effect on them that deals 1 piercing damage to all characters, including the new target."
+   ],
+   "aspected": "**Invoke (Round 4+):** Skipjack attacks can bounce twice, exploding each time. Characters can only be damage by one explosion.",
+   "quest": "Find and use the workshop of the Forge Titan in the heart of Arden Eld"
+  },
+  {
+   "name": "Tower of Barbs",
+   "page": 251,
+   "colour": "blue",
+   "look": "Coiling thorns have been set into this ranged weapon. The barbs sometimes curl towards your flesh.",
+   "tiers": [
+    "Deal bonus damage if a character is at maximum range of your ranged attack or in the end space of a line or arc area effect.",
+    "Also gains _unerring_ if a character is at maximum range",
+    "**Invoke (Gambit):** Set the range and/or area of your next arc, line, or ranged attack to any number between 1 and 6"
+   ],
+   "aspected": "Tower of Barbs III invoke becomes between 1 and 8, and can be used twice a combat.",
+   "quest": "Climb to the top floor of the legendary dungeon the Tower of Barbs"
+  },
+  {
+   "name": "Riftwalker",
+   "page": 251,
+   "colour": "blue",
+   "look": "This relic has a contorted shape set into at - an impossible geometry that confounds the mind.",
+   "tiers": [
+    "You may cause any of your attack with area effects to include in the area any Pit spaces connected to them by adjacency, even diagonally.",
+    "You can ignore movement and height penalties from pits.",
+    "**Invoke (Attack, 11+):** Create a pit space in a free space adjacent to a target of your attack"
+   ],
+   "aspected": "When you move, you can spend 1 space of movement to teleport from any pit into any other pit in range 3, but no more than once a turn.",
+   "quest": "Enter the Eternal Maze - a dangerous pocket dimension, and escape with its secrets."
+  },
+  {
+   "name": "Arenheir",
+   "page": 252,
+   "colour": "blue",
+   "look": "This weapon or armor has the imagery of a great fierce wolf on it",
+   "tiers": [
+    "Your critical hits deal bonus damage",
+    "If your attack target is at 25% hp or lower, your ability triggers all _exceed_ effects.",
+    "Your threshold for _exceed_ and _critical hits_ is decreased by 1, and decreases again by 1 at round 3 and 5."
+   ],
+   "aspected": "When you score a _critical hit_, reduce the threshold for critical hits by 1. This cannot reduce it lower than 15+.",
+   "quest": "Find the burial tomb of Arenheir’s master, the ancient Berserker Titan, the Hundred Sword Titan, and pray there"
+  },
+  {
+   "name": "Conquering King",
+   "page": 252,
+   "colour": "blue",
+   "look": "This relic has a regal bearing, with imagery of lightning bolts made of wrought gold.",
+   "tiers": [
+    "**Invoke (5th round+) -** All abilities deal bonus damage.",
+    "**Invoke (7th round+) -** All attacks become _critical hits_ on hit.",
+    "**Invoke (Attack, 18+) -** Lower your threshold for any effects that rely on round number by 1, this combat only. This effect can stack multiple times. This applies to all abilities, traits, and relics."
+   ],
+   "aspected": "Conquering King III becomes **Invoke (Attack, 15+).**",
+   "quest": "Find and commune with an entrance to the Highest House, the divine realm where the creators of the world are said to sleep."
+  },
+  {
+   "name": "Paleblood",
+   "page": 252,
+   "colour": "blue",
+   "look": "This relic has inlays of pale bone, intricately carved. When infused, the inlays light up.",
+   "tiers": [
+    "At the start of combat, gain a d4 power die, starting at 1. Tick it up by 1 at the end of each round. When the die is 4, you may expend it when you use any ability, discarding it, to grant that ability bonus damage and trigger _all_ of the following triggered effects: _charge, collide, comeback, chain reaction, exceed, finishing blow, slay._",
+    "**Invoke (Attack, 16+):** Tick a power die you have up or down by 1",
+    "Your power die is not expended but resets to 1."
+   ],
+   "aspected": "**Invoke** becomes **(Attack, 12+)**",
+   "quest": "Slay a powerful monster and find a smith willing to work with its bones."
+  }
+ ]
+}
