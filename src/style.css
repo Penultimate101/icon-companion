@@ -437,3 +437,22 @@ button.bad { background: var(--hard); color: var(--on-accent); border-color: var
 .flash { animation: flash 1.6s ease-out; }
 @keyframes flash { from { box-shadow: 0 0 0 4px var(--accent); } to { box-shadow: 0 0 0 0 transparent; } }
 @media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
+.seer-counts { gap: 1rem; margin-bottom: 0.4rem; }
+.seer-counts .warn, .seer .warn { color: var(--warn); }
+.seer-actions { margin-bottom: 0.5rem; }
+.seer-hand { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0; }
+.pcard {
+  width: 4.4rem; min-height: 5.6rem; padding: 0.35rem; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--card); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left;
+  box-shadow: 0 2px 6px var(--shadow);
+}
+.pcard.sel { border-color: var(--accent); outline: 2px solid var(--accent); }
+.pc-rank { font-size: 1.4rem; font-weight: 800; color: var(--accent); line-height: 1; }
+.pc-name { font-size: 0.72rem; color: var(--muted); line-height: 1.15; }
+.seer-sel { border-left: 3px solid var(--accent); padding-left: 0.6rem; margin: 0.4rem 0; }
+.seer-last { margin-top: 0.4rem; }
+@media (max-width: 700px) {
+  .topbar { position: static; padding: 0.5rem 0.8rem; gap: 0.4rem; }
+  .topbar nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; -webkit-overflow-scrolling: touch; }
+  .topbar nav a { flex: none; white-space: nowrap; }
+}

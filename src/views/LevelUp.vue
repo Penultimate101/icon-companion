@@ -160,7 +160,7 @@ const peekAbility = computed(() => (peek.value ? abilityByName(peek.value) : nul
     <div class="two-col">
       <section class="choice">
         <!-- LEVEL AND XP -->
-        <div class="card section-card" @mouseenter="peekTopic = 'xp'; peek = null">
+        <div class="card section-card" @pointerenter="$event.pointerType === 'mouse' && (peekTopic = 'xp', peek = null)">
           <h2>Level and xp</h2>
           <div class="row gap wrap">
             <button class="small" :disabled="c.level <= 0" @click="setLevel(c.level - 1)">−</button>
@@ -181,7 +181,7 @@ const peekAbility = computed(() => (peek.value ? abilityByName(peek.value) : nul
         </div>
 
         <!-- LEVEL 4 / 8 CHOICES -->
-        <div v-if="c.level >= 4" class="card section-card" @mouseenter="peekTopic = 'jobs'; peek = null">
+        <div v-if="c.level >= 4" class="card section-card" @pointerenter="$event.pointerType === 'mouse' && (peekTopic = 'jobs', peek = null)">
           <h2>Level 4 and 8 choices</h2>
           <div v-for="L in [4, 8].filter((x) => c.level >= x)" :key="L" class="trait">
             <b>Level {{ L }}</b>
@@ -199,7 +199,7 @@ const peekAbility = computed(() => (peek.value ? abilityByName(peek.value) : nul
         </div>
 
         <!-- JOBS -->
-        <div class="card section-card" @mouseenter="peekTopic = 'loadout'; peek = null">
+        <div class="card section-card" @pointerenter="$event.pointerType === 'mouse' && (peekTopic = 'loadout', peek = null)">
           <h2>Jobs</h2>
           <p class="small">Your primary job sets your HP, defense, speed, traits and limit break on an expedition.</p>
           <div class="row gap wrap">
@@ -232,7 +232,7 @@ const peekAbility = computed(() => (peek.value ? abilityByName(peek.value) : nul
         </div>
 
         <!-- STORY SIDE -->
-        <div v-if="bond" class="card section-card" @mouseenter="peekTopic = 'actions'; peek = null">
+        <div v-if="bond" class="card section-card" @pointerenter="$event.pointerType === 'mouse' && (peekTopic = 'actions', peek = null)">
           <h2>Narrative: {{ bond.name }}</h2>
           <h3>Bond powers</h3>
           <div v-for="p in ownPowers" :key="p.name" class="row-card card" :class="{ selected: hasPower(p.name) }">
@@ -291,7 +291,7 @@ const peekAbility = computed(() => (peek.value ? abilityByName(peek.value) : nul
               v-for="a in allOf(g.job).filter((x) => x.chapter === tier)"
               :key="a.name"
               :class="{ locked: tier > chapter && !knows(a.name), 'pick-wrap': true, selected: knows(a.name) }"
-              @mouseenter="peek = a.name"
+              @pointerenter="$event.pointerType === 'mouse' && (peek = a.name)"
             >
               <AbilityCard :ability="a" :job="g.job" :color="classColor(g.job.class)" :talent="c.talents[a.name] || 0" :mastered="c.masteries.includes(a.name)" :show-talents="true">
                 <div class="ability-actions">
@@ -310,7 +310,7 @@ const peekAbility = computed(() => (peek.value ? abilityByName(peek.value) : nul
         </div>
 
         <!-- LOADOUT -->
-        <div v-if="c.abilities.length" class="card section-card" @mouseenter="peekTopic = 'loadout'; peek = null">
+        <div v-if="c.abilities.length" class="card section-card" @pointerenter="$event.pointerType === 'mouse' && (peekTopic = 'loadout', peek = null)">
           <h2>Expedition loadout</h2>
           <p class="small">
             {{ c.abilities.length <= 6 ? 'You know 6 or fewer abilities, so you take them all.' : 'You know more than 6 abilities: tick the 6 you take on this expedition.' }}
@@ -323,9 +323,9 @@ const peekAbility = computed(() => (peek.value ? abilityByName(peek.value) : nul
         </div>
 
         <!-- RELICS -->
-        <div v-if="c.level >= 2" class="card section-card" @mouseenter="peekTopic = 'relics'; peek = null">
+        <div v-if="c.level >= 2" class="card section-card" @pointerenter="$event.pointerType === 'mouse' && (peekTopic = 'relics', peek = null)">
           <h2>Relics</h2>
-          <div v-for="(r, i) in relicSlots" :key="i" class="relic-slot" :style="{ '--cc': colourOf(relicByName(r.name)?.colour) }" @mouseenter="peekRelic = r.name || null">
+          <div v-for="(r, i) in relicSlots" :key="i" class="relic-slot" :style="{ '--cc': colourOf(relicByName(r.name)?.colour) }" @pointerenter="$event.pointerType === 'mouse' && (peekRelic = r.name || null)">
             <div class="row gap wrap">
               <select v-model="r.name" class="grow" :aria-label="'Relic ' + (i + 1)" @change="peekRelic = r.name; r.rank = 1; r.dust = 0">
                 <option value="">Choose a relic</option>

@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import KText from '../components/KText.vue'
+import SeerDeck from '../components/SeerDeck.vue'
 import RichText from '../components/RichText.vue'
 import { RANKS, DUST_FOR_NEXT, relicByName, colourOf, unlocked } from '../lib/relics.js'
 import KwDef from '../components/KwDef.vue'
@@ -349,6 +350,7 @@ function printSheet() {
             <button class="small" style="margin-top: 0.5rem" @click="endFight">End of fight</button>
             <p class="small muted">End of fight: vigor, statuses, effects, stance, tokens and power dice clear; you gain 1 personal resolve; HP rises to the next 25% mark, or to 50% if you were at 25% or lower (p85, p99).</p>
           </section>
+          <SeerDeck v-if="job.name === 'Seer'" :track="c.track" :job="job" />
         </div>
         <section class="card" :style="{ borderTopColor: cls?.color }">
           <h4>Always on</h4>
