@@ -456,3 +456,5 @@ button.bad { background: var(--hard); color: var(--on-accent); border-color: var
   .topbar nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; -webkit-overflow-scrolling: touch; }
   .topbar nav a { flex: none; white-space: nowrap; }
 }
+.kw-hint { margin-top: -0.3rem; }
+.kw-sample { text-decoration: underline dotted var(--accent2); text-underline-offset: 3px; }

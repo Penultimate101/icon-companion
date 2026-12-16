@@ -77,6 +77,7 @@ onMounted(scrollToQuery)
       <template v-else>
         <p class="small muted">{{ chapter.book }}</p>
         <h1>{{ chapter.title }}</h1>
+        <p class="small muted kw-hint">Words with a <span class="kw-sample">dotted underline</span> are game terms. Hover one, or tap it on a phone, to read the book's definition. Each term is marked once per section.</p>
         <section v-for="(s, si) in chapter.sections" :id="'rs-' + s.id" :key="s.id" class="rb-section">
           <h2 v-if="si > 0 || s.title !== chapter.title">{{ s.title }}</h2>
           <RuleBlocks :blocks="s.blocks" />

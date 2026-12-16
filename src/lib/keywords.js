@@ -61,6 +61,41 @@ const bases = [...new Set([...entries.values()].map((e) => e.base))]
   .map((b) => b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
 const RE = new RegExp(`\\b(${bases.join('|')})(s|es|ed|d|ing)?(\\s\\+?\\d+)?\\b`, 'gi')
 
+// Many ICON terms are also everyday English ("effect", "cover", "line", "dash").
+// Link a word only where it is used as the rule (Heinrich, 16 Dec 2026):
+//   num:   only with its number, the way the book writes the rule (Dash 2, Arc 3, Shove 1)
+//   label: only as an ability label ("Charge:", "Heroic:")
+//   prev/next: only beside the words that make it the rule ("gain counter", "divine damage")
+//   never: too common to link at all (still in the Compendium's keyword list)
+const NUM = /^\s\+?\d/
+const CONTEXT = {
+  Effect: 'never', Object: 'never', Status: 'never', Aether: 'never', Plant: 'never', Beast: 'never', Shadow: 'never', Ongoing: 'never',
+  Arc: 'num', Line: 'num', Burst: 'num', Aura: 'num', Dash: 'num', Rush: 'num', Teleport: 'num', Shove: 'num', Interrupt: 'num', Infuse: 'num', Armor: 'num',
+  Charge: 'label', Heroic: 'label', Delay: 'label', Combo: 'label',
+  Blast: { prev: /\b(small|medium|large)\s+$/i },
+  Counter: { prev: /\b(gains?|has|have|with|grants?)\s+$/i, label: true },
+  Divine: { next: /^\s+damage/i },
+  Cover: { prev: /\b(in|into|behind|half|full|from|grants?|gains?|provides?|ignores?|ignoring)\s+$/i },
+  Save: { notNext: /^\s+(a|an|the|your|their|our|some|it|them|him|her|movement|for|up)\b/i, notPrev: /[‘'"]$/ },
+}
+function inContext(e, m, text) {
+  const rule = CONTEXT[e.base] ?? CONTEXT[e.base[0].toUpperCase() + e.base.slice(1).toLowerCase()]
+  if (!rule) return true
+  const end = m.index + m[0].length
+  const before = text.slice(Math.max(0, m.index - 24), m.index)
+  const after = text.slice(end, end + 24)
+  const isLabel = /^\s*:/.test(after) || /^\s*\*\*\s*:/.test(after)
+  if (rule === 'never') return false
+  if (rule === 'num') return !!m[3] || NUM.test(after)
+  if (rule === 'label') return isLabel || (e.base === 'Charge' && /^charged$/i.test(m[1] + (m[2] || '')))
+  if (rule.label && isLabel) return true
+  if (rule.prev && !rule.prev.test(before)) return false
+  if (rule.next && !rule.next.test(after)) return false
+  if (rule.notNext && rule.notNext.test(after)) return false
+  if (rule.notPrev && rule.notPrev.test(before)) return false
+  return true
+}
+
 // Split text into plain and keyword segments.
 export function segments(text) {
   if (!text) return []
@@ -68,7 +103,7 @@ export function segments(text) {
   let last = 0
   for (const m of text.matchAll(RE)) {
     const e = lookup(m[1] + (m[2] || ''))
-    if (!e) continue
+    if (!e || !inContext(e, m, text)) continue
     if (m.index > last) out.push({ t: text.slice(last, m.index) })
     out.push({ t: m[0], k: e })
     last = m.index + m[0].length
