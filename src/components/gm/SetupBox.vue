@@ -1,8 +1,9 @@
 <script setup>
 import { reactive, ref } from 'vue'
-import { links, client, uid } from '../../lib/gm/store.js'
+import { links, client, uid, watchChannels } from '../../lib/gm/store.js'
 import { parseLink } from '../../lib/gm/discord.js'
 import { findSame } from '../../lib/gm/channels.js'
+import BridgeBox from './BridgeBox.vue'
 
 const emit = defineEmits(['close'])
 const fresh = reactive({ name: '', url: '' })
@@ -18,10 +19,10 @@ async function connect() {
   }
   busy.value = true
   note.value = { text: 'Checking' }
-  let webhook = ''
+  let hook = {}
   let answered = true
   try {
-    webhook = await client.check(link)
+    hook = await client.check(link)
   } catch (error) {
     if (error.dead) {
       note.value = { bad: true, text: 'Discord doesn’t know this link. Copy it again from the channel’s settings.' }
@@ -32,9 +33,10 @@ async function connect() {
     busy.value = false
   }
   const known = findSame(links.channels, link)
-  const name = fresh.name.trim() || known?.name || webhook || `Channel ${links.channels.length + 1}`
+  const name = fresh.name.trim() || known?.name || hook.name || `Channel ${links.channels.length + 1}`
   if (known) Object.assign(known, { name, url })
-  else links.channels.push({ id: uid(), name, url })
+  else links.channels.push({ id: uid(), name, url, place: hook.place })
+  watchChannels()
   if (answered) {
     note.value = { text: `Connected “${name}”.` }
     Object.assign(fresh, { name: '', url: '' })
@@ -49,6 +51,7 @@ function rename(channel, event) {
 }
 function remove(channel) {
   links.channels.splice(links.channels.indexOf(channel), 1)
+  watchChannels()
   note.value = null
 }
 </script>
@@ -71,6 +74,7 @@ function remove(channel) {
     <p v-if="note" class="small" :class="{ error: note.bad }" aria-live="polite">{{ note.text }}</p>
     <p class="small muted">For a thread, add ?thread_id= and the thread’s ID to the end of its channel’s link.</p>
     <p class="small muted">Anyone with a link can post in that channel. Links stay in this browser and are left out of exports, so connect once on each computer.</p>
+    <BridgeBox v-if="links.channels.length" />
     <button v-if="links.channels.length" class="small" @click="emit('close')">Done</button>
   </section>
 </template>

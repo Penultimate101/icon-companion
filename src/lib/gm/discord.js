@@ -154,10 +154,10 @@ export class DiscordClient {
     return this.#queued(link, endpoint(link, { path: `/messages/${messageId}` }), { method: 'DELETE' })
   }
 
-  // Ask Discord whether the link works, without posting. Returns the webhook's name.
+  // Ask Discord whether the link works, without posting. Returns the webhook's name and its channel's id.
   async check(link) {
     const hook = await this.#queued(link, endpoint({ ...link, threadId: null }), { method: 'GET' })
-    return hook?.name ?? ''
+    return { name: hook?.name ?? '', place: link.threadId ?? hook?.channel_id ?? '' }
   }
 
   #queued(link, url, options) {

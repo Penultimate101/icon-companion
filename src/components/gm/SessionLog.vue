@@ -1,6 +1,6 @@
 <script setup>
 import { computed, nextTick, reactive, ref, watch } from 'vue'
-import { gm, links, session, log, keepForLater, takeBack, canTakeBack } from '../../lib/gm/store.js'
+import { gm, links, session, log, keepForLater, takeBack, canTakeBack, assignRoll } from '../../lib/gm/store.js'
 import { OUTCOMES } from '../../lib/gm/rolls.js'
 import { describe, outcomeLabel } from '../../lib/gm/recap.js'
 
@@ -11,7 +11,9 @@ const statusOf = ({ status, channel }) => (status === 'sent' && channel && links
 
 const add = reactive({ who: '', text: '', keep: false, chat: false })
 const list = ref(null)
-const entries = computed(() => session().log)
+const showChat = ref(true)
+const hasChat = computed(() => session().log.some((e) => e.kind === 'line'))
+const entries = computed(() => (showChat.value ? session().log : session().log.filter((e) => e.kind !== 'line')))
 
 function submit() {
   const text = add.text.trim()
@@ -47,7 +49,10 @@ watch(
 
 <template>
   <section class="card">
-    <h2>Session log</h2>
+    <div class="row gap">
+      <h2 class="grow">Session log</h2>
+      <label v-if="hasChat" class="inline small"><input v-model="showChat" type="checkbox" /> Show chat</label>
+    </div>
     <ol v-if="entries.length" ref="list" class="gm-log" tabindex="0" aria-label="Session log">
       <li v-for="e in entries" :key="e.id" :class="[`gm-log-${e.kind}`, { gone: e.discord?.status === 'removed' }]">
         <time class="tiny muted">{{ time(e.at) }}</time>
@@ -59,6 +64,12 @@ watch(
               <span>{{ p.name }}</span>
               <button v-for="o in OUTCOMES[e.roll]" :key="o.id" class="tiny" :class="{ active: p.result === o.id }" :title="o.label" :aria-pressed="p.result === o.id" @click="setResult(p, o.id)">{{ o.dice }}</button>
               <b v-if="p.result">{{ outcomeLabel(e.roll, p.result) }}</b>
+              <span v-if="p.dice" class="small muted">{{ p.dice.join(', ') }}</span>
+            </div>
+            <div v-for="l in e.loose" :key="l.user + l.dice.join()" class="row gap wrap gm-result">
+              <span>{{ l.who }} rolled {{ l.dice.join(', ') }}. For:</span>
+              <button v-for="p in e.people.filter((x) => !x.result)" :key="p.name" class="tiny" @click="assignRoll(e, l, p)">{{ p.name }}</button>
+              <button class="tiny ghost" aria-label="Ignore this roll" @click="e.loose.splice(e.loose.indexOf(l), 1)">×</button>
             </div>
           </template>
           <template v-else-if="e.kind === 'clock'">
@@ -73,7 +84,7 @@ watch(
         <span v-if="e.discord" class="tiny muted">{{ statusOf(e.discord) }}</span>
         <span class="gm-log-tools">
           <button v-if="canTakeBack(e)" class="tiny" title="Delete it from Discord" @click="takeBack(e)">Take back</button>
-          <button v-if="['post', 'note', 'said'].includes(e.kind)" class="tiny" :disabled="isKept(e)" @click="keep(e)">{{ isKept(e) ? 'Kept' : 'Keep' }}</button>
+          <button v-if="['post', 'note', 'said', 'line'].includes(e.kind)" class="tiny" :disabled="isKept(e)" @click="keep(e)">{{ isKept(e) ? 'Kept' : 'Keep' }}</button>
           <button v-if="!canTakeBack(e)" class="tiny ghost" title="Remove from the log" aria-label="Remove from the log" @click="remove(e)">×</button>
         </span>
       </li>

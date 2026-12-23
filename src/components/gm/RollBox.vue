@@ -1,7 +1,7 @@
 <script setup>
 import { computed, reactive, ref } from 'vue'
 import { ACTIONS } from '../../data/rules.js'
-import { gm, people, log, send, channelOf } from '../../lib/gm/store.js'
+import { gm, people, log, sendPrompt, channelOf } from '../../lib/gm/store.js'
 import { EFFECTS, RISKS, SEGMENTS, STRAIN, extraLabel, poolFor, promptText, readDice } from '../../lib/gm/rolls.js'
 import { outcomeLabel } from '../../lib/gm/recap.js'
 import ChannelPick from './ChannelPick.vue'
@@ -43,7 +43,7 @@ async function prompt() {
   busy.value = true
   const message = text.value
   const entry = logRoll()
-  const unsent = await send(entry, { use: 'rolls', name: 'Dice', messages: [message] })
+  const unsent = await sendPrompt(entry, message)
   if (!unsent.length) Object.assign(ask, { stakes: '', why: '', extra: 0 })
   busy.value = false
 }

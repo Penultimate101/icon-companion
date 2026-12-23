@@ -1,7 +1,8 @@
 <script setup>
-import { computed, ref } from 'vue'
-import { gm, session, startSession, channelOf, saveProblem, exportFile, readFile, applyFile, canUndoImport, undoImport } from '../lib/gm/store.js'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { gm, links, session, startSession, channelOf, connectBridge, saveProblem, exportFile, readFile, applyFile, canUndoImport, undoImport } from '../lib/gm/store.js'
 import { recapText } from '../lib/gm/recap.js'
+import { disconnect } from '../lib/gm/bridge.js'
 import PostBox from '../components/gm/PostBox.vue'
 import RollBox from '../components/gm/RollBox.vue'
 import SessionLog from '../components/gm/SessionLog.vue'
@@ -16,6 +17,8 @@ import SetupBox from '../components/gm/SetupBox.vue'
 const tab = ref('post')
 const setup = ref(false)
 const connected = computed(() => !!channelOf('post'))
+onMounted(() => links.bridge.code && connectBridge(links.bridge.code))
+onUnmounted(disconnect)
 const incoming = ref(null) // a file waiting for a yes
 const fileError = ref('')
 const undo = ref(canUndoImport())
