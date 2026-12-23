@@ -6,6 +6,7 @@ import PostBox from '../components/gm/PostBox.vue'
 import RollBox from '../components/gm/RollBox.vue'
 import SessionLog from '../components/gm/SessionLog.vue'
 import ScenesBox from '../components/gm/ScenesBox.vue'
+import StoredBox from '../components/gm/StoredBox.vue'
 import CastBox from '../components/gm/CastBox.vue'
 import ClocksBox from '../components/gm/ClocksBox.vue'
 import LaterBox from '../components/gm/LaterBox.vue'
@@ -91,6 +92,7 @@ async function copyRecap() {
     <div class="gm-cols">
       <div class="stack">
         <ScenesBox @use="tab = 'post'" />
+        <StoredBox @use="tab = 'post'" />
         <CastBox @use="tab = 'post'" />
       </div>
       <div class="stack gm-middle">

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { gm, uid } from '../../lib/gm/store.js'
+import { gm, uid, setNarrator } from '../../lib/gm/store.js'
 import { publicPicture } from '../../lib/gm/discord.js'
 
 const emit = defineEmits(['use'])
@@ -38,6 +38,19 @@ function remove(c) {
       <button class="small" @click="add">Add</button>
     </div>
     <ul class="gm-list">
+      <li v-if="!find.trim()">
+        <div class="row gap">
+          <img v-if="publicPicture(gm.narrator.picture)" :src="publicPicture(gm.narrator.picture)" class="gm-face small" alt="" />
+          <button class="link grow gm-name on" :aria-expanded="openId === 'narrator'" @click="openId = openId === 'narrator' ? null : 'narrator'">{{ gm.narrator.name }}</button>
+          <span v-if="gm.narrator.name !== 'Narrator'" class="tiny muted">Narrator</span>
+          <button class="tiny" @click="speak(gm.narrator)">Speak as</button>
+        </div>
+        <div v-if="openId === 'narrator'" class="gm-edit">
+          <input :value="gm.narrator.name" class="full" maxlength="80" aria-label="Narrator’s name" @change="setNarrator({ name: $event.target.value })" />
+          <input :value="gm.narrator.picture" class="full" placeholder="Picture address (https://…)" aria-label="Narrator’s picture address" @change="setNarrator({ picture: $event.target.value })" />
+          <p v-if="gm.narrator.picture && !publicPicture(gm.narrator.picture)" class="small error">Discord needs a full https address, and can’t show SVG files.</p>
+        </div>
+      </li>
       <li v-for="c in shown" :key="c.id">
         <div class="row gap">
           <img v-if="publicPicture(c.picture)" :src="publicPicture(c.picture)" class="gm-face small" alt="" />
