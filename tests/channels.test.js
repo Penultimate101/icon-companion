@@ -12,7 +12,8 @@ test('links saved by the first version become named channels', () => {
   assert.equal(channelFor(both, 'rolls').url, url(2))
   const one = readChannels({ story: url(1), rolls: '' })
   assert.equal(channelFor(one, 'rolls').url, url(1))
-  assert.deepEqual(readChannels(null), { channels: [], post: '', rolls: '' })
+  assert.deepEqual(readChannels(null).channels, [])
+  assert.equal(readChannels({ channels: [], bridge: { code: 'x' } }).bridge.capture, true)
 })
 
 test('rolls follow posts until a channel is picked, and a removed pick falls back', () => {

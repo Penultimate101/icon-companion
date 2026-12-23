@@ -12,12 +12,13 @@ export function describe(entry) {
     const how = entry.roll === 'fortune' ? 'fortune roll' : `${entry.risk}, ${entry.effect} effect`
     const results = entry.people
       .filter((p) => p.result)
-      .map((p) => `${p.name}: ${outcomeLabel(entry.roll, p.result)}`)
+      .map((p) => `${p.name}: ${outcomeLabel(entry.roll, p.result)}${p.dice ? ` (${p.dice.join(', ')})` : ''}`)
       .join('; ')
     const stakes = entry.stakes ? ` ${/[.!?]$/.test(entry.stakes) ? entry.stakes : entry.stakes + '.'}` : ''
     return `Roll ${entry.action} (${how}).${stakes} ${results || `Asked: ${entry.people.map((p) => p.name).join(', ') || 'everyone'}`}`
   }
   if (entry.kind === 'clock') return `Clock "${entry.name}" went from ${entry.from} to ${entry.to} of ${entry.len}${entry.to >= entry.len ? ' (full)' : ''}`
+  if (entry.kind === 'line') return `${entry.who}: ${entry.text}`
   if (entry.kind === 'said') return `${entry.who || 'Someone'} said: "${entry.text}"`
   if (entry.kind === 'chat') return `Discord chat:\n${entry.text}`
   return entry.text

@@ -43,6 +43,31 @@ export function publicPicture(address) {
   }
 }
 
+// People paste the link of the page that shows a picture. Where the picture's own address can be
+// worked out from it, use that.
+export function directPicture(address) {
+  const text = String(address ?? '').trim()
+  let url
+  try {
+    url = new URL(text)
+  } catch {
+    return text
+  }
+  const host = url.hostname.replace(/^www\./, '')
+  if (/^google\.[a-z.]+$/.test(host) && url.pathname === '/imgres') return url.searchParams.get('imgurl') || text
+  if (host === 'drive.google.com') {
+    const id = /^\/file\/d\/([\w-]+)/.exec(url.pathname)?.[1] || (/^\/(open|uc)$/.test(url.pathname) && url.searchParams.get('id'))
+    return id ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w512` : text
+  }
+  if (host === 'dropbox.com') {
+    url.searchParams.delete('dl')
+    url.searchParams.set('raw', '1')
+    return url.href
+  }
+  const imgur = host === 'imgur.com' && /^\/(\w{5,})$/.exec(url.pathname)
+  return imgur ? `https://i.imgur.com/${imgur[1]}.png` : text
+}
+
 // Stop Discord from reading *, _, ~, `, | and > in a name as formatting.
 export function plain(text) {
   return String(text ?? '').replace(/\s+/g, ' ').trim().replace(/[\\*_~`|>#[\]]/g, '\\$&')
@@ -129,10 +154,10 @@ export class DiscordClient {
     return this.#queued(link, endpoint(link, { path: `/messages/${messageId}` }), { method: 'DELETE' })
   }
 
-  // Ask Discord whether the link works, without posting. Returns the webhook's name.
+  // Ask Discord whether the link works, without posting. Returns the webhook's name and its channel's id.
   async check(link) {
     const hook = await this.#queued(link, endpoint({ ...link, threadId: null }), { method: 'GET' })
-    return hook?.name ?? ''
+    return { name: hook?.name ?? '', place: link.threadId ?? hook?.channel_id ?? '' }
   }
 
   #queued(link, url, options) {

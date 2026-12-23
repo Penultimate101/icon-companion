@@ -1,14 +1,13 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { howToRoll, poolFor, promptText, readDice } from '../src/lib/gm/rolls.js'
+import { extraLabel, poolFor, promptText, readDice } from '../src/lib/gm/rolls.js'
 import { recapText } from '../src/lib/gm/recap.js'
 
 test('dice pools follow the book: at most 2 extra either way, never below 0', () => {
   assert.equal(poolFor(2, 1), 3)
   assert.equal(poolFor(4, 5), 6)
   assert.equal(poolFor(1, -2), 0)
-  assert.equal(howToRoll(3, '!r'), '`!r 3d6`, keep the highest')
-  assert.equal(howToRoll(0, ''), '**2d6**, keep the lowest')
+  assert.deepEqual([2, 1, -1, -2].map(extraLabel), ['+2 boons', '+1 boon', '1 curse', '2 curses'])
 })
 
 test('reads results, and 0 dice can never be critical', () => {
@@ -20,17 +19,12 @@ test('reads results, and 0 dice can never be critical', () => {
   assert.equal(readDice([6, 3], 0), 'fail')
 })
 
-test('prompts give each player their dice, or the general rule without a sheet', () => {
-  const base = { kind: 'action', action: 'Sneak', risk: 'desperate', effect: 'weak', stakes: 'Past the guards.', command: '!r' }
-  assert.equal(
-    promptText({ ...base, people: [{ name: 'Mara', rating: 2 }] }),
-    '🎲 **Mara**: roll **Sneak**.\nPast the guards.\nRisk: **desperate**. Effect: **weak**.\nDice: `!r 2d6`, keep the highest',
-  )
-  const mixed = promptText({ ...base, people: [{ name: 'Mara', rating: 0 }, { name: 'Finn', rating: null }], extra: 1 })
-  assert.match(mixed, /Mara: `!r 1d6`, keep the highest\nFinn: one d6 per dot in Sneak, plus 1, keep the highest/)
-  const fortune = promptText({ ...base, kind: 'fortune', people: [] })
-  assert.match(fortune, /^🎲 roll \*\*Sneak\*\* \(fortune roll\)\./)
-  assert.doesNotMatch(fortune, /Risk/)
+test('prompts say what to roll and the bonuses, never the dice', () => {
+  const base = { kind: 'action', action: 'Sneak', risk: 'desperate', effect: 'weak', stakes: 'Past the guards.', people: [{ name: 'Mara', rating: 2 }, { name: 'Finn', rating: null }] }
+  assert.equal(promptText(base), '🎲 **Mara**, **Finn**: roll **Sneak**.\nPast the guards.\nRisk: **desperate**. Effect: **weak**.')
+  assert.match(promptText({ ...base, extra: 1, why: 'the alarm is off' }), /\n\*\*\+1 boon\*\*: the alarm is off$/)
+  assert.match(promptText({ ...base, extra: -2 }), /\n\*\*2 curses\*\*$/)
+  assert.equal(promptText({ ...base, kind: 'fortune', people: [], stakes: '' }), '🎲 roll **Sneak** (fortune roll).')
 })
 
 test('the recap is in order and leaves out posts that never reached the players', () => {

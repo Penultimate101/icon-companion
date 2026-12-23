@@ -5,6 +5,9 @@ import { state, party, partyMembers, actionRatings } from '../store.js'
 import { migrate } from '../advance.js'
 import { DiscordClient, parseLink, publicPicture } from './discord.js'
 import { channelFor, readChannels } from './channels.js'
+import { botReady, connect, disconnect, request, tell } from './bridge.js'
+import { addLine, dropLines, editLine, fillRolled, matchTyped } from './capture.js'
+import { OUTCOMES } from './rolls.js'
 
 const KEY = 'icon-companion.gm.v1'
 const LINKS_KEY = 'icon-companion.gm.links.v1'
@@ -36,7 +39,6 @@ function blankGm() {
     later: [], // {id, text, who, at, session, paid}
     players: [], // names of characters whose sheets aren't in this browser
     draft: blankDraft(), // the post being written, so a reload doesn't lose it
-    prefs: { diceCommand: '!r' },
   }
 }
 function blankDraft() {
@@ -46,7 +48,6 @@ function blankDraft() {
 // Fill in anything a file or an older save is missing.
 function tidy(raw) {
   const gm = Object.assign(blankGm(), raw)
-  gm.prefs = Object.assign(blankGm().prefs, raw.prefs)
   gm.draft = Object.assign(blankDraft(), raw.draft)
   gm.narrator = Object.assign(blankGm().narrator, raw.narrator)
   for (const key of ['sessions', 'stored', 'cast', 'clocks', 'later', 'players']) if (!Array.isArray(gm[key])) gm[key] = []
@@ -131,7 +132,7 @@ export function startSession() {
   gm.current = next.id
 }
 
-// kinds: post, roll, clock, note, said, chat
+// kinds: post, roll, clock, note, said, chat (pasted), line (heard by the bot)
 export function log(kind, entry) {
   const list = session().log
   list.push({ id: uid(), at: Date.now(), kind, ...entry })
@@ -246,14 +247,17 @@ function linkOf(entry) {
   const known = links.channels.map((c) => parseLink(c.url)).filter((link) => link.id === entry.discord?.webhook)
   return known.length ? { ...known[0], threadId: entry.discord.thread ?? null } : null
 }
-export const canTakeBack = (entry) => !!entry.discord?.ids.length && entry.discord.status !== 'sending' && !!linkOf(entry)
+export const canTakeBack = (entry) =>
+  !!entry.discord?.ids.length && entry.discord.status !== 'sending' && (entry.discord.bot ? botReady() : !!linkOf(entry))
 
 export async function takeBack(entry) {
   const link = linkOf(entry)
-  if (!link) return
+  if (!link && !entry.discord.bot) return
   try {
     while (entry.discord.ids.length) {
-      await client.remove(link, entry.discord.ids.at(-1))
+      const id = entry.discord.ids.at(-1)
+      if (entry.discord.bot) await request({ type: 'remove', channel: entry.place, id })
+      else await client.remove(link, id)
       entry.discord.ids.pop()
     }
     entry.discord.status = 'removed'
@@ -261,6 +265,70 @@ export async function takeBack(entry) {
   } catch (error) {
     entry.discord.why = error.message
   }
+}
+
+// Ask for a roll. The bot posts it with a Roll button; without the bot it goes out as plain text.
+export async function sendPrompt(entry, content) {
+  const channel = channelOf('rolls')
+  entry.place = channel?.place
+  if (!botReady() || !channel?.place) return send(entry, { use: 'rolls', name: 'Dice', messages: [content] })
+  entry.discord = { status: 'sending', channel: channel.name, ids: [], bot: true, why: '' }
+  const people = entry.people.map((p) => p.name).filter((name) => name !== 'Everyone')
+  const outcomes = Object.fromEntries(OUTCOMES[entry.roll].map((o) => [o.id, o.label]))
+  try {
+    entry.discord.ids.push(await request({ type: 'ask', channel: channel.place, content, action: entry.action, people, outcomes }))
+    entry.discord.status = 'sent'
+    return []
+  } catch (error) {
+    Object.assign(entry.discord, { status: 'failed', why: error.message })
+    return [content]
+  }
+}
+
+/* ---- the bot, through the City Bridge helper ---- */
+
+const CATCH_UP_MS = 12 * 60 * 60 * 1000
+const DISCORD_EPOCH = 1420070400000n
+const sentAt = (id) => Number((BigInt(id) >> 22n) + DISCORD_EPOCH)
+
+// Tell the helper which channels to listen to, and where we left off. After a long gap start fresh,
+// so last week's chatter doesn't land in tonight's log.
+export async function watchChannels() {
+  for (const channel of links.channels) {
+    if (!channel.place) channel.place = (await client.check(parseLink(channel.url)).catch(() => ({}))).place
+  }
+  const { seen } = links.bridge
+  const recent = (id) => (seen[id] && Date.now() - sentAt(seen[id]) < CATCH_UP_MS ? seen[id] : undefined)
+  const places = [...new Set(links.channels.map((c) => c.place).filter(Boolean))]
+  tell({ type: 'watch', channels: places.map((id) => ({ id, after: recent(id) })) })
+}
+
+function hear(event) {
+  const log = session().log
+  if (event.type === 'rolled') return fillRolled(log, event)
+  if (event.type === 'edit') return editLine(log, event.message)
+  if (event.type === 'delete') return dropLines(log, event.ids)
+  if (event.type !== 'message') return
+  const { message } = event
+  const { bridge } = links
+  if (!bridge.seen[message.channel] || BigInt(message.id) > BigInt(bridge.seen[message.channel])) bridge.seen[message.channel] = message.id
+  if (links.channels.some((c) => parseLink(c.url).id === message.webhook)) return // posted from this page
+  if (log.some((e) => e.message === message.id)) return
+  matchTyped(log, message, bridge.players)
+  if (bridge.capture) addLine(log, message, { makeId: uid, channel: links.channels.find((c) => c.place === message.channel)?.name })
+}
+
+// A typed roll the page couldn't place: the GM says whose it was, and it knows that player from now on.
+export function assignRoll(entry, loose, person) {
+  Object.assign(person, { result: loose.result, dice: loose.dice })
+  entry.loose.splice(entry.loose.indexOf(loose), 1)
+  if (loose.user) links.bridge.players[loose.user] = person.name
+}
+
+export function connectBridge(code) {
+  links.bridge.code = code
+  if (code) connect({ code, onReady: watchChannels, onEvent: hear })
+  else disconnect()
 }
 
 /* ---- moving to another computer ---- */

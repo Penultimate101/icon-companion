@@ -1,12 +1,12 @@
 <script setup>
 import { computed, reactive, ref } from 'vue'
 import { ACTIONS } from '../../data/rules.js'
-import { gm, people, log, send, channelOf } from '../../lib/gm/store.js'
-import { EFFECTS, RISKS, SEGMENTS, STRAIN, poolFor, promptText, readDice } from '../../lib/gm/rolls.js'
+import { gm, people, log, sendPrompt, channelOf } from '../../lib/gm/store.js'
+import { EFFECTS, RISKS, SEGMENTS, STRAIN, extraLabel, poolFor, promptText, readDice } from '../../lib/gm/rolls.js'
 import { outcomeLabel } from '../../lib/gm/recap.js'
 import ChannelPick from './ChannelPick.vue'
 
-const ask = reactive({ kind: 'action', action: 'Sense', who: [], risk: 'risky', effect: 'normal', extra: 0, stakes: '' })
+const ask = reactive({ kind: 'action', action: 'Sense', who: [], risk: 'risky', effect: 'normal', extra: 0, why: '', stakes: '' })
 const newName = ref('')
 const busy = ref(false)
 const copied = ref(false)
@@ -14,7 +14,7 @@ const copied = ref(false)
 const everyone = computed(() => people(ask.action))
 const asked = computed(() => everyone.value.filter((p) => ask.who.includes(p.id)))
 const connected = computed(() => !!channelOf('rolls'))
-const text = computed(() => promptText({ ...ask, people: asked.value, command: gm.prefs.diceCommand }))
+const text = computed(() => promptText({ ...ask, people: asked.value }))
 const preview = computed(() => text.value.replace(/\*\*|`/g, '').replace(/\\(.)/g, '$1'))
 
 function toggle(id) {
@@ -43,8 +43,8 @@ async function prompt() {
   busy.value = true
   const message = text.value
   const entry = logRoll()
-  const unsent = await send(entry, { use: 'rolls', name: 'Dice', messages: [message] })
-  if (!unsent.length) ask.stakes = ''
+  const unsent = await sendPrompt(entry, message)
+  if (!unsent.length) Object.assign(ask, { stakes: '', why: '', extra: 0 })
   busy.value = false
 }
 async function copyPrompt() {
@@ -84,8 +84,9 @@ function rollFate() {
         <select v-model="ask.effect" aria-label="Effect"><option v-for="e in EFFECTS" :key="e" :value="e">Effect: {{ e }}</option></select>
       </template>
       <select v-model.number="ask.extra" aria-label="Boons and curses">
-        <option v-for="n in [2, 1, 0, -1, -2]" :key="n" :value="n">{{ n > 0 ? '+' + n : n === 0 ? 'No extra dice' : '−' + -n }}{{ n ? (Math.abs(n) > 1 ? ' dice' : ' die') : '' }}</option>
+        <option v-for="n in [2, 1, 0, -1, -2]" :key="n" :value="n">{{ n ? extraLabel(n) : 'No boon or curse' }}</option>
       </select>
+      <input v-if="ask.extra" v-model="ask.why" class="grow" maxlength="200" placeholder="What gives it (optional)" aria-label="What gives the boon or curse" />
     </div>
     <p v-if="ask.kind === 'action'" class="small muted">
       For you: success fills {{ SEGMENTS[ask.effect] }} clock segment{{ SEGMENTS[ask.effect] > 1 ? 's' : '' }}; if it goes wrong, strain is {{ STRAIN[ask.risk] }}.
@@ -93,7 +94,7 @@ function rollFate() {
     <input v-model="ask.stakes" class="full" maxlength="500" placeholder="What’s at stake (optional, players see it)" aria-label="What’s at stake" />
     <pre class="gm-preview small">{{ preview }}</pre>
     <div class="row gap wrap">
-      <label class="inline small grow">Dice command <input v-model="gm.prefs.diceCommand" class="gm-tiny" placeholder="none" /></label>
+      <span class="grow"></span>
       <button class="ghost" @click="copyPrompt">{{ copied ? 'Copied' : 'Copy' }}</button>
       <ChannelPick use="rolls" />
       <button class="primary" :disabled="busy || !connected" @click="prompt">{{ busy ? 'Posting' : 'Ask on Discord' }}</button>
