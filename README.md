@@ -12,7 +12,7 @@ It is meant for players who are new to ICON. Every choice in the builder shows w
 - **Compendium**: all 12 bonds, all 16 jobs with every ability, and a searchable keyword list.
 - **Quick reference**: the action roll, effort, the grid turn, basic abilities, and xp on one page.
 
-- **GM screen** (`#/gm`, linked in the footer): run a session from one page. Post to Discord as the narrator or anyone in the cast, ask for action and fortune rolls, and keep scenes, clocks, lines to pay off later and a session log beside a search of every rule and keyword.
+- **GM screen** (`#/gm`, linked in the footer): run a session from one page. Post to Discord as the narrator or anyone in the cast, ask for action and fortune rolls, and keep scenes, stored descriptions, clocks, lines to pay off later and a session log beside a search of every rule and keyword.
 
 Characters are saved in your browser only. Use Export on the Characters page to keep a copy or move to another device.
 

@@ -29,6 +29,8 @@ function blankGm() {
     updated: 0,
     current: session.id,
     sessions: [session],
+    narrator: { name: 'Narrator', picture: '' },
+    stored: [], // descriptions for later: {id, title, text, name, picture, quote, posted}, name '' is the narrator
     cast: [], // {id, name, picture, notes, here}
     clocks: [], // {id, name, len, value, notes}
     later: [], // {id, text, who, at, session, paid}
@@ -38,7 +40,7 @@ function blankGm() {
   }
 }
 function blankDraft() {
-  return { name: 'Narrator', picture: '', title: '', text: '', quote: true }
+  return { name: 'Narrator', picture: '', title: '', text: '', quote: true, stored: '' } // stored: the description it was loaded from
 }
 
 // Fill in anything a file or an older save is missing.
@@ -46,7 +48,8 @@ function tidy(raw) {
   const gm = Object.assign(blankGm(), raw)
   gm.prefs = Object.assign(blankGm().prefs, raw.prefs)
   gm.draft = Object.assign(blankDraft(), raw.draft)
-  for (const key of ['sessions', 'cast', 'clocks', 'later', 'players']) if (!Array.isArray(gm[key])) gm[key] = []
+  gm.narrator = Object.assign(blankGm().narrator, raw.narrator)
+  for (const key of ['sessions', 'stored', 'cast', 'clocks', 'later', 'players']) if (!Array.isArray(gm[key])) gm[key] = []
   if (!gm.sessions.length) gm.sessions = [blankSession()]
   for (const s of gm.sessions) {
     if (!Array.isArray(s.log)) s.log = []
@@ -137,6 +140,43 @@ export function log(kind, entry) {
 
 export function keepForLater({ text, who = '' }) {
   gm.later.unshift({ id: uid(), text, who, at: Date.now(), session: gm.current, paid: false })
+}
+
+/* ---- the narrator and stored descriptions ---- */
+
+export function setNarrator({ name = gm.narrator.name, picture = gm.narrator.picture }) {
+  const speaking = gm.draft.name === gm.narrator.name
+  gm.narrator = { name: name.trim() || 'Narrator', picture: picture.trim() }
+  if (speaking) Object.assign(gm.draft, gm.narrator)
+}
+
+const hasWords = ({ title, text }) => !!(title.trim() || text.trim())
+const loadedFrom = () => gm.stored.find((d) => d.id === gm.draft.stored)
+
+// Is there something in the post box that would be lost if it were replaced?
+export function draftUnsaved() {
+  const from = loadedFrom()
+  return hasWords(gm.draft) && !(from && from.title === gm.draft.title && from.text === gm.draft.text)
+}
+
+// Put the post box's words on the list, or back into the description they came from.
+export function storeDraft() {
+  if (!hasWords(gm.draft)) return
+  const { name, picture, title, text, quote } = gm.draft
+  const speaker = name === gm.narrator.name ? { name: '', picture: '' } : { name, picture }
+  const from = loadedFrom()
+  if (from) Object.assign(from, { title, text, quote, ...speaker })
+  else gm.stored.push({ id: uid(), title, text, quote, ...speaker, posted: 0 })
+}
+
+export function loadStored(d) {
+  const speaker = d.name ? { name: d.name, picture: d.picture } : gm.narrator
+  Object.assign(gm.draft, { title: d.title, text: d.text, quote: d.quote, stored: d.id, ...speaker })
+}
+
+export function markPosted() {
+  const from = loadedFrom()
+  if (from) from.posted = Date.now()
 }
 
 /* ---- clocks ---- */

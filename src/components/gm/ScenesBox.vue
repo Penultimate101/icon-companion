@@ -27,6 +27,7 @@ function remove() {
 function use() {
   const { selectionStart: a, selectionEnd: b } = area.value
   gm.draft.text = a === b ? scene.value.text : scene.value.text.slice(a, b)
+  gm.draft.stored = ''
   emit('use')
 }
 </script>
