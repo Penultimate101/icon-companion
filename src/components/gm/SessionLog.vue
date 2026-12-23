@@ -4,7 +4,7 @@ import { gm, session, log, keepForLater, takeBack, canTakeBack } from '../../lib
 import { OUTCOMES } from '../../lib/gm/rolls.js'
 import { describe, outcomeLabel } from '../../lib/gm/recap.js'
 
-const STATUS = { sending: 'Sending', sent: 'On Discord', partly: 'Partly sent', failed: 'Not sent', removed: 'Taken back', unknown: 'Check Discord' }
+const STATUS = { sending: 'Sending', sent: 'On Discord', unconfirmed: 'Sent, not confirmed', partly: 'Partly sent', failed: 'Not sent', removed: 'Taken back', unknown: 'Check Discord' }
 
 const add = reactive({ who: '', text: '', keep: false, chat: false })
 const list = ref(null)

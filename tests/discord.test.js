@@ -56,6 +56,7 @@ test("names can't add formatting", () => {
   assert.equal(plain("**Bold** `x`"), "\\*\\*Bold\\*\\* \\`x\\`");
 });
 
+const sentIn = (request) => JSON.parse(request.body.get("payload_json"));
 const answer = (status, data) => ({ status, ok: status < 300, json: async () => data });
 
 test("posts in order, waits when told to, and never pings", async () => {
@@ -70,8 +71,8 @@ test("posts in order, waits when told to, and never pings", async () => {
   const ids = await Promise.all([client.post(link, { name: "A", content: "first" }), client.post(link, { name: "B", content: "second" })]);
   assert.deepEqual(ids, ["1", "2"]);
   assert.deepEqual(waits, [2100]);
-  assert.deepEqual(requests.map((request) => JSON.parse(request.body).content), ["first", "first", "second"]);
-  assert.deepEqual(JSON.parse(requests[0].body).allowed_mentions, { parse: [] });
+  assert.deepEqual(requests.map((request) => sentIn(request).content), ["first", "first", "second"]);
+  assert.deepEqual(sentIn(requests[0]).allowed_mentions, { parse: [] });
 });
 
 test("a failure explains itself, hides the link and doesn't block the next post", async () => {
@@ -84,5 +85,19 @@ test("a failure explains itself, hides the link and doesn't block the next post"
   assert.equal(await next, "3");
 
   const offline = new DiscordClient({ fetch: async (url) => { throw new TypeError(`failed: ${url}`); } });
-  await assert.rejects(offline.post(link, { name: "A", content: "x" }), (error) => !error.dead && !error.message.includes(TOKEN));
+  await assert.rejects(offline.post(link, { name: "A", content: "x" }), (error) => error.unanswered && !error.dead && !error.message.includes(TOKEN));
+});
+
+test("sends without an answer, slowly, and only fails when nothing could be sent", async () => {
+  const requests = [];
+  const waits = [];
+  const client = new DiscordClient({ fetch: async (url, options) => { requests.push({ url, ...options }); return { status: 0, ok: false }; }, sleep: async (ms) => waits.push(ms) });
+  const link = parseLink(LINK);
+  await Promise.all([client.postUnanswered(link, { name: "A", content: "1" }), client.postUnanswered(link, { name: "A", content: "2" })]);
+  assert.deepEqual(requests.map((request) => [request.mode, sentIn(request).content]), [["no-cors", "1"], ["no-cors", "2"]]);
+  assert.equal(requests[0].headers, undefined); // a header would make the browser ask permission first
+  assert.equal(waits.length, 2);
+
+  const offline = new DiscordClient({ fetch: async (url) => { throw new TypeError(`failed: ${url}`); } });
+  await assert.rejects(offline.postUnanswered(link, { name: "A", content: "x" }), (error) => !error.unanswered && !error.message.includes(TOKEN));
 });
