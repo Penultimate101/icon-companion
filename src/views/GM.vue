@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { gm, session, startSession, linkFor, saveProblem, exportFile, readFile, applyFile, canUndoImport, undoImport } from '../lib/gm/store.js'
+import { gm, session, startSession, channelOf, saveProblem, exportFile, readFile, applyFile, canUndoImport, undoImport } from '../lib/gm/store.js'
 import { recapText } from '../lib/gm/recap.js'
 import PostBox from '../components/gm/PostBox.vue'
 import RollBox from '../components/gm/RollBox.vue'
@@ -14,7 +14,7 @@ import SetupBox from '../components/gm/SetupBox.vue'
 
 const tab = ref('post')
 const setup = ref(false)
-const connected = computed(() => !!linkFor('story'))
+const connected = computed(() => !!channelOf('post'))
 const incoming = ref(null) // a file waiting for a yes
 const fileError = ref('')
 const undo = ref(canUndoImport())
@@ -72,7 +72,7 @@ async function copyRecap() {
       <button class="small" title="Everything in this session's log as text" @click="copyRecap">{{ copied ? 'Copied' : 'Copy for recap' }}</button>
       <button class="small" @click="save">Export</button>
       <label class="button small">Import<input type="file" accept=".json,application/json" hidden @change="pick" /></label>
-      <button class="small" :class="{ primary: !connected }" @click="setup = !setup">{{ connected ? 'Discord connected' : 'Connect Discord' }}</button>
+      <button class="small" :class="{ primary: !connected }" @click="setup = !setup">{{ connected ? 'Discord channels' : 'Connect Discord' }}</button>
     </header>
 
     <p v-if="saveProblem" class="note error">This browser isn’t saving any more, probably because its storage is full. Export now, then remove old pasted chat from the log.</p>

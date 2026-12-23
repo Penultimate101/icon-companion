@@ -1,12 +1,13 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { gm, uid, log, send, linkFor } from '../../lib/gm/store.js'
+import { gm, uid, log, send, channelOf } from '../../lib/gm/store.js'
 import { MESSAGE_LIMIT, buildMessages, publicPicture } from '../../lib/gm/discord.js'
+import ChannelPick from './ChannelPick.vue'
 
 const draft = computed(() => gm.draft)
 const messages = computed(() => buildMessages(draft.value))
 const length = computed(() => messages.value.reduce((sum, m) => sum + m.length, 0))
-const connected = computed(() => !!linkFor('story'))
+const connected = computed(() => !!channelOf('post'))
 const busy = ref(false)
 const problem = ref('')
 const copied = ref(false)
@@ -74,6 +75,7 @@ async function copyText() {
         {{ length.toLocaleString() }}<template v-if="messages.length > 1"> characters, goes out as {{ messages.length }} posts</template><template v-else> / {{ MESSAGE_LIMIT.toLocaleString() }}</template>
       </span>
       <button class="ghost" :disabled="!messages.length" @click="copyText">{{ copied ? 'Copied' : 'Copy' }}</button>
+      <ChannelPick use="post" />
       <button class="primary" :disabled="busy || !messages.length || !connected" title="Ctrl+Enter" @click="post">{{ busy ? 'Posting' : 'Post to Discord' }}</button>
     </div>
     <p v-if="problem" class="small error">{{ problem }}</p>

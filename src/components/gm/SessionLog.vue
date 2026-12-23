@@ -1,10 +1,13 @@
 <script setup>
 import { computed, nextTick, reactive, ref, watch } from 'vue'
-import { gm, session, log, keepForLater, takeBack, canTakeBack } from '../../lib/gm/store.js'
+import { gm, links, session, log, keepForLater, takeBack, canTakeBack } from '../../lib/gm/store.js'
 import { OUTCOMES } from '../../lib/gm/rolls.js'
 import { describe, outcomeLabel } from '../../lib/gm/recap.js'
 
 const STATUS = { sending: 'Sending', sent: 'On Discord', partly: 'Partly sent', failed: 'Not sent', removed: 'Taken back', unknown: 'Check Discord' }
+
+// With several channels, say which one it went to.
+const statusOf = ({ status, channel }) => (status === 'sent' && channel && links.channels.length > 1 ? `In ${channel}` : STATUS[status])
 
 const add = reactive({ who: '', text: '', keep: false, chat: false })
 const list = ref(null)
@@ -67,7 +70,7 @@ watch(
           </template>
           <div v-if="e.discord && e.discord.why" class="small error">{{ e.discord.why }}</div>
         </div>
-        <span v-if="e.discord" class="tiny muted">{{ STATUS[e.discord.status] }}</span>
+        <span v-if="e.discord" class="tiny muted">{{ statusOf(e.discord) }}</span>
         <span class="gm-log-tools">
           <button v-if="canTakeBack(e)" class="tiny" title="Delete it from Discord" @click="takeBack(e)">Take back</button>
           <button v-if="['post', 'note', 'said'].includes(e.kind)" class="tiny" :disabled="isKept(e)" @click="keep(e)">{{ isKept(e) ? 'Kept' : 'Keep' }}</button>

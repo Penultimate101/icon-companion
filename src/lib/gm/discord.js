@@ -149,7 +149,7 @@ export class DiscordClient {
         response = await this.#fetch(url, { ...options, credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(TIMEOUT_MS) })
       } catch {
         // The browser's own error can contain the link, so it isn't passed on.
-        throw new DiscordError('No answer from Discord. Check your connection, then look in the channel before you post again.')
+        throw new DiscordError('No answer from Discord. Turn off privacy protection or ad blocking for this page, and check your connection. Then look in the channel before you post again.')
       }
       if (response.status === 204) return null
       const data = await response.json().catch(() => null)
