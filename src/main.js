@@ -24,6 +24,7 @@ const router = createRouter({
     { path: '/guide', component: Guide },
     { path: '/rules/:chapter?', component: () => import('./views/Rules.vue') },
     { path: '/party', component: Party },
+    { path: '/gm', component: () => import('./views/GM.vue') },
   ],
   scrollBehavior(to, from) {
     // Deep links: /compendium/relics/Maiden, /compendium/fixtures/Cauldron, /reference?g=appendix

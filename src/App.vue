@@ -1,6 +1,11 @@
 <script setup>
 import KeywordTip from './components/KeywordTip.vue'
 import { THEMES, theme } from './lib/theme.js'
+import { useRoute } from 'vue-router'
+
+// Players don't need the GM screen, so its tab only shows in a browser that has used it.
+const route = useRoute()
+const isGm = () => route.path === '/gm' || !!localStorage.getItem('icon-companion.gm.v1')
 </script>
 
 <template>
@@ -13,6 +18,7 @@ import { THEMES, theme } from './lib/theme.js'
       <router-link to="/rules">Rules</router-link>
       <router-link to="/guide">Playing ICON</router-link>
       <router-link to="/reference">Quick reference</router-link>
+      <router-link v-if="isGm()" to="/gm">GM screen</router-link>
     </nav>
     <label class="theme-pick muted">
       Colours
@@ -27,6 +33,7 @@ import { THEMES, theme } from './lib/theme.js'
   <footer class="foot">
     Fan-made companion for the ICON 1.5 playtest by Massif Press. Rules text is from the free playtest PDF; page numbers refer to it.
     Characters are saved in this browser only. Export them to keep a copy.
+    <router-link to="/gm">GM screen</router-link>
   </footer>
   <KeywordTip />
 </template>

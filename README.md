@@ -12,11 +12,19 @@ It is meant for players who are new to ICON. Every choice in the builder shows w
 - **Compendium**: all 12 bonds, all 16 jobs with every ability, and a searchable keyword list.
 - **Quick reference**: the action roll, effort, the grid turn, basic abilities, and xp on one page.
 
+- **GM screen** (`#/gm`, linked in the footer): run a session from one page. Post to Discord as the narrator or anyone in the cast, ask for action and fortune rolls, and keep scenes, clocks, lines to pay off later and a session log beside a search of every rule and keyword.
+
 Characters are saved in your browser only. Use Export on the Characters page to keep a copy or move to another device.
+
+### The GM screen and Discord
+
+- It posts through a Discord webhook: Edit Channel, Integrations, Webhooks, New Webhook, Copy Webhook URL, then **Connect Discord** on the page. There is no bot and no server.
+- A webhook link works like a password for that channel. It stays in your browser, is left out of exports, and must never go in this repo.
+- Everything else moves between computers with **Export** and **Import**, which also carry your characters and party.
 
 ## Status
 
-Levels 0 to 12. Relic details, a party and camp page, Discord play, a GM view and art come later. The look is a placeholder.
+Levels 0 to 12. Relic details, a party and camp page, Discord play and art come later. The look is a placeholder.
 
 ## Sources and credits
 
