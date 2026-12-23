@@ -512,3 +512,5 @@ button.link.gm-name.on { color: var(--text); font-weight: 600; }
 .gm-clock path.on { fill: var(--accent); }
 .gm-clock path:hover { stroke: var(--text); }
 .gm-setup form { margin: 0.6rem 0; }
+.gm-setup .gm-list > li { border: none; padding: 0.2rem 0; }
+.gm-channel { max-width: 14rem; }

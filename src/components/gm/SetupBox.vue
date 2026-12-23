@@ -1,56 +1,76 @@
 <script setup>
-import { reactive } from 'vue'
-import { links, client, linkFor } from '../../lib/gm/store.js'
+import { reactive, ref } from 'vue'
+import { links, client, uid } from '../../lib/gm/store.js'
 import { parseLink } from '../../lib/gm/discord.js'
+import { findSame } from '../../lib/gm/channels.js'
 
 const emit = defineEmits(['close'])
-const ROWS = [
-  { kind: 'story', label: 'Story channel', hint: 'Descriptions and characters’ lines.' },
-  { kind: 'rolls', label: 'Rolls channel', hint: 'Optional. Without it, roll prompts go to the story channel.' },
-]
-const typed = reactive({ story: '', rolls: '' })
-const notes = reactive({ story: null, rolls: null })
+const fresh = reactive({ name: '', url: '' })
+const note = ref(null)
+const busy = ref(false)
 
-async function connect(kind) {
-  const link = parseLink(typed[kind])
+async function connect() {
+  const url = fresh.url.trim()
+  const link = parseLink(url)
   if (!link) {
-    notes[kind] = { bad: true, text: 'That isn’t a Discord webhook link. It starts with https://discord.com/api/webhooks/' }
+    note.value = { bad: true, text: 'That isn’t a Discord webhook link. It starts with https://discord.com/api/webhooks/' }
     return
   }
-  notes[kind] = { text: 'Checking' }
+  busy.value = true
+  note.value = { text: 'Checking' }
+  let webhook = ''
+  let answered = true
   try {
-    const name = await client.check(link)
-    notes[kind] = { text: `Connected${name ? ` to the webhook “${name}”` : ''}.` }
+    webhook = await client.check(link)
   } catch (error) {
     if (error.dead) {
-      notes[kind] = { bad: true, text: 'Discord doesn’t know this link. Copy it again from the channel’s settings.' }
+      note.value = { bad: true, text: 'Discord doesn’t know this link. Copy it again from the channel’s settings.' }
       return
     }
-    notes[kind] = { bad: true, text: 'Saved, but Discord didn’t answer. Turn off privacy protection or ad blocking for this page, then press Connect again.' }
+    answered = false
+  } finally {
+    busy.value = false
   }
-  links[kind] = typed[kind].trim()
-  if (!notes[kind].bad) typed[kind] = '' // kept after a failed check, so Connect can be pressed again
+  const known = findSame(links.channels, link)
+  const name = fresh.name.trim() || known?.name || webhook || `Channel ${links.channels.length + 1}`
+  if (known) Object.assign(known, { name, url })
+  else links.channels.push({ id: uid(), name, url })
+  if (answered) {
+    note.value = { text: `Connected “${name}”.` }
+    Object.assign(fresh, { name: '', url: '' })
+  } else {
+    // The link stays in the box, so Connect can be pressed again.
+    note.value = { bad: true, text: `Saved “${name}”, but Discord didn’t answer. Turn off privacy protection or ad blocking for this page, then press Connect again.` }
+  }
 }
-function disconnect(kind) {
-  links[kind] = ''
-  notes[kind] = null
+function rename(channel, event) {
+  channel.name = event.target.value.trim() || channel.name
+  event.target.value = channel.name
+}
+function remove(channel) {
+  links.channels.splice(links.channels.indexOf(channel), 1)
+  note.value = null
 }
 </script>
 
 <template>
   <section class="card gm-setup">
     <h2>Discord channels</h2>
-    <p class="small">In Discord: Edit Channel, Integrations, Webhooks, New Webhook, Copy Webhook URL. Paste it here.</p>
-    <form v-for="r in ROWS" :key="r.kind" @submit.prevent="connect(r.kind)">
-      <b>{{ r.label }}</b> <span class="small muted">{{ r.hint }}</span>
-      <div class="row gap wrap">
-        <input v-model="typed[r.kind]" type="password" autocomplete="off" class="grow" :placeholder="links[r.kind] ? 'Connected. Paste a link to replace it.' : 'https://discord.com/api/webhooks/'" :aria-label="`${r.label} link`" />
-        <button>Connect</button>
-        <button v-if="links[r.kind]" type="button" class="ghost danger" @click="disconnect(r.kind)">Remove</button>
-      </div>
-      <p v-if="notes[r.kind]" class="small" :class="{ error: notes[r.kind].bad }" aria-live="polite">{{ notes[r.kind].text }}</p>
+    <ul v-if="links.channels.length" class="gm-list">
+      <li v-for="c in links.channels" :key="c.id" class="row gap">
+        <input :value="c.name" class="grow" maxlength="60" aria-label="Channel name" @change="rename(c, $event)" />
+        <button class="small ghost danger" :aria-label="`Remove ${c.name}`" @click="remove(c)">Remove</button>
+      </li>
+    </ul>
+    <p class="small">Each channel needs its own webhook. In Discord: Edit Channel, Integrations, Webhooks, New Webhook, Copy Webhook URL. Paste it here.</p>
+    <form class="row gap wrap" @submit.prevent="connect">
+      <input v-model="fresh.name" maxlength="60" placeholder="Name, such as Tavern" aria-label="Name for the new channel" />
+      <input v-model="fresh.url" type="password" autocomplete="off" class="grow" placeholder="https://discord.com/api/webhooks/" aria-label="Webhook link" />
+      <button :disabled="busy">Connect</button>
     </form>
-    <p class="small muted">Anyone with a link can post in that channel. It stays in this browser and is left out of exports, so connect once on each computer.</p>
-    <button v-if="linkFor('story')" class="small" @click="emit('close')">Done</button>
+    <p v-if="note" class="small" :class="{ error: note.bad }" aria-live="polite">{{ note.text }}</p>
+    <p class="small muted">For a thread, add ?thread_id= and the thread’s ID to the end of its channel’s link.</p>
+    <p class="small muted">Anyone with a link can post in that channel. Links stay in this browser and are left out of exports, so connect once on each computer.</p>
+    <button v-if="links.channels.length" class="small" @click="emit('close')">Done</button>
   </section>
 </template>

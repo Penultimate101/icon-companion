@@ -1,9 +1,10 @@
 <script setup>
 import { computed, reactive, ref } from 'vue'
 import { ACTIONS } from '../../data/rules.js'
-import { gm, people, log, send, linkFor } from '../../lib/gm/store.js'
+import { gm, people, log, send, channelOf } from '../../lib/gm/store.js'
 import { EFFECTS, RISKS, SEGMENTS, STRAIN, poolFor, promptText, readDice } from '../../lib/gm/rolls.js'
 import { outcomeLabel } from '../../lib/gm/recap.js'
+import ChannelPick from './ChannelPick.vue'
 
 const ask = reactive({ kind: 'action', action: 'Sense', who: [], risk: 'risky', effect: 'normal', extra: 0, stakes: '' })
 const newName = ref('')
@@ -12,7 +13,7 @@ const copied = ref(false)
 
 const everyone = computed(() => people(ask.action))
 const asked = computed(() => everyone.value.filter((p) => ask.who.includes(p.id)))
-const connected = computed(() => !!linkFor('rolls'))
+const connected = computed(() => !!channelOf('rolls'))
 const text = computed(() => promptText({ ...ask, people: asked.value, command: gm.prefs.diceCommand }))
 const preview = computed(() => text.value.replace(/\*\*|`/g, '').replace(/\\(.)/g, '$1'))
 
@@ -42,7 +43,7 @@ async function prompt() {
   busy.value = true
   const message = text.value
   const entry = logRoll()
-  const unsent = await send(entry, { channel: 'rolls', name: 'Dice', messages: [message] })
+  const unsent = await send(entry, { use: 'rolls', name: 'Dice', messages: [message] })
   if (!unsent.length) ask.stakes = ''
   busy.value = false
 }
@@ -94,6 +95,7 @@ function rollFate() {
     <div class="row gap wrap">
       <label class="inline small grow">Dice command <input v-model="gm.prefs.diceCommand" class="gm-tiny" placeholder="none" /></label>
       <button class="ghost" @click="copyPrompt">{{ copied ? 'Copied' : 'Copy' }}</button>
+      <ChannelPick use="rolls" />
       <button class="primary" :disabled="busy || !connected" @click="prompt">{{ busy ? 'Posting' : 'Ask on Discord' }}</button>
     </div>
     <details class="small">

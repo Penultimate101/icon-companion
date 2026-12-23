@@ -1,6 +1,6 @@
 <script setup>
 import { reactive, ref } from 'vue'
-import { gm, uid, setClock, log, send, linkFor } from '../../lib/gm/store.js'
+import { gm, uid, links, setClock, log, send, channelOf } from '../../lib/gm/store.js'
 import { plain } from '../../lib/gm/discord.js'
 import ClockFace from './ClockFace.vue'
 
@@ -46,7 +46,7 @@ function show(c) {
           <input v-model="c.name" class="full" aria-label="Clock name" />
           <textarea v-model="c.notes" placeholder="What moves it, and what happens when it fills" aria-label="Clock notes"></textarea>
           <div class="row gap wrap">
-            <button class="small" :disabled="!linkFor('story')" @click="show(c)">Show players</button>
+            <button class="small" :disabled="!channelOf('post')" @click="show(c)">Show players{{ links.channels.length > 1 ? ` in ${channelOf('post').name}` : '' }}</button>
             <button class="small ghost danger" @click="remove(c)">{{ confirming === c.id ? 'Really remove' : 'Remove' }}</button>
           </div>
         </div>

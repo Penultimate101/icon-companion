@@ -4,6 +4,7 @@ import { nextTick, reactive, ref, toRaw, watch } from 'vue'
 import { state, party, partyMembers, actionRatings } from '../store.js'
 import { migrate } from '../advance.js'
 import { DiscordClient, parseLink, publicPicture } from './discord.js'
+import { channelFor, readChannels } from './channels.js'
 
 const KEY = 'icon-companion.gm.v1'
 const LINKS_KEY = 'icon-companion.gm.links.v1'
@@ -67,7 +68,7 @@ function read(key) {
 }
 
 export const gm = reactive(tidy(read(KEY) || {}))
-export const links = reactive(Object.assign({ story: '', rolls: '' }, read(LINKS_KEY)))
+export const links = reactive(readChannels(read(LINKS_KEY)))
 export const saveProblem = ref(false)
 
 /* ---- saving ---- */
@@ -111,7 +112,7 @@ addEventListener('storage', (event) => {
     timer = null
     replace(JSON.parse(event.newValue))
   }
-  if (event.key === LINKS_KEY && event.newValue) Object.assign(links, JSON.parse(event.newValue))
+  if (event.key === LINKS_KEY && event.newValue) Object.assign(links, readChannels(JSON.parse(event.newValue)))
 })
 
 /* ---- sessions and the log ---- */
@@ -177,13 +178,13 @@ export function people(action) {
 
 export const client = new DiscordClient()
 
-// Rolls use the story link when they have none of their own.
-export const linkFor = (kind) => (kind === 'rolls' && parseLink(links.rolls)) || parseLink(links.story)
+export const channelOf = (use) => channelFor(links, use)
 
 // Send messages in order and record how it went on the log entry. Returns the messages that didn't go out.
-export async function send(entry, { channel = 'story', name, picture = '', messages }) {
-  const link = linkFor(channel)
-  entry.discord = { status: 'sending', ids: entry.discord?.ids || [], webhook: link?.id, thread: link?.threadId, why: '' }
+export async function send(entry, { use = 'post', name, picture = '', messages }) {
+  const channel = channelOf(use)
+  const link = parseLink(channel?.url)
+  entry.discord = { status: 'sending', channel: channel?.name, ids: entry.discord?.ids || [], webhook: link?.id, thread: link?.threadId, why: '' }
   let sent = 0
   try {
     if (!link) throw new Error('Connect a Discord channel first.')
@@ -202,7 +203,7 @@ export async function send(entry, { channel = 'story', name, picture = '', messa
 
 // The link a past post went out with, if this browser still has it.
 function linkOf(entry) {
-  const known = [links.story, links.rolls].map(parseLink).filter((link) => link && link.id === entry.discord?.webhook)
+  const known = links.channels.map((c) => parseLink(c.url)).filter((link) => link.id === entry.discord?.webhook)
   return known.length ? { ...known[0], threadId: entry.discord.thread ?? null } : null
 }
 export const canTakeBack = (entry) => !!entry.discord?.ids.length && entry.discord.status !== 'sending' && !!linkOf(entry)

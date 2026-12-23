@@ -18,8 +18,8 @@ Characters are saved in your browser only. Use Export on the Characters page to 
 
 ### The GM screen and Discord
 
-- It posts through a Discord webhook: Edit Channel, Integrations, Webhooks, New Webhook, Copy Webhook URL, then **Connect Discord** on the page. There is no bot and no server.
-- A webhook link works like a password for that channel. It stays in your browser, is left out of exports, and must never go in this repo.
+- It posts through a Discord webhook: Edit Channel, Integrations, Webhooks, New Webhook, Copy Webhook URL, then **Connect Discord** on the page. Connect as many channels as you like and pick one beside the Post button; roll prompts remember their own pick. There is no bot and no server.
+- A webhook link works like a password for its channel. It stays in your browser, is left out of exports, and must never go in this repo.
 - If the page says Discord didn't answer, turn off the browser's privacy protection or ad blocker for this site. It can stop posts to Discord.
 - Everything else moves between computers with **Export** and **Import**, which also carry your characters and party.
 
