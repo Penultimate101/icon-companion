@@ -19,9 +19,10 @@ Characters are saved in your browser only. Use Export on the Characters page to 
 ### The GM screen and Discord
 
 - It posts through a Discord webhook: Edit Channel, Integrations, Webhooks, New Webhook, Copy Webhook URL, then **Connect Discord** on the page. Connect as many channels as you like and pick one beside the Post button; roll prompts remember their own pick. This part needs no bot and no server.
-- A webhook link works like a password for its channel. It stays in your browser, is left out of exports, and must never go in this repo.
+- A webhook link works like a password for its channel. It is kept in your browser and in your GM screen exports, so keep those files private. It must never go in this repo.
 - If the page says Discord didn't answer, turn off the browser's privacy protection or ad blocker for this site. It can stop posts to Discord.
 - Optional: your own Discord bot, run by the [City Bridge](https://github.com/Penultimate101/city-bridge) helper on your computer. It keeps the channels' chat in the session log, adds a Roll button to prompts, and fills in rolls players make with a dice bot such as Avrae. Pair it under **Discord channels**. The page never sees the bot's token.
+- City Bridge can also keep the GM screen the same on two computers, through a folder inside Dropbox, Google Drive or similar that you pick in its settings.
 - Everything else moves between computers with **Export** and **Import**, which also carry your characters and party.
 
 ## Status

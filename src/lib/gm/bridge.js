@@ -7,7 +7,8 @@ const ANSWER_MS = 20000
 const MAX_RETRY_MS = 30000
 
 // status: off, connecting, on, no-answer, refused. `discord` is the bot: {state, name, app, why}.
-export const bridge = reactive({ status: 'off', discord: { state: 'off' }, problems: {} })
+// `sync` says whether the helper has a sync folder.
+export const bridge = reactive({ status: 'off', discord: { state: 'off' }, problems: {}, sync: false })
 export const botReady = () => bridge.status === 'on' && bridge.discord.state === 'on'
 
 let ws = null
@@ -55,7 +56,7 @@ function open() {
     const msg = JSON.parse(data)
     if (msg.type === 'table-welcome') {
       failures = 0
-      Object.assign(bridge, { status: 'on', discord: msg.discord, problems: {} })
+      Object.assign(bridge, { status: 'on', discord: msg.discord, problems: {}, sync: !!msg.sync })
       current.onReady()
     } else if (msg.type === 'rejected') {
       disconnect()
@@ -68,7 +69,7 @@ function open() {
       const { resolve, reject } = waiting.get(msg.ref) || {}
       waiting.delete(msg.ref)
       if (msg.why) reject?.(new Error(msg.why))
-      else resolve?.(msg.id)
+      else resolve?.(msg)
     } else current.onEvent(msg)
   }
   socket.onclose = () => {
@@ -84,7 +85,7 @@ export function tell(msg) {
   if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify(msg))
 }
 
-// Ask the helper to do something, and wait for it. Resolves to the message id, if there is one.
+// Ask the helper to do something, and wait for its answer.
 export function request(msg) {
   return new Promise((resolve, reject) => {
     if (bridge.status !== 'on') return reject(new Error('The bot isn’t connected.'))

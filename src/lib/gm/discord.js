@@ -2,7 +2,8 @@
 // The same code runs in the Foundry module (the-city-icon, scripts/discord.mjs).
 //
 // A webhook link is a password: anyone who has it can post in that channel. It is never logged,
-// never put in an error message or an export, and never sent anywhere except to discord.com.
+// never put in an error message, and never sent anywhere except to discord.com. The GM's own export
+// and sync folder do contain it.
 
 export const MESSAGE_LIMIT = 2000
 const NAME_LIMIT = 80

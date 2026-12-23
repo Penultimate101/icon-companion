@@ -1,8 +1,9 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import { gm, links, session, startSession, channelOf, connectBridge, saveProblem, exportFile, readFile, applyFile, canUndoImport, undoImport } from '../lib/gm/store.js'
+import { gm, links, session, startSession, channelOf, saveProblem, exportFile, readFile, applyFile, canUndoImport, undoImport } from '../lib/gm/store.js'
 import { recapText } from '../lib/gm/recap.js'
 import { disconnect } from '../lib/gm/bridge.js'
+import { connectBridge, sync, syncNow } from '../lib/gm/sync.js'
 import PostBox from '../components/gm/PostBox.vue'
 import RollBox from '../components/gm/RollBox.vue'
 import SessionLog from '../components/gm/SessionLog.vue'
@@ -54,6 +55,10 @@ function accept() {
   incoming.value = null
   undo.value = true
 }
+async function settle(keep) {
+  await syncNow(keep)
+  undo.value = canUndoImport()
+}
 function goBack() {
   undoImport()
   undo.value = false
@@ -74,22 +79,26 @@ async function copyRecap() {
       <button class="small" @click="startSession">New session</button>
       <span class="grow"></span>
       <button class="small" title="Everything in this session's log as text" @click="copyRecap">{{ copied ? 'Copied' : 'Copy for recap' }}</button>
-      <button class="small" @click="save">Export</button>
+      <button class="small" title="Everything on this page, with your webhook links. Keep the file private." @click="save">Export</button>
       <label class="button small">Import<input type="file" accept=".json,application/json" hidden @change="pick" /></label>
       <button class="small" :class="{ primary: !connected }" @click="setup = !setup">{{ connected ? 'Discord channels' : 'Connect Discord' }}</button>
     </header>
 
     <p v-if="saveProblem" class="note error">This browser isn’t saving any more, probably because its storage is full. Export now, then remove old pasted chat from the log.</p>
+    <div v-if="sync.clash" class="card selected">
+      <p>This computer and your sync folder both have changes. The folder’s were last made {{ when(sync.clash.folder) }}, and this computer’s {{ when(sync.clash.here) }}. Which should stay?</p>
+      <div class="row gap"><button @click="settle('folder')">Use the folder’s</button><button @click="settle('here')">Keep this computer’s</button></div>
+    </div>
     <p v-if="fileError" class="error">{{ fileError }}</p>
     <div v-if="incoming" class="card selected">
       <p>
         Replace this GM page with the file? The file was last changed {{ when(incoming.gm.updated) }}. This browser was last changed {{ when(gm.updated) }}.
         <b v-if="older" class="error">The file is older than what you have here.</b>
       </p>
-      <p class="small muted">Characters and the party come along too. Characters that are only in this browser stay.</p>
+      <p class="small muted">Characters, the party and your Discord channels come along too. Characters that are only in this browser stay.</p>
       <div class="row gap"><button class="primary" @click="accept">Replace</button><button @click="incoming = null">Cancel</button></div>
     </div>
-    <p v-if="undo && !incoming" class="small muted">You imported a file. <button class="link" @click="goBack">Go back to what was here before</button></p>
+    <p v-if="undo && !incoming" class="small muted">You replaced what was on this page. <button class="link" @click="goBack">Go back to what was here before</button></p>
     <SetupBox v-if="setup" @close="setup = false" />
 
     <div class="gm-cols">

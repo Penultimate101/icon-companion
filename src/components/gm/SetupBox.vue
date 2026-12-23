@@ -73,8 +73,8 @@ function remove(channel) {
     </form>
     <p v-if="note" class="small" :class="{ error: note.bad }" aria-live="polite">{{ note.text }}</p>
     <p class="small muted">For a thread, add ?thread_id= and the thread’s ID to the end of its channel’s link.</p>
-    <p class="small muted">Anyone with a link can post in that channel. Links stay in this browser and are left out of exports, so connect once on each computer.</p>
-    <BridgeBox v-if="links.channels.length" />
+    <p class="small muted">Anyone with a link can post in that channel. Links are kept in this browser, in your exports and in your sync folder, so keep those private.</p>
+    <BridgeBox />
     <button v-if="links.channels.length" class="small" @click="emit('close')">Done</button>
   </section>
 </template>
