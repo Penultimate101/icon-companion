@@ -474,8 +474,8 @@ button.bad { background: var(--hard); color: var(--on-accent); border-color: var
 .gm-post-text { min-height: 9rem; }
 .gm-face { width: 2.4rem; height: 2.4rem; border-radius: 50%; object-fit: cover; object-position: top; flex: none; }
 .gm-face.small { width: 1.6rem; height: 1.6rem; }
+.gm-picture img { display: block; width: 4.5rem; height: 4.5rem; margin-top: 0.4rem; border-radius: 50%; object-fit: cover; object-position: top; }
 .gm-short { width: 9rem; }
-.gm-tiny { width: 4.5rem; padding: 0.15rem 0.4rem; }
 .gm-person { display: inline-flex; align-items: center; gap: 0.15rem; }
 .gm-preview { margin: 0; padding: 0.5rem 0.7rem; background: var(--bg2); border-radius: var(--radius); font-family: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
 .gm-fate { margin: 0.4rem 0; }

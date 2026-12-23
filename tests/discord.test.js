@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { DiscordClient, buildMessages, parseLink, plain, publicPicture, safeName } from "../src/lib/gm/discord.js";
+import { DiscordClient, buildMessages, directPicture, parseLink, plain, publicPicture, safeName } from "../src/lib/gm/discord.js";
 
 const ID = "123456789012345678";
 const TOKEN = "not-a-real-token_".repeat(4);
@@ -26,6 +26,19 @@ test("makes names Discord accepts", () => {
 test("only sends pictures Discord can load", () => {
   assert.equal(publicPicture(" https://example.com/ghost.webp?x=1 "), "https://example.com/ghost.webp?x=1");
   for (const bad of ["", null, "ghost.png", "http://example.com/a.png", "https://example.com/a.svg", "javascript:alert(1)"]) assert.equal(publicPicture(bad), null);
+});
+
+test("turns links to picture pages into the picture's own address", () => {
+  for (const [page, picture] of [
+    ["https://drive.google.com/file/d/1AbC-d_9/view?usp=sharing", "https://drive.google.com/thumbnail?id=1AbC-d_9&sz=w512"],
+    ["https://drive.google.com/open?id=1AbC", "https://drive.google.com/thumbnail?id=1AbC&sz=w512"],
+    ["https://www.google.com/imgres?imgurl=https%3A%2F%2Fexample.com%2Fa.png&tbnid=1", "https://example.com/a.png"],
+    ["https://www.dropbox.com/scl/fi/x/a.png?rlkey=k&dl=0", "https://www.dropbox.com/scl/fi/x/a.png?rlkey=k&raw=1"],
+    ["https://imgur.com/AbCdEf1", "https://i.imgur.com/AbCdEf1.png"],
+    ["https://imgur.com/gallery/AbCdEf1", "https://imgur.com/gallery/AbCdEf1"],
+    [" https://example.com/a.webp ", "https://example.com/a.webp"],
+    ["not a link", "not a link"],
+  ]) assert.equal(directPicture(page), picture);
 });
 
 test("formats a post the way the campaign writes them", () => {

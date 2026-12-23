@@ -1,7 +1,8 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { gm, uid, log, send, channelOf, setNarrator, storeDraft, markPosted } from '../../lib/gm/store.js'
-import { MESSAGE_LIMIT, buildMessages, publicPicture } from '../../lib/gm/discord.js'
+import { MESSAGE_LIMIT, buildMessages } from '../../lib/gm/discord.js'
+import FacePic from './FacePic.vue'
 import ChannelPick from './ChannelPick.vue'
 
 const draft = computed(() => gm.draft)
@@ -66,7 +67,7 @@ async function copyText() {
 <template>
   <div class="gm-post" @keydown.ctrl.enter.prevent="post" @keydown.meta.enter.prevent="post">
     <div class="row gap wrap">
-      <img v-if="publicPicture(draft.picture)" :src="publicPicture(draft.picture)" class="gm-face" alt="" />
+      <FacePic :address="draft.picture" />
       <select :value="speaker" aria-label="Speak as" @change="speakAs($event.target.value)">
         <option value="narrator">{{ gm.narrator.name }}{{ gm.narrator.name === 'Narrator' ? '' : ' (narrator)' }}</option>
         <option v-if="speaker === 'other'" value="other">Someone else</option>

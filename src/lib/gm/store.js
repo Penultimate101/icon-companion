@@ -36,7 +36,6 @@ function blankGm() {
     later: [], // {id, text, who, at, session, paid}
     players: [], // names of characters whose sheets aren't in this browser
     draft: blankDraft(), // the post being written, so a reload doesn't lose it
-    prefs: { diceCommand: '!r' },
   }
 }
 function blankDraft() {
@@ -46,7 +45,6 @@ function blankDraft() {
 // Fill in anything a file or an older save is missing.
 function tidy(raw) {
   const gm = Object.assign(blankGm(), raw)
-  gm.prefs = Object.assign(blankGm().prefs, raw.prefs)
   gm.draft = Object.assign(blankDraft(), raw.draft)
   gm.narrator = Object.assign(blankGm().narrator, raw.narrator)
   for (const key of ['sessions', 'stored', 'cast', 'clocks', 'later', 'players']) if (!Array.isArray(gm[key])) gm[key] = []
