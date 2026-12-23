@@ -1,5 +1,5 @@
 // Keeps the GM page the same on every computer, through a folder that City Bridge can write to and
-// that Google Drive (or similar) copies between them.
+// that Dropbox, Google Drive or similar copies between them.
 import { reactive, watch } from 'vue'
 import { state, party } from '../store.js'
 import { bridge, connect, disconnect, request } from './bridge.js'

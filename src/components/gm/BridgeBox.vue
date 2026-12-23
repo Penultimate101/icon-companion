@@ -31,7 +31,7 @@ function pair() {
 <template>
   <div class="gm-bridge">
     <h3>Your bot, through City Bridge</h3>
-    <p class="small">Optional. It keeps the players’ chat in the session log, adds a Roll button to prompts and reads rolls made with your dice bot. It can also keep this page the same on your other computer, through Google Drive. The Claude desktop app has to be open.</p>
+    <p class="small">Optional. It keeps the players’ chat in the session log, adds a Roll button to prompts and reads rolls made with your dice bot. It can also keep this page the same on your other computer, through a folder in Dropbox or similar. The Claude desktop app has to be open.</p>
     <form class="row gap wrap" @submit.prevent="pair">
       <input v-model="code" type="password" autocomplete="off" class="grow" :placeholder="links.bridge.code ? 'Paired. Paste a code to replace it.' : 'Pairing code'" aria-label="City Bridge pairing code" />
       <button>Connect</button>
@@ -40,7 +40,7 @@ function pair() {
     <p v-if="state" class="small" :class="{ error: state.bad }" aria-live="polite">{{ state.text }} <a v-if="invite" :href="invite" target="_blank" rel="noopener noreferrer">Add the bot to your server</a></p>
     <p v-for="p in problems" :key="p.name" class="small error">{{ p.name }}: {{ p.why }} <button class="link" @click="(bridge.problems = {}), watchChannels()">Check again</button></p>
     <template v-if="bridge.status === 'on'">
-      <p v-if="!bridge.sync" class="small muted">To share this page with your other computer, pick a sync folder inside Google Drive in the City Bridge extension’s settings.</p>
+      <p v-if="!bridge.sync" class="small muted">To share this page with your other computer, pick a sync folder inside Dropbox, Google Drive or similar in the City Bridge extension’s settings.</p>
       <p v-else-if="sync.why" class="small error">Not synced: {{ sync.why }}</p>
       <p v-else-if="sync.at" class="small">Your sync folder was up to date at {{ time(sync.at) }}.</p>
     </template>
