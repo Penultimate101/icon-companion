@@ -67,8 +67,7 @@ function read(key) {
 }
 
 export const gm = reactive(tidy(read(KEY) || {}))
-// `unanswered` lists the webhooks whose answers Discord doesn't let this page read.
-export const links = reactive(Object.assign({ story: '', rolls: '', unanswered: [] }, read(LINKS_KEY)))
+export const links = reactive(Object.assign({ story: '', rolls: '' }, read(LINKS_KEY)))
 export const saveProblem = ref(false)
 
 /* ---- saving ---- */
@@ -181,24 +180,6 @@ export const client = new DiscordClient()
 // Rolls use the story link when they have none of their own.
 export const linkFor = (kind) => (kind === 'rolls' && parseLink(links.rolls)) || parseLink(links.story)
 
-const working = new Set() // webhooks that have answered since the page opened
-export const isUnanswered = (link) => links.unanswered.includes(link.id)
-
-// Find out, without posting, whether Discord's answers reach this page. Returns the webhook's name,
-// or null when they don't. Throws when Discord does answer and refuses the link.
-export async function checkLink(link) {
-  try {
-    const name = await client.check(link)
-    working.add(link.id)
-    links.unanswered = links.unanswered.filter((id) => id !== link.id)
-    return name
-  } catch (error) {
-    if (!error.unanswered) throw error
-    if (!isUnanswered(link)) links.unanswered.push(link.id)
-    return null
-  }
-}
-
 // Send messages in order and record how it went on the log entry. Returns the messages that didn't go out.
 export async function send(entry, { channel = 'story', name, picture = '', messages }) {
   const link = linkFor(channel)
@@ -206,26 +187,15 @@ export async function send(entry, { channel = 'story', name, picture = '', messa
   let sent = 0
   try {
     if (!link) throw new Error('Connect a Discord channel first.')
-    if (!isUnanswered(link) && !working.has(link.id)) await checkLink(link)
-    const unanswered = isUnanswered(link)
     for (const content of messages) {
-      const message = { name, picture: publicPicture(picture), content }
-      if (unanswered) await client.postUnanswered(link, message)
-      else {
-        const id = await client.post(link, message)
-        if (id) entry.discord.ids.push(id)
-      }
+      const id = await client.post(link, { name, picture: publicPicture(picture), content })
+      if (id) entry.discord.ids.push(id)
       sent++
     }
-    entry.discord.status = unanswered ? 'unconfirmed' : 'sent'
+    entry.discord.status = 'sent'
   } catch (error) {
     entry.discord.status = sent ? 'partly' : 'failed'
     entry.discord.why = error.message
-    if (error.unanswered) {
-      // Sending it again by itself could post it twice, so the GM decides.
-      if (!isUnanswered(link)) links.unanswered.push(link.id)
-      entry.discord.why = 'Discord didn’t answer. Look in the channel. If the post isn’t there, post it again: the page will now send it another way.'
-    }
   }
   return messages.slice(sent)
 }

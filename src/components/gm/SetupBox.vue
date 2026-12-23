@@ -1,6 +1,6 @@
 <script setup>
 import { reactive } from 'vue'
-import { links, checkLink, isUnanswered, linkFor } from '../../lib/gm/store.js'
+import { links, client, linkFor } from '../../lib/gm/store.js'
 import { parseLink } from '../../lib/gm/discord.js'
 
 const emit = defineEmits(['close'])
@@ -19,14 +19,17 @@ async function connect(kind) {
   }
   notes[kind] = { text: 'Checking' }
   try {
-    const name = await checkLink(link)
-    notes[kind] = name === null ? null : { text: `Connected${name ? ` to the webhook “${name}”` : ''}.` }
+    const name = await client.check(link)
+    notes[kind] = { text: `Connected${name ? ` to the webhook “${name}”` : ''}.` }
   } catch (error) {
-    notes[kind] = { bad: true, text: error.dead ? 'Discord doesn’t know this link. Copy it again from the channel’s settings.' : error.message }
-    return
+    if (error.dead) {
+      notes[kind] = { bad: true, text: 'Discord doesn’t know this link. Copy it again from the channel’s settings.' }
+      return
+    }
+    notes[kind] = { bad: true, text: 'Saved, but Discord didn’t answer. Turn off privacy protection or ad blocking for this page, then press Connect again.' }
   }
   links[kind] = typed[kind].trim()
-  typed[kind] = ''
+  if (!notes[kind].bad) typed[kind] = '' // kept after a failed check, so Connect can be pressed again
 }
 function disconnect(kind) {
   links[kind] = ''
@@ -45,9 +48,6 @@ function disconnect(kind) {
         <button>Connect</button>
         <button v-if="links[r.kind]" type="button" class="ghost danger" @click="disconnect(r.kind)">Remove</button>
       </div>
-      <p v-if="parseLink(links[r.kind]) && isUnanswered(parseLink(links[r.kind]))" class="small">
-        Saved. Discord doesn’t let this page read its answers, so the page can send posts but can’t confirm or take them back. Send a short post and look in the channel.
-      </p>
       <p v-if="notes[r.kind]" class="small" :class="{ error: notes[r.kind].bad }" aria-live="polite">{{ notes[r.kind].text }}</p>
     </form>
     <p class="small muted">Anyone with a link can post in that channel. It stays in this browser and is left out of exports, so connect once on each computer.</p>

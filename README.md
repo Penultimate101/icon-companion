@@ -20,7 +20,7 @@ Characters are saved in your browser only. Use Export on the Characters page to 
 
 - It posts through a Discord webhook: Edit Channel, Integrations, Webhooks, New Webhook, Copy Webhook URL, then **Connect Discord** on the page. There is no bot and no server.
 - A webhook link works like a password for that channel. It stays in your browser, is left out of exports, and must never go in this repo.
-- Discord doesn't let every website read its answers. When it refuses, posts still go out, but the page can't confirm them or take them back.
+- If the page says Discord didn't answer, turn off the browser's privacy protection or ad blocker for this site. It can stop posts to Discord.
 - Everything else moves between computers with **Export** and **Import**, which also carry your characters and party.
 
 ## Status

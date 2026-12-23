@@ -8,7 +8,6 @@ export const MESSAGE_LIMIT = 2000
 const NAME_LIMIT = 80
 const TIMEOUT_MS = 15000
 const MAX_WAITS = 5
-const UNANSWERED_GAP_MS = 1200 // slow enough that Discord never has to tell us to wait
 
 const LINK_PATTERN =
   /^https:\/\/(?:(?:ptb|canary)\.)?discord(?:app)?\.com\/api\/(?:v\d+\/)?webhooks\/(\d{15,25})\/([\w-]{20,200})\/?(?:\?thread_id=(\d{15,25}))?$/
@@ -89,36 +88,16 @@ export function buildMessages({ title = '', text = '', quote = false } = {}) {
   return pieces.map((piece, i) => (i === 0 && heading ? `${heading}\n${dress(piece)}` : dress(piece)))
 }
 
-// A failed post, with a reason written for the GM. `dead` means the link itself no longer works,
-// `unanswered` that the browser got no answer it may read, so the post may or may not have arrived.
+// A failed post, with a reason written for the GM. `dead` means the link itself no longer works.
 export class DiscordError extends Error {
-  constructor(message, { dead = false, unanswered = false } = {}) {
+  constructor(message, { dead = false } = {}) {
     super(message)
     this.name = 'DiscordError'
     this.dead = dead
-    this.unanswered = unanswered
   }
 }
 
 // Sends requests one at a time per webhook, so posts arrive in order, and waits when Discord says so.
-//
-// Discord doesn't let every website read its answers (CORS). Posts therefore go out as a plain form,
-// which browsers send without asking Discord for permission first, and `postUnanswered` sends one
-// without expecting an answer at all.
-const PRIVATE = { credentials: 'omit', referrerPolicy: 'no-referrer' }
-
-function form({ name, picture, content }) {
-  const message = {
-    username: safeName(name),
-    content,
-    allowed_mentions: { parse: [] }, // names and pasted text can never ping anyone
-  }
-  if (picture) message.avatar_url = picture
-  const data = new FormData()
-  data.append('payload_json', JSON.stringify(message))
-  return data
-}
-
 export class DiscordClient {
   #fetch
   #sleep
@@ -130,38 +109,35 @@ export class DiscordClient {
   }
 
   // Post one message. Returns its Discord id, which `remove` needs.
-  async post(link, message) {
-    const posted = await this.#queued(link, () => this.#send(endpoint(link, { wait: true }), { method: 'POST', body: form(message) }))
-    return posted?.id ?? null
-  }
-
-  // Post one message without being able to see whether Discord took it. It fails only when the
-  // browser couldn't send it.
-  postUnanswered(link, message) {
-    return this.#queued(link, async () => {
-      try {
-        await this.#fetch(endpoint(link), { method: 'POST', body: form(message), mode: 'no-cors', ...PRIVATE, signal: AbortSignal.timeout(TIMEOUT_MS) })
-      } catch {
-        throw new DiscordError('Your browser couldn’t reach Discord. Check your connection, and pause any ad blocker for this page.')
-      }
-      await this.#sleep(UNANSWERED_GAP_MS)
+  async post(link, { name, picture, content }) {
+    const body = {
+      username: safeName(name),
+      content,
+      allowed_mentions: { parse: [] }, // names and pasted text can never ping anyone
+    }
+    if (picture) body.avatar_url = picture
+    const message = await this.#queued(link, endpoint(link, { wait: true }), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
     })
+    return message?.id ?? null
   }
 
   // Delete a message this webhook posted.
   remove(link, messageId) {
-    return this.#queued(link, () => this.#send(endpoint(link, { path: `/messages/${messageId}` }), { method: 'DELETE' }))
+    return this.#queued(link, endpoint(link, { path: `/messages/${messageId}` }), { method: 'DELETE' })
   }
 
   // Ask Discord whether the link works, without posting. Returns the webhook's name.
   async check(link) {
-    const hook = await this.#queued(link, () => this.#send(endpoint({ ...link, threadId: null }), { method: 'GET' }))
+    const hook = await this.#queued(link, endpoint({ ...link, threadId: null }), { method: 'GET' })
     return hook?.name ?? ''
   }
 
-  #queued(link, task) {
+  #queued(link, url, options) {
     const before = this.#queues.get(link.id) ?? Promise.resolve()
-    const request = before.then(task)
+    const request = before.then(() => this.#send(url, options))
     this.#queues.set(link.id, request.catch(() => {}))
     return request
   }
@@ -170,10 +146,10 @@ export class DiscordClient {
     for (let waits = 0; ; waits++) {
       let response
       try {
-        response = await this.#fetch(url, { ...options, ...PRIVATE, signal: AbortSignal.timeout(TIMEOUT_MS) })
+        response = await this.#fetch(url, { ...options, credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(TIMEOUT_MS) })
       } catch {
         // The browser's own error can contain the link, so it isn't passed on.
-        throw new DiscordError('No answer from Discord. Check your connection, then look in the channel before you post again.', { unanswered: true })
+        throw new DiscordError('No answer from Discord. Turn off privacy protection or ad blocking for this page, and check your connection. Then look in the channel before you post again.')
       }
       if (response.status === 204) return null
       const data = await response.json().catch(() => null)
