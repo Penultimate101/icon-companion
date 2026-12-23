@@ -1,11 +1,11 @@
-// The GM page's data: one campaign per browser. Discord links are kept apart from it, so an
-// export file never contains one.
+// The GM page's data: one campaign per browser. Discord links are kept apart from it, because some
+// of what goes with them belongs to one browser only. An export has both, so it must stay private.
 import { nextTick, reactive, ref, toRaw, watch } from 'vue'
 import { state, party, partyMembers, actionRatings } from '../store.js'
 import { migrate } from '../advance.js'
 import { DiscordClient, parseLink, publicPicture } from './discord.js'
 import { channelFor, readChannels } from './channels.js'
-import { botReady, connect, disconnect, request, tell } from './bridge.js'
+import { botReady, request, tell } from './bridge.js'
 import { addLine, dropLines, editLine, fillRolled, matchTyped } from './capture.js'
 import { OUTCOMES } from './rolls.js'
 
@@ -276,7 +276,8 @@ export async function sendPrompt(entry, content) {
   const people = entry.people.map((p) => p.name).filter((name) => name !== 'Everyone')
   const outcomes = Object.fromEntries(OUTCOMES[entry.roll].map((o) => [o.id, o.label]))
   try {
-    entry.discord.ids.push(await request({ type: 'ask', channel: channel.place, content, action: entry.action, people, outcomes }))
+    const { id } = await request({ type: 'ask', channel: channel.place, content, action: entry.action, people, outcomes })
+    entry.discord.ids.push(id)
     entry.discord.status = 'sent'
     return []
   } catch (error) {
@@ -303,7 +304,7 @@ export async function watchChannels() {
   tell({ type: 'watch', channels: places.map((id) => ({ id, after: recent(id) })) })
 }
 
-function hear(event) {
+export function hear(event) {
   const log = session().log
   if (event.type === 'rolled') return fillRolled(log, event)
   if (event.type === 'edit') return editLine(log, event.message)
@@ -325,18 +326,25 @@ export function assignRoll(entry, loose, person) {
   if (loose.user) links.bridge.players[loose.user] = person.name
 }
 
-export function connectBridge(code) {
-  links.bridge.code = code
-  if (code) connect({ code, onReady: watchChannels, onEvent: hear })
-  else disconnect()
-}
-
 /* ---- moving to another computer ---- */
 
 const FILE_KIND = 'icon-companion-gm'
 
+// The links without what belongs to this browser: its pairing code and how far it has read.
+export function sharedLinks() {
+  const { channels, post, rolls, bridge } = links
+  return { channels, post, rolls, bridge: { capture: bridge.capture, players: bridge.players } }
+}
+// Take over links from a file. Files from before links were included have none.
+function takeLinks(shared) {
+  if (!shared) return
+  const { bridge, ...rest } = readChannels(copy(shared))
+  Object.assign(links, rest)
+  Object.assign(links.bridge, { capture: bridge.capture, players: bridge.players })
+}
+
 export function exportFile() {
-  return JSON.stringify({ kind: FILE_KIND, version: 1, exported: Date.now(), gm, characters: state.characters, party }, null, 1)
+  return JSON.stringify({ kind: FILE_KIND, version: 1, exported: Date.now(), gm, characters: state.characters, party, links: sharedLinks() }, null, 1)
 }
 
 export function readFile(text) {
@@ -352,11 +360,12 @@ export function readFile(text) {
   return file
 }
 
-// Replace the GM page and party with the file's. Characters in the file replace the same
+// Replace the GM page, Discord links and party with the file's. Characters in the file replace the same
 // characters here, and characters that are only in this browser stay.
-export function applyFile(file) {
-  localStorage.setItem(UNDO_KEY, JSON.stringify({ gm, characters: state.characters, party }))
+export function applyFile(file, { undo = true } = {}) {
+  if (undo) localStorage.setItem(UNDO_KEY, JSON.stringify({ gm, characters: state.characters, party, links: sharedLinks() }))
   replace(file.gm)
+  takeLinks(file.links)
   const incoming = (Array.isArray(file.characters) ? file.characters : []).map((c) => migrate(copy(c)))
   const ids = new Set(incoming.map((c) => c.id))
   state.characters.splice(0, Infinity, ...incoming, ...state.characters.filter((c) => !ids.has(c.id)))
@@ -371,6 +380,7 @@ export function undoImport() {
   replace(before.gm)
   state.characters.splice(0, Infinity, ...before.characters.map((c) => migrate(c)))
   Object.assign(party, before.party)
+  takeLinks(before.links)
   localStorage.removeItem(UNDO_KEY)
   save()
 }
