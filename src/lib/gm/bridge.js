@@ -7,8 +7,10 @@ const ANSWER_MS = 20000
 const MAX_RETRY_MS = 30000
 
 // status: off, connecting, on, no-answer, refused. `discord` is the bot: {state, name, app, why}.
-// `sync` says whether the helper has a sync folder.
-export const bridge = reactive({ status: 'off', discord: { state: 'off' }, problems: {}, sync: false })
+// `sync` says whether the helper has a sync folder. `fight` is the fight players roll for from
+// Discord: {on, channel, foes, foundry}, where foundry says whether Foundry is connected. A City
+// Bridge from before fights sends none.
+export const bridge = reactive({ status: 'off', discord: { state: 'off' }, problems: {}, sync: false, fight: null })
 export const botReady = () => bridge.status === 'on' && bridge.discord.state === 'on'
 
 let ws = null
@@ -32,7 +34,7 @@ export function disconnect() {
   ws = null
   old?.close()
   giveUp('The bot was disconnected.')
-  Object.assign(bridge, { status: 'off', discord: { state: 'off' }, problems: {} })
+  Object.assign(bridge, { status: 'off', discord: { state: 'off' }, problems: {}, fight: null })
 }
 
 function giveUp(why) {
@@ -56,7 +58,7 @@ function open() {
     const msg = JSON.parse(data)
     if (msg.type === 'table-welcome') {
       failures = 0
-      Object.assign(bridge, { status: 'on', discord: msg.discord, problems: {}, sync: !!msg.sync })
+      Object.assign(bridge, { status: 'on', discord: msg.discord, problems: {}, sync: !!msg.sync, fight: msg.fight || null })
       current.onReady()
     } else if (msg.type === 'rejected') {
       disconnect()
@@ -64,7 +66,8 @@ function open() {
     } else if (msg.type === 'discord') {
       const { type, ...state } = msg
       bridge.discord = state
-    } else if (msg.type === 'channel-problem') bridge.problems[msg.channel] = msg.why
+    } else if (msg.type === 'fight') bridge.fight = msg
+    else if (msg.type === 'channel-problem') bridge.problems[msg.channel] = msg.why
     else if (msg.type === 'done') {
       const { resolve, reject } = waiting.get(msg.ref) || {}
       waiting.delete(msg.ref)
@@ -76,7 +79,7 @@ function open() {
     if (ws !== socket) return
     ws = null
     giveUp('The bot was disconnected.')
-    Object.assign(bridge, { status: 'no-answer', discord: { state: 'off' } })
+    Object.assign(bridge, { status: 'no-answer', discord: { state: 'off' }, fight: null })
     retry = setTimeout(open, Math.min(1000 * 2 ** failures++, MAX_RETRY_MS))
   }
 }

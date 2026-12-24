@@ -6,6 +6,7 @@ import { disconnect } from '../lib/gm/bridge.js'
 import { connectBridge, sync, syncNow } from '../lib/gm/sync.js'
 import PostBox from '../components/gm/PostBox.vue'
 import RollBox from '../components/gm/RollBox.vue'
+import FightBox from '../components/gm/FightBox.vue'
 import SessionLog from '../components/gm/SessionLog.vue'
 import ScenesBox from '../components/gm/ScenesBox.vue'
 import StoredBox from '../components/gm/StoredBox.vue'
@@ -112,9 +113,11 @@ async function copyRecap() {
           <div class="tabs">
             <button :class="{ active: tab === 'post' }" @click="tab = 'post'">Post</button>
             <button :class="{ active: tab === 'roll' }" @click="tab = 'roll'">Ask for a roll</button>
+            <button :class="{ active: tab === 'fight' }" @click="tab = 'fight'">Fight</button>
           </div>
           <PostBox v-show="tab === 'post'" />
           <RollBox v-show="tab === 'roll'" />
+          <FightBox v-show="tab === 'fight'" />
         </section>
         <SessionLog />
       </div>
